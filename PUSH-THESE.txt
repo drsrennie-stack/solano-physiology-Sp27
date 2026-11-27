@@ -1,0 +1,23 @@
+PUSH THESE to drsrennie-stack/solano-physiology-Sp27 (repo root)
+Drop built Nov 27, 2026. Drag all files in. Three replace files already there, eight are new.
+
+REPLACES A FILE ALREADY IN THE REPO
+BIO005-Solano-Competency-List.pdf      Student competency list. Now C001 to C291 (adds ankle brachial index).
+bio005-solano-competencies-master.csv  Master list, 291 competencies. SLO and Yield columns still blank for you.
+bio005-solano-lesson-map.csv           59 lessons with module, date taught, circuit date and exam date for Spring 2027.
+
+NEW FILES
+bio005-solano-spring2027-schedule.csv  Day by day schedule, Tuesday and Thursday, five exams.
+BIO005-Course-Map-Student.pdf          Course map to hand to students.
+BIO005-Instructor-Guide.pdf            Same schedule with your check boxes.
+BIO005-Week-1-Run-Sheet.pdf            Minute by minute guide for Jan 19 and Jan 21.
+BIO005-Lab-Packet-1.pdf                Math and measurement.
+BIO005-Lab-Packet-2.pdf                Body water, diffusion, transport, enzymes.
+BIO005-Lab-Packet-3.pdf                Membrane potential, dose response, nervous tissue.
+BIO005-Lab-Packet-4.pdf                Nerve signals and reflexes.
+
+LEAVE AS IS
+L01-homeostasis-and-feedback-walkthrough-notes.md   Unchanged since your upload.
+
+NOT IN THIS DROP ON PURPOSE
+BIO005-Module-1-Packets-Instructor-Key.pdf   This repo is public, so the answer key is left out. Keep it off GitHub or in a private repo.
