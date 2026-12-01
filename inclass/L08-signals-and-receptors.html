@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L08 Signals and receptors</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L08', module: 1, unit: 'Cell',
+  title: 'Signals and receptors', hl: 'receptors',
+  sub: 'Thu Jan 28, 2027. How cells talk, where the message lands, and how it is turned up, turned down and turned off.',
+  comps: [
+    ['C041','Signal types and range'],
+    ['C042','Receptor location and ligand solubility'],
+    ['C045','Catalytic receptors and intracellular receptors'],
+    ['C047','Receptor modulation'],
+    ['C048','Signal termination']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C041', eyebrow: 'Signal types',
+    title: 'Classify a signal by how far it travels', hl: 'how far',
+    fig: { kind: 'table', cap: 'From shortest to longest range', head: ['Signal', 'Travels', 'Example'], rows: [
+      ['Gap junction', 'Directly into the next cell', 'Heart muscle cells'],
+      ['Autocrine', 'Acts back on the cell that released it', 'Some growth factors'],
+      ['Paracrine', 'To nearby cells', 'Histamine'],
+      ['Neurotransmitter', 'Across a synapse', 'Acetylcholine'],
+      ['Neurohormone', 'From a neuron into the blood', 'Oxytocin'],
+      ['Hormone', 'From a gland through the blood', 'Insulin']
+    ]},
+    points: [
+      'Same molecule, different job: the label depends on the <b>route</b>, not the chemical.',
+      'Norepinephrine is a neurotransmitter at a synapse and a hormone from the adrenal medulla.'
+    ],
+    notes: [
+      'Silverthorn groups local communication into gap junctions, contact-dependent signals, and autocrine and paracrine signals; long-distance communication into electrical signals, neurocrines and hormones. Neurocrines include neurotransmitters, neuromodulators and neurohormones.',
+      'Paracrine signals are limited in range because they diffuse slowly and are broken down quickly. Hormones reach every cell the blood reaches, but only cells with a matching receptor respond.',
+      'Cytokines are regulatory peptides that can act as autocrine, paracrine or endocrine signals; they are the language of the immune system.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C042', eyebrow: 'Where the receptor is',
+    title: 'Fat-soluble signals go inside. Water-soluble signals knock at the door.', hl: 'knock at the door',
+    fig: { kind: 'compare', cap: 'Receptor location follows solubility', cols: [
+      {h:'Lipophobic signal', items:['Peptides, catecholamines','Receptor on the cell surface','Opens a channel or starts a second messenger','Response in milliseconds to minutes','Usually short-lived']},
+      {h:'Lipophilic signal', items:['Steroids, thyroid hormones','Receptor in the cytoplasm or nucleus','Turns genes on or off','Response in hours','Lasts hours to days']}
+    ]},
+    points: [
+      'Solubility predicts receptor location.',
+      'Receptor location predicts speed and duration.'
+    ],
+    notes: [
+      'Lipophilic signals cross the membrane by simple diffusion and bind receptors inside the cell. The hormone-receptor complex acts as a transcription factor, so the response requires making new mRNA and protein, which takes time but lasts.',
+      'Four classes of membrane receptors: receptor-channels (ligand-gated ion channels), G protein-coupled receptors (L09), receptor-enzymes (catalytic receptors, next slide), and integrin receptors that link to the cytoskeleton.',
+      'Exception worth one sentence: steroids can also act on membrane receptors for some rapid, nongenomic effects. Students only need the main rule.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C045', eyebrow: 'Receptor-enzymes and intracellular receptors',
+    title: 'Insulin and cortisol work in completely different ways', hl: 'completely different',
+    fig: { kind: 'compare', cap: 'Compare two receptors', cols: [
+      {h:'Insulin receptor (receptor-enzyme)', items:['On the membrane','Ligand binding activates a tyrosine kinase inside','The receptor phosphorylates itself and other proteins','GLUT4 moves to the membrane within minutes','Also has slower effects on gene expression']},
+      {h:'Cortisol receptor (intracellular)', items:['In the cytoplasm','Cortisol diffuses in and binds','The complex moves into the nucleus','Turns target genes on or off','Effects take hours and last']}
+    ]},
+    notes: [
+      'Receptor tyrosine kinases (insulin, many growth factors) phosphorylate tyrosine residues on themselves and on docking proteins, which start kinase cascades. Other receptor-enzymes include guanylyl cyclase receptors, such as the receptor for atrial natriuretic peptide.',
+      'For the clinical link: glucocorticoid drugs like prednisone reduce inflammation by changing gene expression, which is why their full effect takes hours, not minutes.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C042', tag: 'Predict from solubility', head: ['Signal', 'Receptor and speed', 'Why'],
+    scenario: 'Three signals arrive at a target cell.',
+    ask: 'Where is each receptor, and is the response fast or slow?',
+    rows: [
+      {v:'Epinephrine (a catecholamine)', a:'Surface, fast', why:'Water-soluble, so it cannot cross the membrane. It acts through a G protein-coupled receptor.'},
+      {v:'Testosterone (a steroid)', a:'Inside, slow', why:'Lipid-soluble, so it diffuses in and changes gene expression.'},
+      {v:'Thyroid hormone T<sub>3</sub>', a:'Inside, slow', why:'Thyroid hormones act like steroids even though they are made from an amino acid.'}
+    ],
+    notes: [
+      'T<sub>3</sub> is the trick row. It is derived from tyrosine, so students guess "amino acid hormone, surface receptor." Thyroid hormones are lipophilic and act on nuclear receptors. They do need transporters to cross the membrane efficiently, which is a detail for later.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C047', eyebrow: 'Receptor modulation',
+    title: 'Cells adjust how many receptors they display', hl: 'how many',
+    points: [
+      '<b>Agonist</b>: binds and activates. <b>Antagonist</b>: binds and blocks.',
+      'A competitive antagonist can be overcome by more agonist.',
+      '<b>Down-regulation</b>: too much signal, fewer receptors.',
+      '<b>Up-regulation</b>: too little signal, more receptors.'
+    ],
+    callout: 'Chronic exposure changes <b>sensitivity</b>. This is the cellular basis of tolerance.',
+    notes: [
+      'Down-regulation happens by removing receptors from the membrane (endocytosis) or by making fewer. Desensitization is a faster version: the receptor is chemically modified (for example, phosphorylated) so it responds less, without changing the number.',
+      'Clinical examples: opioid tolerance involves receptor desensitization and down-regulation, so higher doses are needed for the same effect. Abruptly stopping a beta blocker after long use can cause rebound fast heart rate, because the heart up-regulated beta receptors while they were blocked.',
+      'Students meet competitive antagonists in practice: naloxone displaces opioids from mu receptors and reverses an overdose (C049 lab).'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C047', tag: 'Chronic exposure',
+    scenario: 'A patient takes an opioid every day for months. Her receptors have been exposed to <b>much more agonist than normal</b>.',
+    ask: 'Predict each change.',
+    fig: { kind: 'chain', cap: 'Too much signal for too long', nodes: [
+      {t:'Opioid agonist exposure', changed:'Chronic high'},
+      {t:'Working receptors on target cells', q:'down', r:0},
+      {t:'Response to her usual dose', q:'down', r:1},
+      {t:'Dose needed for the same relief', q:'up', r:2}
+    ]},
+    rows: [
+      {v:'Working receptors on target cells', a:'down', why:'Down-regulation and desensitization reduce the number of responsive receptors.'},
+      {v:'Response to her usual dose', a:'down', why:'Fewer working receptors means a smaller response to the same amount of drug.'},
+      {v:'Dose needed for the same relief', a:'up', why:'This is tolerance.'}
+    ],
+    notes: [
+      'This is also why stopping suddenly causes withdrawal: the system has adjusted to the drug, and removing it leaves the adjusted system unbalanced. Tolerance is a cellular adaptation, not a character flaw, which is a helpful framing for future health professionals.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C047', tag: 'Flip the story',
+    scenario: 'Flip it. A patient has taken a beta blocker (an <b>antagonist</b> at heart beta receptors) for a year, then <b>stops it suddenly</b>.',
+    ask: 'Use the same logic in reverse.',
+    rows: [
+      {v:'Beta receptors on heart cells (during the year of blocking)', a:'up', why:'Too little signal for a long time leads to up-regulation.'},
+      {v:'Response to her normal epinephrine after stopping', a:'up', why:'More receptors and nothing blocking them means a bigger response.'},
+      {v:'Heart rate after stopping', a:'up', why:'Rebound tachycardia, which is why beta blockers are tapered.'}
+    ],
+    notes: [
+      'Same rule as the opioid case, opposite direction. Students who understood the first should get this in under a minute.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C048', eyebrow: 'Signal termination',
+    title: 'A signal that cannot stop becomes a disease', hl: 'cannot stop',
+    fig: { kind: 'compare', cap: 'Three ways to end a signal', cols: [
+      {h:'Break it down', items:['Enzymes destroy the ligand','Acetylcholinesterase at the synapse']},
+      {h:'Take it back up', items:['Transporters remove it','Norepinephrine and serotonin reuptake']},
+      {h:'Remove the receptor', items:['Ligand and receptor are pulled into the cell','Common for peptide hormones']}
+    ]},
+    points: [
+      'Ligands also diffuse away from the site.',
+      'Inside the cell, enzymes shut off second messengers too.'
+    ],
+    notes: [
+      'Termination is as important as activation. If acetylcholinesterase is blocked by organophosphate pesticides or nerve agents, acetylcholine stays in the synapse and the target cells are overstimulated: excessive secretions, slow heart rate, muscle twitching, then paralysis.',
+      'Many drugs work on purpose by slowing termination: SSRIs block serotonin reuptake; neostigmine blocks acetylcholinesterase to strengthen weak neuromuscular transmission in myasthenia gravis.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C048', tag: 'Block the off switch',
+    scenario: 'A farmworker is exposed to an organophosphate pesticide that <b>blocks acetylcholinesterase</b>.',
+    ask: 'Predict each change at his cholinergic synapses.',
+    fig: { kind: 'chain', cap: 'Termination blocked', nodes: [
+      {t:'Acetylcholinesterase', changed:'Blocked'},
+      {t:'Acetylcholine in the synaptic cleft', q:'up', r:0},
+      {t:'Time acetylcholine stays bound', q:'up', r:1},
+      {t:'Stimulation of target cells', q:'up', r:2}
+    ]},
+    rows: [
+      {v:'Acetylcholine in the cleft', a:'up', why:'It is still released but no longer broken down.'},
+      {v:'Time acetylcholine stays bound', a:'up', why:'It keeps rebinding receptors because nothing removes it.'},
+      {v:'Stimulation of target cells', a:'up', why:'Glands oversecrete, the heart slows, skeletal muscles twitch.'},
+      {v:'Muscle strength after prolonged exposure', a:'down', why:'Constant stimulation desensitizes the receptors and leaves the muscle membrane unable to fire, so weakness and paralysis follow.'}
+    ],
+    notes: [
+      'The last row is the counterintuitive one. Too much signal ends in loss of function, because nicotinic receptors desensitize and the muscle fiber membrane stays depolarized. Atropine treats the muscarinic effects; pralidoxime can reactivate the enzyme if given early.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Name a signal by its route, not by its chemistry.',
+      'Lipophilic signal: inside receptor, genes, slow and long. Lipophobic: surface receptor, fast and short.',
+      'Too much signal, fewer receptors. Too little signal, more receptors.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

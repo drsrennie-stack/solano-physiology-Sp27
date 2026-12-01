@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L04 Chemistry that does work</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L04', module: 1, unit: 'Foundations',
+  title: 'Chemistry that does work', hl: 'does work',
+  sub: 'Thu Jan 21, 2027. Water, pH, proteins, enzymes and ATP: the chemistry every later system depends on.',
+  comps: [
+    ['C015','Water and solution properties'],
+    ['C016','pH and buffers'],
+    ['C017','Protein structure and function'],
+    ['C018','Enzyme activity and regulation'],
+    ['C019','ATP and energy coupling']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C015', eyebrow: 'Water',
+    title: 'Polar dissolves polar', hl: 'Polar',
+    fig: { kind: 'compare', cap: 'Sort by how a molecule behaves in water', cols: [
+      {h:'Hydrophilic', items:['Polar or charged','Dissolves in plasma','Cannot cross the lipid bilayer alone','Glucose, Na<sup>+</sup>, amino acids, peptide hormones']},
+      {h:'Hydrophobic', items:['Nonpolar','Needs a carrier protein to travel in blood','Crosses the lipid bilayer easily','Steroids, fatty acids, O<sub>2</sub>, CO<sub>2</sub>']}
+    ]},
+    points: [
+      'Water is polar: the oxygen end is slightly negative, the hydrogen ends slightly positive.',
+      'Hydrogen bonds between water molecules give water a high heat capacity.',
+      'Whether a molecule dissolves in water predicts how it travels and where it acts.'
+    ],
+    notes: [
+      'Water is about 60 percent of body weight in a young adult man. Its polarity lets it surround ions and polar molecules with shells of water molecules, which is what dissolving means.',
+      'High specific heat and high heat of vaporization are why sweating cools so well and why body temperature changes slowly.',
+      'This sorting returns constantly: hydrophobic hormones (steroids, thyroid hormones) travel bound to plasma proteins and act on intracellular receptors (L08); hydrophilic molecules need channels or carriers to cross membranes (L05, L07).'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C016', eyebrow: 'pH and buffers',
+    title: 'A buffer soaks up added acid or base', hl: 'soaks up',
+    fig: { kind: 'chain', dir: 'row', cap: 'The bicarbonate buffer system', nodes: [
+      {t:'CO<sub>2</sub> + H<sub>2</sub>O'}, {t:'H<sub>2</sub>CO<sub>3</sub>'}, {t:'H<sup>+</sup> + HCO<sub>3</sub><sup>−</sup>'}
+    ], note: 'Carbonic anhydrase speeds the first step. The reaction runs in either direction depending on what is added or removed.'},
+    points: [
+      'Normal arterial pH: <b>7.35 to 7.45</b>.',
+      'Add H<sup>+</sup>: HCO<sub>3</sub><sup>−</sup> binds it and the reaction shifts left.',
+      'The lungs blow off CO<sub>2</sub>. The kidneys adjust HCO<sub>3</sub><sup>−</sup> and H<sup>+</sup>.'
+    ],
+    notes: [
+      'A buffer is a weak acid and its conjugate base. When strong acid is added, the base form binds the H<sup>+</sup>, so free H<sup>+</sup> rises far less than it would in plain water.',
+      'Bicarbonate is the most important extracellular buffer because both ends are adjustable: the lungs control CO<sub>2</sub> within minutes, and the kidneys control HCO<sub>3</sub><sup>−</sup> over hours to days. Proteins (including hemoglobin) and phosphate are the other major buffers.',
+      'Guyton-level extension, the Henderson-Hasselbalch equation: pH = 6.1 + log ([HCO<sub>3</sub><sup>−</sup>] / (0.03 × P<sub>CO2</sub>)). With HCO<sub>3</sub><sup>−</sup> 24 mmol/L and P<sub>CO2</sub> 40 mmHg: 24 / 1.2 = 20, log 20 is about 1.3, so pH is about 7.4. pH depends on the ratio, not on either value alone.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C016', tag: 'Add an acid',
+    scenario: 'During a sprint, muscles release <b>lactic acid</b> into the blood. The bicarbonate buffer responds.',
+    ask: 'Predict each change in the blood.',
+    fig: { kind: 'chain', dir: 'row', cap: 'Same buffer, extra H<sup>+</sup> added', nodes: [
+      {t:'CO<sub>2</sub>', q:'up', r:2}, {t:'H<sub>2</sub>CO<sub>3</sub>'}, {t:'H<sup>+</sup>', changed:'Added'}, {t:'HCO<sub>3</sub><sup>−</sup>', q:'down', r:1}
+    ]},
+    rows: [
+      {v:'Free H<sup>+</sup>', a:'up', why:'It rises, but much less than the amount of acid added, because the buffer binds most of it.'},
+      {v:'HCO<sub>3</sub><sup>−</sup>', a:'down', why:'Bicarbonate is used up as it combines with H<sup>+</sup>.'},
+      {v:'CO<sub>2</sub> produced from the buffer', a:'up', why:'The reaction shifts left, making H<sub>2</sub>CO<sub>3</sub>, which becomes CO<sub>2</sub> and water.'},
+      {v:'Breathing rate', a:'up', why:'Extra CO<sub>2</sub> and H<sup>+</sup> stimulate breathing, which removes the CO<sub>2</sub>.'}
+    ],
+    notes: [
+      'This is metabolic acidosis with respiratory compensation in miniature. The H<sup>+</sup> ends up leaving the body as CO<sub>2</sub> through the lungs, which is why bicarbonate is called an open buffer system.',
+      'If a team says HCO<sub>3</sub><sup>−</sup> goes up, ask: what does bicarbonate do when it meets H<sup>+</sup>? It combines with it and is consumed.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C016', tag: 'Same buffer, opposite end',
+    scenario: 'Now change the story. A patient with an opioid overdose is <b>breathing very slowly</b>, so CO<sub>2</sub> builds up in the blood.',
+    ask: 'Use the same reaction. Predict each change.',
+    fig: { kind: 'chain', dir: 'row', cap: 'Same buffer, CO<sub>2</sub> added', nodes: [
+      {t:'CO<sub>2</sub>', changed:'Rising'}, {t:'H<sub>2</sub>CO<sub>3</sub>', q:'up', r:0}, {t:'H<sup>+</sup>', q:'up', r:1}, {t:'HCO<sub>3</sub><sup>−</sup>', q:'up', r:3}
+    ]},
+    rows: [
+      {v:'Carbonic acid', a:'up', why:'More CO<sub>2</sub> drives the reaction to the right.'},
+      {v:'H<sup>+</sup>', a:'up', why:'Carbonic acid dissociates, releasing H<sup>+</sup>.'},
+      {v:'pH', a:'down', why:'More H<sup>+</sup> means a lower pH. This is respiratory acidosis.'},
+      {v:'HCO<sub>3</sub><sup>−</sup>', a:'up', why:'Each H<sup>+</sup> released comes with one HCO<sub>3</sub><sup>−</sup>, so it rises a little.'}
+    ],
+    notes: [
+      'Same equation, opposite entry point. In the lactic acid story H<sup>+</sup> entered on the right and pushed the reaction left. Here CO<sub>2</sub> enters on the left and pushes it right.',
+      'The rise in HCO<sub>3</sub><sup>−</sup> from this chemistry alone is small. A large rise in a chronic case comes from the kidneys retaining bicarbonate over days, which is renal compensation.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C017', eyebrow: 'Proteins',
+    title: 'Shape is function', hl: 'Shape',
+    points: [
+      '<b>Primary</b>: the amino acid sequence.',
+      '<b>Secondary</b>: helices and sheets held by hydrogen bonds.',
+      '<b>Tertiary</b>: the full 3D fold of one chain.',
+      '<b>Quaternary</b>: several chains together, like hemoglobin.',
+      'The fold creates the <b>binding site</b>. Change the fold and binding changes.'
+    ],
+    fig: { kind: 'compare', cap: 'Binding site properties', cols: [
+      {h:'Specificity', items:['A binding site fits some ligands and not others']},
+      {h:'Affinity', items:['How tightly a ligand binds']},
+      {h:'Competition', items:['Similar ligands compete for one site']},
+      {h:'Saturation', items:['When every site is full, more ligand adds nothing']}
+    ]},
+    notes: [
+      'Silverthorn groups proteins that bind ligands (enzymes, membrane transporters, receptors, binding proteins) and gives them shared properties: specificity, affinity, competition and saturation. Students will see these four properties again for carriers (L07), receptors (L08) and hormone binding proteins.',
+      'Denaturation: heat and extremes of pH break the hydrogen bonds and ionic interactions that hold tertiary structure, so the binding site loses its shape. A single amino acid change in primary structure can also change the fold: in sickle cell disease, one substitution in the beta chain of hemoglobin makes deoxygenated hemoglobin polymerize.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C018', eyebrow: 'Enzymes',
+    title: 'Enzymes lower the activation energy', hl: 'activation energy',
+    points: [
+      'Enzymes speed reactions. They do not change where the reaction ends up.',
+      'More substrate: faster rate, until every enzyme is busy (<b>saturation</b>).',
+      'Each enzyme has an optimum temperature and pH.',
+      '<b>Competitive</b> inhibitors block the active site. <b>Allosteric</b> modulators bind elsewhere and change the shape.'
+    ],
+    fig: { kind: 'trace', cap: 'Rate rises with substrate, then levels off', ymin: 0, ymax: 100, ticks: [0, 50, 100], yl: 'Reaction rate (% of max)',
+      alt: 'Saturation curve: reaction rate rises steeply at low substrate and levels off near maximum',
+      pts: [[0,0],[1,33],[2,50],[3,60],[4,67],[6,75],[8,80],[12,86],[16,89],[20,91]],
+      pts2: [[0,0],[1,20],[2,33],[3,43],[4,50],[6,60],[8,67],[12,75],[16,80],[20,83]],
+      lines: [{y:100, l:'Maximum rate'}],
+      labels: [{x:12, y:86, l:'No inhibitor', dy:-14}, {x:12, y:75, l:'Competitive inhibitor (dashed)', dy:26}]
+    },
+    notes: [
+      'Enzymes lower activation energy by stabilizing the transition state. They do not change the free energy difference between reactants and products, so they cannot make an unfavorable reaction favorable. They are not consumed.',
+      'A competitive inhibitor competes with substrate for the active site. Adding enough substrate outcompetes it, so the maximum rate can still be reached, but it takes more substrate. A noncompetitive or allosteric inhibitor lowers the maximum rate, and extra substrate cannot fully overcome it.',
+      'The dashed curve is drawn as a competitive inhibitor: lower rates at each substrate level, but still climbing toward the same maximum.',
+      'Rate also depends on enzyme amount. Cells regulate enzyme activity both by changing how much enzyme exists (gene expression, degradation) and by modulating existing enzymes (allosteric modulators, phosphorylation).'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C018', tag: 'Add a competitor',
+    scenario: 'In the liver, the enzyme <b>alcohol dehydrogenase</b> converts methanol into formaldehyde, which becomes formic acid and can cause blindness. The antidote fomepizole <b>competes for that same active site</b>.',
+    ask: 'Predict each change after fomepizole is given.',
+    fig: { kind: 'chain', cap: 'Same enzyme, competitor added', nodes: [
+      {t:'Alcohol dehydrogenase active site', changed:'Competitor'},
+      {t:'Rate of methanol breakdown', q:'down', r:0},
+      {t:'Formic acid production', q:'down', r:1},
+      {t:'Time methanol stays in the blood', q:'up', r:2}
+    ]},
+    rows: [
+      {v:'Rate of methanol breakdown', a:'down', why:'Fewer active sites are free to bind methanol.'},
+      {v:'Formic acid production', a:'down', why:'Less methanol is converted, so less of the toxic product is made.'},
+      {v:'Time methanol stays in blood', a:'up', why:'Unconverted methanol stays longer until the kidneys or dialysis remove it.'}
+    ],
+    notes: [
+      'This is real clinical pharmacology: fomepizole is a competitive inhibitor of alcohol dehydrogenase used for methanol and ethylene glycol poisoning. Ethanol was used historically for the same reason, because it competes as a substrate for the same enzyme.',
+      'The parent compound is not very toxic. The metabolite is. Slowing metabolism buys time for removal, and dialysis can remove methanol directly.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C017', tag: 'Change the temperature',
+    scenario: 'An enzyme works best at 37.0 °C (98.6 °F). A patient’s core temperature reaches <b>42.0 °C (107.6 °F)</b> in heat stroke.',
+    ask: 'Which statement best describes what happens to many of her enzymes?',
+    options: [
+      {t:'They work faster than ever, because heat always speeds reactions.', why:'Heat speeds reactions only up to the optimum. Past that, the protein starts to lose its shape.'},
+      {t:'Their primary structure is broken into separate amino acids.', why:'Denaturation does not break peptide bonds. The sequence is intact. The fold is what is lost.'},
+      {t:'Nothing changes, because enzymes are not affected by temperature.', why:'Every enzyme has a temperature range. Outside it, rate falls.'},
+      {t:'Their structure starts to unfold, so the active site loses its shape and activity falls.', ok:true, why:'Heat breaks the weak bonds that hold tertiary structure. A misshapen active site cannot bind substrate well.'}
+    ],
+    notes: [
+      'This links back to the heat stroke patient from L01. Above about 40 to 41 °C (104.0 to 105.8 °F), cell proteins begin to be damaged, which is part of why heat stroke injures the brain, liver and kidneys.',
+      'Optima differ: pepsin in the stomach works best near pH 2, while trypsin in the small intestine works best near pH 8.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C019', eyebrow: 'ATP',
+    title: 'ATP pays for work the cell could not do otherwise', hl: 'pays',
+    points: [
+      'Splitting ATP to ADP + P<sub>i</sub> releases usable energy.',
+      'The cell <b>couples</b> that release to a reaction that needs energy.',
+      'Three kinds of work: <b>chemical</b>, <b>transport</b>, <b>mechanical</b>.'
+    ],
+    fig: { kind: 'compare', cap: 'Three kinds of work', cols: [
+      {h:'Chemical', items:['Building large molecules','Protein and glycogen synthesis']},
+      {h:'Transport', items:['Moving solutes against a gradient','The Na<sup>+</sup>/K<sup>+</sup> pump']},
+      {h:'Mechanical', items:['Movement','Myosin pulling on actin']}
+    ]},
+    notes: [
+      'Endergonic reactions require energy input; exergonic reactions release it. Coupling means the two are linked through one enzyme or carrier so the energy from ATP hydrolysis drives the endergonic step. ATP is regenerated continuously by glycolysis and oxidative phosphorylation; the body turns over roughly its own body weight in ATP each day.',
+      'The Na<sup>+</sup>/K<sup>+</sup>-ATPase alone accounts for a large share of resting energy use, often quoted as about a quarter or more of resting ATP use in many cells and more in neurons. This connects directly to the cyanide prediction in L01.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C019', tag: 'Cut the energy supply', head: ['Process', 'Kind of work', 'What happens without ATP'],
+    scenario: 'A cell suddenly runs out of ATP.',
+    ask: 'Name the kind of work and predict what stops.',
+    rows: [
+      {v:'Muscle relaxation after contraction', a:'Mechanical', why:'Myosin needs ATP to let go of actin. Without it, muscles lock in place, which is rigor mortis.'},
+      {v:'Moving Ca<sup>2+</sup> back into storage', a:'Transport', why:'Ca<sup>2+</sup> pumps need ATP, so Ca<sup>2+</sup> stays high in the cytoplasm.'},
+      {v:'Making glycogen after a meal', a:'Chemical', why:'Building a large molecule from glucose units needs energy input.'}
+    ],
+    notes: [
+      'Rigor mortis surprises students, because they expect ATP to be needed to contract, not to relax. Both steps need it: ATP binding releases myosin from actin, and ATP hydrolysis re-cocks the myosin head. Students will see the full cross-bridge cycle in L21.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Hydrophilic molecules dissolve in blood but need help crossing membranes. Hydrophobic molecules do the opposite.',
+      'A buffer limits a pH change. It does not prevent it.',
+      'Enzymes and every other binding protein share specificity, affinity, competition and saturation.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

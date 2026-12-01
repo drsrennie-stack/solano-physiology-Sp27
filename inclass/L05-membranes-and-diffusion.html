@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L05 Membranes and diffusion</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L05', module: 1, unit: 'Cell',
+  title: 'Membranes and diffusion', hl: 'diffusion',
+  sub: 'Tue Jan 26, 2027. What the membrane is made of decides what gets through, and how fast.',
+  comps: [
+    ['C021','Membrane composition and fluidity'],
+    ['C022','Determinants of permeability'],
+    ['C023','Simple diffusion and Fick’s law']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C021', eyebrow: 'The membrane',
+    title: 'A fluid sheet of lipid studded with protein', hl: 'fluid',
+    points: [
+      '<b>Phospholipids</b>: water-loving heads out, fatty tails in.',
+      '<b>Cholesterol</b>: steadies fluidity across temperatures.',
+      '<b>Integral proteins</b> span the membrane: channels, carriers, receptors.',
+      '<b>Peripheral proteins</b> sit on one surface.',
+      '<b>Glycolipids and glycoproteins</b> face outside and act as cell ID tags.'
+    ],
+    fig: { kind: 'compare', cap: 'What each part contributes', cols: [
+      {h:'Lipids', items:['Form the barrier','Keep out ions and large polar molecules','Let small nonpolar molecules through']},
+      {h:'Proteins', items:['Move solutes across','Receive signals','Anchor the cell and join neighbors','Act as enzymes']}
+    ]},
+    notes: [
+      'The fluid mosaic model: lipids and many proteins can move sideways within the layer, so the membrane behaves like a two-dimensional fluid. By mass, a typical membrane is roughly half lipid and half protein, with a small amount of carbohydrate, but the ratio varies widely by cell type. Myelin is mostly lipid; the inner mitochondrial membrane is mostly protein.',
+      'Cholesterol sits between the phospholipid tails. At body temperature it restrains movement and lowers permeability to small water-soluble molecules; at lower temperatures it keeps the tails from packing tightly and freezing. It buffers fluidity in both directions.',
+      'The glycocalyx of sugar chains on the outer surface is how immune cells recognize self, and it is the basis of ABO blood types.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C022', eyebrow: 'Permeability',
+    title: 'Small and fat-soluble crosses. Charged does not.', hl: 'Charged',
+    fig: { kind: 'bars', cap: 'How easily molecules cross a pure lipid bilayer', max: 100, items: [
+      {l:'O<sub>2</sub>, CO<sub>2</sub>, N<sub>2</sub>', v:100, show:'Freely'},
+      {l:'Steroids, ethanol', v:85, show:'Easily'},
+      {l:'Water, urea', v:35, show:'Slowly', alt:true},
+      {l:'Glucose', v:6, show:'Barely', alt:true},
+      {l:'Na<sup>+</sup>, K<sup>+</sup>, Cl<sup>−</sup>', v:2, show:'Not at all', alt:true}
+    ], note: 'Bar length is a ranking, not a measured value.'},
+    points: [
+      'Three questions: How <b>big</b>? <b>Charged</b>? <b>Lipid soluble</b>?',
+      'Anything charged or large and polar needs a protein.'
+    ],
+    notes: [
+      'Lipid solubility is the strongest predictor. Ions carry a charge and a shell of water molecules, which makes them essentially insoluble in the fatty core, no matter how small they are. This is why every ion needs a channel or carrier.',
+      'Water is the interesting case: it is small enough to slip through a pure bilayer slowly, but most cells move water mainly through aquaporin channels. The number of aquaporins sets how water-permeable a membrane is, which the kidney regulates (L06, renal unit).'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C022', tag: 'Rank them',
+    scenario: 'Four drugs, each about the same size. Drug W is a <b>steroid</b>. Drug X is <b>small and uncharged but polar</b>. Drug Y is <b>a charged ion</b>. Drug Z is a <b>large, polar sugar</b>.',
+    ask: 'Which order runs fastest to slowest across a lipid bilayer with no proteins?',
+    options: [
+      {t:'W, X, Z, Y', ok:true, why:'Lipid soluble first, small polar next, large polar next, charged last.'},
+      {t:'Y, X, Z, W', why:'Charge is the biggest barrier, so the ion should be last, not first.'},
+      {t:'W, Z, X, Y', why:'Size matters for polar molecules, so the small polar drug crosses faster than the large sugar.'},
+      {t:'X, W, Y, Z', why:'A lipid-soluble steroid crosses faster than any polar molecule, and the ion is slowest of all.'}
+    ],
+    notes: [
+      'Clinical tie to the blood brain barrier in L17: lipid-soluble drugs such as general anesthetics and many sedatives reach the brain quickly; charged or large polar drugs do not unless a transporter carries them.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C023', eyebrow: 'Fick’s law',
+    title: 'Diffusion speeds up with area and gradient, slows with thickness', hl: 'slows with thickness',
+    fig: { kind: 'table', cap: 'Rate of diffusion is proportional to', head: ['Factor', 'Effect on rate'], rows: [
+      ['Concentration gradient', 'Bigger gradient, faster'],
+      ['Surface area', 'More area, faster'],
+      ['Membrane permeability (lipid solubility, size)', 'More permeable, faster'],
+      ['Membrane thickness', 'Thicker, slower'],
+      ['Distance', 'Time grows with distance squared']
+    ]},
+    points: [
+      'Rate ∝ area × gradient × permeability / thickness',
+      'Diffusion is fast over a few micrometers and hopeless over centimeters.'
+    ],
+    notes: [
+      'Simple diffusion is passive movement of a solute down its concentration gradient. It needs no energy beyond the gradient itself, and net movement stops when concentrations are equal (equilibrium). Molecules still move at equilibrium; there is just no net flux.',
+      'Fick’s law: flux = surface area × concentration gradient × membrane permeability. Permeability rises with lipid solubility and falls with molecular size and membrane thickness.',
+      'Distance: diffusion time increases with the square of distance. Double the distance and it takes four times as long. That is why no cell in the body is more than a short distance from a capillary, and why large organisms need a circulation at all.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C023', tag: 'Thicken the barrier',
+    scenario: 'In pulmonary edema, fluid builds up between the air sacs and the capillaries, so the <b>diffusion barrier gets thicker</b>.',
+    ask: 'Predict each change in oxygen transfer.',
+    fig: { kind: 'chain', cap: 'Fick’s law, one factor changed', nodes: [
+      {t:'Barrier thickness', changed:'Thicker'},
+      {t:'Surface area', q:'none', r:0},
+      {t:'Rate of O<sub>2</sub> diffusion into blood', q:'down', r:1},
+      {t:'O<sub>2</sub> level in arterial blood', q:'down', r:2}
+    ]},
+    rows: [
+      {v:'Surface area', a:'none', why:'The air sacs are still there. Only the distance across has changed.'},
+      {v:'Rate of O<sub>2</sub> diffusion', a:'down', why:'Thickness is in the denominator of Fick’s law.'},
+      {v:'O<sub>2</sub> level in arterial blood', a:'down', why:'Less O<sub>2</sub> crosses per minute, so blood leaving the lungs carries less.'}
+    ],
+    notes: [
+      'Compare with emphysema from L01: emphysema lowers area, edema increases thickness. Both slow diffusion, but through different terms of the same equation.',
+      'Severe edema also floods some alveoli completely, which removes surface area too. Keep the question focused on thickness.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C023', tag: 'Steepen the gradient',
+    scenario: 'Change the story again. During exercise, working muscle <b>uses O<sub>2</sub> faster</b>, so O<sub>2</sub> inside the muscle cells drops. Blood arriving at the muscle has its usual O<sub>2</sub>.',
+    ask: 'Predict each change.',
+    fig: { kind: 'chain', cap: 'Fick’s law, a different factor changed', nodes: [
+      {t:'O<sub>2</sub> inside muscle cells', changed:'Falling'},
+      {t:'O<sub>2</sub> gradient from blood to cell', q:'up', r:0},
+      {t:'Rate of O<sub>2</sub> diffusion into the cell', q:'up', r:1}
+    ]},
+    rows: [
+      {v:'O<sub>2</sub> gradient from blood to cell', a:'up', why:'The inside concentration dropped while the blood value stayed the same.'},
+      {v:'Rate of O<sub>2</sub> diffusion into the cell', a:'up', why:'A bigger gradient drives faster diffusion.'},
+      {v:'Energy the cell spends to bring in O<sub>2</sub>', a:'none', why:'Simple diffusion is passive. The gradient does the work.'}
+    ],
+    notes: [
+      'This is a self-regulating feature of diffusion: the more a tissue uses, the steeper its gradient and the faster supply arrives. Exercising muscle also opens more capillaries (more area, less distance), which students will see in the cardiovascular unit.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C023', tag: 'Same logic, new patient', head: ['Situation', 'Fick term changed', 'Effect on rate'],
+    scenario: 'Four situations. Name the term in Fick’s law that changed.',
+    ask: 'Which term, and does diffusion speed up or slow down?',
+    rows: [
+      {v:'A patient has one lung removed', a:'Surface area', why:'Less area, slower total O<sub>2</sub> transfer.'},
+      {v:'Pulmonary fibrosis scars the alveolar walls', a:'Thickness', why:'Thicker barrier, slower diffusion.'},
+      {v:'A climber breathes thin air at high altitude', a:'Gradient', why:'Less O<sub>2</sub> in the air means a smaller gradient into the blood, so slower diffusion.'},
+      {v:'A patient breathes 100 percent O<sub>2</sub>', a:'Gradient', why:'More O<sub>2</sub> in the air steepens the gradient, so faster diffusion.'}
+    ],
+    notes: [
+      'Supplemental oxygen helps a patient with fibrosis because it raises the gradient term, partly offsetting the thicker barrier. That is the clinical reasoning students should be able to produce from Fick’s law alone.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Lipid solubility, size and charge decide what crosses a bare membrane.',
+      'Fick’s law: area, gradient and permeability speed diffusion. Thickness slows it.',
+      'Diffusion only works over short distances, which is why we have a circulation.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

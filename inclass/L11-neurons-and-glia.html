@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L11 Neurons and glia</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L11', module: 1, unit: 'Nervous',
+  title: 'Neurons and glia', hl: 'glia',
+  sub: 'Assigned to watch before Tue Feb 2, 2027. Use this deck as the in-class check: the cells of the nervous system and what each one does.',
+  comps: [
+    ['C050','Neuron structural and functional classes'],
+    ['C051','Functional regions of a neuron'],
+    ['C052','Glial cell functions'],
+    ['C053','Myelin and its loss'],
+    ['C054','Axonal transport']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C050', eyebrow: 'Organization',
+    title: 'Sensory in, integration in the middle, commands out', hl: 'commands out',
+    fig: { kind: 'chain', cap: 'Divisions of the nervous system', nodes: [
+      {t:'Sensory (afferent) neurons carry information in'},
+      {t:'Central nervous system: brain and spinal cord integrate'},
+      {t:'Efferent neurons carry commands out'},
+      {t:'Somatic motor: skeletal muscle. Autonomic: smooth muscle, cardiac muscle, glands, some fat tissue'},
+      {t:'Enteric nervous system: a network in the gut wall that can act on its own'}
+    ]},
+    notes: [
+      'The peripheral nervous system has a sensory (afferent) division and an efferent division. The efferent division splits into the somatic motor division, which controls skeletal muscle, and the autonomic division, which controls smooth muscle, cardiac muscle, many glands and some adipose tissue. The autonomic division has sympathetic and parasympathetic branches (L25).',
+      'The enteric nervous system is often called the brain of the gut. It contains a very large number of neurons, can run reflexes without the CNS, and is modulated by autonomic input.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C051', eyebrow: 'The neuron',
+    title: 'Each region of a neuron has one job', hl: 'one job',
+    fig: { kind: 'chain', dir: 'col', cap: 'Input to output', nodes: [
+      {t:'Dendrites and cell body: receive input as graded potentials'},
+      {t:'Axon hillock and trigger zone: decide whether to fire'},
+      {t:'Axon: carries action potentials'},
+      {t:'Axon terminal: releases neurotransmitter'}
+    ]},
+    points: [
+      'Graded signals in, all-or-none signals along the axon.',
+      'The <b>trigger zone</b> has the densest voltage-gated Na<sup>+</sup> channels.'
+    ],
+    notes: [
+      'In most efferent neurons and interneurons, the trigger zone is the axon hillock and the first part of the axon (the initial segment). In sensory neurons, the trigger zone is next to the receptor ending, far from the cell body.',
+      'The cell body holds the nucleus and makes nearly all the proteins, which is why the long axon needs a transport system (axonal transport, later in this deck).'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C050', eyebrow: 'Neuron classes',
+    title: 'Classify by shape and by job', hl: 'shape',
+    fig: { kind: 'table', cap: 'Two ways to classify', head: ['Structure', 'Where you find it', 'Function'], rows: [
+      ['Pseudounipolar', 'Somatic sensory neurons, cell body in a dorsal root ganglion', 'Sensory'],
+      ['Bipolar', 'Retina, olfactory epithelium', 'Sensory'],
+      ['Multipolar', 'Somatic motor neurons, most CNS neurons', 'Motor or interneuron'],
+      ['Anaxonic', 'Brain and retina', 'Interneuron']
+    ]},
+    notes: [
+      'Most interneurons live entirely within the CNS and are the most numerous neurons in the body. Somatic motor neurons are multipolar with long axons running to skeletal muscle.',
+      'Pseudounipolar neurons have a single process that splits into a peripheral branch and a central branch; the action potential runs past the cell body without passing through it.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C052', eyebrow: 'Glia',
+    title: 'Glia make neurons possible', hl: 'possible',
+    fig: { kind: 'table', cap: 'Six glial cells', head: ['Cell', 'Where', 'Job'], rows: [
+      ['Astrocytes', 'CNS', 'Buffer K<sup>+</sup>, take up neurotransmitters, support the blood brain barrier, feed neurons'],
+      ['Oligodendrocytes', 'CNS', 'Myelin, each wrapping many axons'],
+      ['Microglia', 'CNS', 'Immune defense, remove debris'],
+      ['Ependymal cells', 'CNS', 'Line ventricles, help make and move CSF'],
+      ['Schwann cells', 'PNS', 'Myelin, each wrapping one segment of one axon'],
+      ['Satellite cells', 'PNS', 'Support cell bodies in ganglia']
+    ]},
+    notes: [
+      'Astrocytes are the most abundant glial cells in the CNS. Their K<sup>+</sup> buffering matters: active neurons release K<sup>+</sup>, and astrocytes take it up so extracellular K<sup>+</sup> does not rise enough to depolarize neighbors (recall the L10 hyperkalemia prediction).',
+      'Microglia are the CNS’s resident immune cells. Ependymal cells form the epithelium lining the ventricles; specialized ependymal cells with capillaries form the choroid plexus, which secretes CSF (L17).',
+      'Schwann cells also guide regeneration of damaged peripheral axons, which is part of why peripheral nerves can regrow and CNS axons usually do not.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C052', tag: 'Match the damage', head: ['Damage', 'Cell affected', 'What fails'],
+    scenario: 'Four kinds of injury.',
+    ask: 'Name the glial cell and the job that is lost.',
+    rows: [
+      {v:'An autoimmune attack on CNS myelin', a:'Oligodendrocytes', why:'CNS myelin is lost, as in multiple sclerosis.'},
+      {v:'An autoimmune attack on peripheral nerve myelin', a:'Schwann cells', why:'PNS myelin is lost, as in Guillain-Barré syndrome.'},
+      {v:'Extracellular K<sup>+</sup> builds up around busy neurons', a:'Astrocytes', why:'They normally take up the extra K<sup>+</sup>.'},
+      {v:'Debris from dying neurons is not cleared', a:'Microglia', why:'They are the CNS cells that engulf debris.'}
+    ],
+    notes: [
+      'Multiple sclerosis versus Guillain-Barré is a high-yield pair because it maps exactly onto oligodendrocyte versus Schwann cell. It is also the clinical correlation in C277.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C053', eyebrow: 'Myelin',
+    title: 'Myelin lets the signal jump', hl: 'jump',
+    points: [
+      'Myelin is many layers of membrane wrapped around the axon.',
+      'It <b>insulates</b>: less current leaks out across the membrane.',
+      'Action potentials are only regenerated at the <b>nodes of Ranvier</b>.',
+      'Result: <b>saltatory conduction</b>, much faster and cheaper in ATP.'
+    ],
+    callout: '<b>Demyelination</b>: current leaks out between nodes, the signal weakens, and conduction slows or fails.',
+    notes: [
+      'Myelin increases membrane resistance and decreases membrane capacitance, so current flows down the axon instead of leaking out, and less charge is needed to change the voltage at each node. Voltage-gated Na<sup>+</sup> channels are concentrated at the nodes.',
+      'Saltatory conduction also saves energy: Na<sup>+</sup> enters only at nodes, so the Na<sup>+</sup>/K<sup>+</sup> pump has less to restore.',
+      'In demyelination the exposed internodal membrane has few Na<sup>+</sup> channels, so the depolarizing current spreads and decays before reaching the next node. Conduction slows, and if the signal falls below threshold, it is blocked entirely.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C053', tag: 'Strip the insulation',
+    scenario: 'In a patient with multiple sclerosis, a plaque <b>removes the myelin</b> from a stretch of optic nerve axons.',
+    ask: 'Predict each change in that stretch.',
+    fig: { kind: 'chain', cap: 'Same axon, myelin lost', nodes: [
+      {t:'Myelin over the internodes', changed:'Lost'},
+      {t:'Current leaking out of the axon', q:'up', r:0},
+      {t:'Depolarization reaching the next node', q:'down', r:1},
+      {t:'Conduction velocity', q:'down', r:2},
+      {t:'Chance the signal fails completely', q:'up', r:3}
+    ]},
+    rows: [
+      {v:'Current leaking out of the axon', a:'up', why:'Without insulation, more current crosses the membrane instead of flowing along the axon.'},
+      {v:'Depolarization reaching the next node', a:'down', why:'More leak means less current arrives downstream.'},
+      {v:'Conduction velocity', a:'down', why:'The signal can no longer jump node to node.'},
+      {v:'Chance the signal fails completely', a:'up', why:'If the arriving depolarization is below threshold, conduction is blocked. The patient has blurred or lost vision.'}
+    ],
+    notes: [
+      'Optic neuritis is a common first presentation of multiple sclerosis. Symptoms often worsen with heat (Uhthoff phenomenon) because higher temperature shortens the action potential and makes conduction through damaged segments fail more easily.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C054', eyebrow: 'Axonal transport',
+    title: 'The cell body ships supplies down a very long road', hl: 'very long road',
+    fig: { kind: 'compare', cap: 'Two speeds', cols: [
+      {h:'Slow axonal transport', items:['About 0.2 to 2.5 mm per day','Cytoskeleton proteins, many enzymes','Moves in one direction, toward the terminal']},
+      {h:'Fast axonal transport', items:['Up to about 400 mm per day','Anterograde (toward terminal): vesicles, mitochondria, by kinesin','Retrograde (toward cell body): old components and signals, by dynein','Runs along microtubules, uses ATP']}
+    ]},
+    notes: [
+      'These speeds are commonly cited textbook ranges. A motor neuron axon to the foot can be about a meter long, so slow transport takes many months to deliver materials to the end.',
+      'Retrograde transport carries chemical signals such as growth factors back to the cell body. Some pathogens and toxins hijack it to reach the CNS: rabies virus, tetanus toxin, herpes and varicella-zoster viruses.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C054', tag: 'Block the motor protein',
+    scenario: 'A chemotherapy drug disrupts the <b>microtubules</b> that kinesin and dynein travel along. Peripheral nerves are among the first affected.',
+    ask: 'Predict each change in a long sensory axon.',
+    rows: [
+      {v:'Delivery of new vesicles and mitochondria to the terminal', a:'down', why:'Anterograde fast transport depends on intact microtubules.'},
+      {v:'Return of old material and signals to the cell body', a:'down', why:'Retrograde transport uses the same tracks.'},
+      {v:'Which axons fail first', a:'The longest ones', why:'The longest axons have the farthest to ship, so the feet and hands are affected first.'}
+    ],
+    notes: [
+      'This is chemotherapy-induced peripheral neuropathy, seen with vinca alkaloids and taxanes, which act on microtubules. The "stocking and glove" pattern makes sense once students realize the longest axons are the most dependent on transport.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Dendrites receive, the trigger zone decides, the axon conducts, the terminal releases.',
+      'Oligodendrocytes myelinate in the CNS, Schwann cells in the PNS.',
+      'Lose myelin and conduction slows or fails.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

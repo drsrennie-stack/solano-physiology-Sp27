@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L09 G proteins and second messengers</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L09', module: 1, unit: 'Cell',
+  title: 'G proteins and second messengers', hl: 'second messengers',
+  sub: 'Tue Feb 2, 2027. One hormone at the surface, thousands of changes inside: how the message gets relayed and amplified.',
+  comps: [
+    ['C043','G protein coupled receptors'],
+    ['C044','Second messengers'],
+    ['C046','Signal amplification']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C043', eyebrow: 'G protein-coupled receptors',
+    title: 'The receptor flips a switch called a G protein', hl: 'G protein',
+    fig: { kind: 'chain', cap: 'The Gs pathway', nodes: [
+      {t:'First messenger binds the receptor'},
+      {t:'G protein swaps GDP for GTP and turns on'},
+      {t:'Alpha subunit activates adenylyl cyclase (amplifier enzyme)'},
+      {t:'ATP becomes cAMP (second messenger)'},
+      {t:'cAMP activates protein kinase A'},
+      {t:'PKA phosphorylates target proteins: the response'}
+    ]},
+    points: [
+      'Receptor crosses the membrane <b>seven times</b>.',
+      'G protein: GTP bound is on, GDP bound is off.',
+      'The alpha subunit turns itself off by splitting GTP.'
+    ],
+    notes: [
+      'GPCRs are the largest family of membrane receptors and a target of a large share of prescription drugs. The G protein is a trimer (alpha, beta, gamma). When the receptor is activated, the alpha subunit releases GDP and binds GTP, then separates from beta-gamma and moves along the membrane to its effector.',
+      'Built-in timer: the alpha subunit is a GTPase. It hydrolyzes its own GTP back to GDP, which turns it off and lets it rejoin beta-gamma. This is the reason the cholera toxin prediction later works.',
+      'Gs stimulates adenylyl cyclase; Gi inhibits it; Gq activates phospholipase C (next slide). The same first messenger can couple to different G proteins in different tissues.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C044', eyebrow: 'Second messengers',
+    title: 'Four second messengers, two main pathways', hl: 'Four',
+    fig: { kind: 'table', cap: 'Know the enzyme that makes each one', head: ['Second messenger', 'Made by', 'Main target'], rows: [
+      ['cAMP', 'Adenylyl cyclase (Gs)', 'Protein kinase A'],
+      ['IP<sub>3</sub>', 'Phospholipase C (Gq)', 'Opens Ca<sup>2+</sup> channels on the ER'],
+      ['DAG', 'Phospholipase C (Gq)', 'Protein kinase C'],
+      ['Ca<sup>2+</sup>', 'Released from ER or enters through channels', 'Calmodulin, many proteins']
+    ]},
+    points: [
+      'Phospholipase C splits one membrane lipid into <b>two</b> messengers: IP<sub>3</sub> and DAG.',
+      'cAMP is broken down by <b>phosphodiesterase</b>.'
+    ],
+    notes: [
+      'Gq pathway: phospholipase C cleaves the membrane phospholipid PIP<sub>2</sub> into IP<sub>3</sub> (water soluble, diffuses to the endoplasmic reticulum and releases Ca<sup>2+</sup>) and DAG (stays in the membrane and, with Ca<sup>2+</sup>, activates protein kinase C).',
+      'Ca<sup>2+</sup> is the most widespread second messenger. It acts by binding calmodulin, which then activates enzymes such as calmodulin-dependent kinases, and by binding other proteins directly, such as troponin in skeletal muscle and synaptotagmin at synapses.',
+      'Phosphodiesterase ends the cAMP signal. Caffeine and theophylline inhibit phosphodiesterase, which is part of how they act. cGMP is a related second messenger made by guanylyl cyclase; sildenafil works by blocking the phosphodiesterase that breaks down cGMP.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C043', tag: 'Lock the switch on',
+    scenario: 'Cholera toxin modifies the Gs alpha subunit in intestinal cells so it <b>can no longer split its GTP</b>.',
+    ask: 'Predict each change in the intestinal cell.',
+    fig: { kind: 'chain', cap: 'Same pathway, switch stuck on', nodes: [
+      {t:'Gs alpha GTPase activity', changed:'Blocked'},
+      {t:'Time Gs stays active', q:'up', r:0},
+      {t:'cAMP', q:'up', r:1},
+      {t:'Cl<sup>−</sup> secreted into the gut lumen', q:'up', r:2},
+      {t:'Water moving into the lumen', q:'up', r:3}
+    ]},
+    rows: [
+      {v:'Time Gs stays active', a:'up', why:'It cannot turn itself off without splitting GTP.'},
+      {v:'cAMP', a:'up', why:'Adenylyl cyclase keeps making it nonstop.'},
+      {v:'Cl<sup>−</sup> secretion into the lumen', a:'up', why:'PKA opens the CFTR chloride channel on the apical membrane.'},
+      {v:'Water into the lumen', a:'up', why:'Na<sup>+</sup> and water follow Cl<sup>−</sup>, causing massive watery diarrhea.'}
+    ],
+    alone: 60, team: 120,
+    notes: [
+      'Cholera can cause loss of many liters of fluid per day. Treatment is oral rehydration solution, which uses the SGLT pathway from L07 to pull Na<sup>+</sup> and water back in. Two lessons, one patient.',
+      'This is the C048 principle in action: a signal that cannot be terminated produces disease.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C044', tag: 'Block the cleanup enzyme',
+    scenario: 'Change the story. Instead of locking the G protein on, a drug <b>blocks phosphodiesterase</b> in heart and airway cells.',
+    ask: 'Predict each change after a normal amount of epinephrine binds.',
+    fig: { kind: 'chain', cap: 'Same pathway, cleanup blocked', nodes: [
+      {t:'Phosphodiesterase', changed:'Blocked'},
+      {t:'cAMP made per signal', q:'none', r:0},
+      {t:'Time cAMP lasts', q:'up', r:1},
+      {t:'PKA activity', q:'up', r:2}
+    ]},
+    rows: [
+      {v:'cAMP made per signal', a:'none', why:'Production depends on the receptor, G protein and adenylyl cyclase, which are unchanged.'},
+      {v:'Time cAMP lasts', a:'up', why:'Nothing is breaking it down.'},
+      {v:'PKA activity', a:'up', why:'More cAMP for longer keeps PKA on.'},
+      {v:'Response to epinephrine', a:'up', why:'A bigger and longer response from the same signal.'}
+    ],
+    notes: [
+      'Contrast with cholera: there, production never stopped. Here, production is normal but breakdown stopped. Both raise cAMP. Students should be able to name which step each drug or toxin hits.',
+      'Theophylline, an older asthma drug, works partly this way to relax airway smooth muscle. Its narrow safety margin is related: it also raises cAMP in the heart.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C044', tag: 'Same logic, Gq pathway',
+    scenario: 'Now switch pathways. A cell uses <b>Gq</b>. A drug <b>blocks phospholipase C</b>.',
+    ask: 'Predict each change after the ligand binds.',
+    rows: [
+      {v:'IP<sub>3</sub>', a:'down', why:'Phospholipase C makes it, and phospholipase C is blocked.'},
+      {v:'DAG', a:'down', why:'Same enzyme makes both. Both drop together.'},
+      {v:'Ca<sup>2+</sup> released from the ER', a:'down', why:'IP<sub>3</sub> is what opens the ER Ca<sup>2+</sup> channels.'},
+      {v:'cAMP', a:'none', why:'cAMP comes from a different pathway that was not touched.'}
+    ],
+    notes: [
+      'The last row checks whether students are keeping pathways separate. If they say cAMP drops, have them point to where cAMP appears on the Gq diagram. It does not.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C046', eyebrow: 'Amplification',
+    title: 'Every step multiplies the signal', hl: 'multiplies',
+    fig: { kind: 'chain', cap: 'One way to estimate it', nodes: [
+      {t:'1 hormone binds 1 receptor'},
+      {t:'Receptor activates many G proteins: ×10'},
+      {t:'Each adenylyl cyclase makes many cAMP: ×100'},
+      {t:'Each PKA phosphorylates many enzymes: ×10'},
+      {t:'Each enzyme makes many products: ×100'},
+      {t:'About 1,000,000 product molecules from 1 hormone'}
+    ], note: 'The multipliers here are illustrations. Real values differ between pathways.'},
+    points: [
+      'Multiply the step factors to estimate total amplification.',
+      'This is why hormones work at very low concentrations.'
+    ],
+    notes: [
+      'Hormones circulate at nanomolar or even picomolar concentrations. Amplification explains how so few molecules produce large effects, such as epinephrine mobilizing glucose from liver glycogen.',
+      'C046 asks students to estimate amplification across the steps of a given pathway. Teach the method: write the multiplier at each step and multiply. 10 × 100 × 10 × 100 = 10<sup>6</sup>.',
+      'Amplification also explains why blocking a step early (at the receptor) is a powerful drug strategy: you remove the whole multiplied output.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C046', tag: 'Run the multiplication',
+    scenario: 'In a pathway, one receptor activates <b>20</b> G proteins. Each adenylyl cyclase makes <b>50</b> cAMP. Each PKA activates <b>10</b> enzymes. Each enzyme makes <b>100</b> product molecules.',
+    ask: 'How many product molecules result from one hormone molecule?',
+    options: [
+      {t:'180', why:'That adds the numbers. Amplification multiplies across steps.'},
+      {t:'10,000', why:'This leaves out one of the steps.'},
+      {t:'1,000,000', ok:true, why:'20 × 50 × 10 × 100 = 1,000,000.'},
+      {t:'100,000,000', why:'This adds an extra factor of 100 that is not in the pathway.'}
+    ],
+    notes: [
+      'This is a simplification that assumes each G protein activates one adenylyl cyclase and that each cAMP activates one PKA. Real PKA needs more than one cAMP. The method is what C046 asks for.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Receptor, G protein, amplifier enzyme, second messenger, kinase, response.',
+      'Gs makes cAMP. Gq makes IP<sub>3</sub> and DAG, and IP<sub>3</sub> releases Ca<sup>2+</sup>.',
+      'Turn a pathway up by locking it on or by blocking its cleanup. Both are drug and toxin targets.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

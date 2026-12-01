@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L03 Math and measurement</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L03', module: 1, unit: 'Foundations',
+  title: 'Math and measurement', hl: 'measurement',
+  sub: 'Tue Jan 19, 2027, opening lab lecture. The numbers you will use on every patient, every lab and every exam this term.',
+  comps: [
+    ['C011','Units and unit conversion'],
+    ['C269','Dimensional analysis and unit conversion'],
+    ['C270','Percent solutions and dilutions'],
+    ['C271','Rates, ratios and percent change'],
+    ['C272','Solving a physiological equation'],
+    ['C273','Descriptive statistics and reference ranges'],
+    ['C274','Logarithmic scales'],
+    ['C012','Graphing and data interpretation'],
+    ['C013','Experimental design and controls'],
+    ['C014','Measurement error and variability']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C011', eyebrow: 'Units',
+    title: 'Physiology speaks in a few units', hl: 'a few units',
+    fig: { kind: 'table', cap: 'Units you will see all term', head: ['Unit', 'What it measures', 'Example'], rows: [
+      ['mmol/L', 'Amount of solute per liter', 'Plasma Na<sup>+</sup> about 140 mmol/L'],
+      ['mEq/L', 'Amount of charge per liter', 'Ca<sup>2+</sup> 2.5 mmol/L = 5 mEq/L'],
+      ['mOsm/L', 'Particles per liter', 'Plasma about 290 mOsm/L'],
+      ['mmHg', 'Pressure', 'Blood pressure 120/80 mmHg'],
+      ['L/min', 'Flow', 'Cardiac output about 5 L/min'],
+      ['% (w/v)', 'Grams per 100 mL', '0.9% NaCl = 0.9 g per 100 mL']
+    ]},
+    points: [
+      '<b>mEq</b> = mmol × charge.',
+      '<b>mOsm</b> = mmol × particles the solute breaks into.'
+    ],
+    notes: [
+      'Molarity counts molecules. Equivalents count charges, which matters when we balance positive and negative ions. Osmolarity counts dissolved particles, which is what water responds to.',
+      'Worked conversions: 1 mmol of Ca<sup>2+</sup> carries 2 mEq of charge, so 2.5 mmol/L Ca<sup>2+</sup> is 5 mEq/L. NaCl dissociates into two particles, so 150 mmol/L NaCl is about 300 mOsm/L if it dissociated completely. Real solutions dissociate a little less than that, so measured values come out slightly lower.',
+      'Pressure in physiology is usually mmHg: 760 mmHg is one atmosphere at sea level. Pressures in the body are often given relative to atmospheric pressure, so a blood pressure of 120 mmHg means 120 mmHg above atmospheric.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C269', eyebrow: 'Dimensional analysis',
+    title: 'Let the units cancel', hl: 'cancel',
+    points: [
+      'Write the starting value with its units.',
+      'Multiply by conversion factors written as fractions.',
+      'Cancel units top and bottom until only the units you want are left.',
+      'If the units do not cancel, the setup is wrong.'
+    ],
+    fig: { kind: 'chain', dir: 'col', cap: 'Worked example: a weight based dose', nodes: [
+      {t:'Order: 10 mg per kg. Patient weighs 154 lb.'},
+      {t:'154 lb × (1 kg / 2.2 lb) = 70 kg'},
+      {t:'70 kg × (10 mg / 1 kg) = 700 mg'},
+      {t:'Check: lb cancelled, kg cancelled, answer in mg'}
+    ]},
+    callout: 'Temperature: °F = (°C × 9/5) + 32. A fever of 38.0 °C is 100.4 °F.',
+    notes: [
+      'Dimensional analysis is the single most useful math habit in health careers. Students who write units on every number catch their own mistakes.',
+      'Temperature is the exception to the fraction method because the scales have different zero points. Convert with the formula. Two anchor values to memorize: 37.0 °C is 98.6 °F, and 38.0 °C is 100.4 °F, a common fever cutoff.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C269', tag: 'Change one unit',
+    scenario: 'Same order: <b>10 mg per kg</b>. The patient weighs 154 lb, but the weight is <b>entered as 154 kg</b> by mistake.',
+    ask: 'Predict what happens to the dose.',
+    options: [
+      {t:'The dose is the same, because the number 154 did not change.', why:'The unit changed, and the unit is part of the value. 154 kg is a much heavier patient than 154 lb.'},
+      {t:'The dose is about 2.2 times too small.', why:'The error goes the other way. Reading pounds as kilograms makes the patient look heavier, so the dose goes up.'},
+      {t:'The dose is about 2.2 times too large: 1,540 mg instead of 700 mg.', ok:true, why:'154 kg × 10 mg/kg = 1,540 mg. The true weight is 70 kg, so the dose is 2.2 times what was ordered.'},
+      {t:'The dose is 10 times too large.', why:'A factor of 10 comes from a misplaced decimal. A pound and kilogram mix-up gives a factor of 2.2.'}
+    ],
+    notes: [
+      'This is one of the most commonly reported medication errors in pediatrics and emergency care, which is why many hospitals require weights to be recorded in kilograms only.',
+      'Ask teams to set up the units before they compute. The team that writes "154 kg × 10 mg/kg" sees the problem immediately.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C270', eyebrow: 'Percent solutions and dilutions',
+    title: 'Percent means grams per 100 mL', hl: 'grams per 100 mL',
+    fig: { kind: 'table', cap: 'Two IV fluids you will meet again', head: ['Fluid', 'g per 100 mL', 'g per L', 'mmol/L'], rows: [
+      ['0.9% NaCl (normal saline)', '0.9', '9', 'about 154'],
+      ['5% dextrose (D5W)', '5', '50', 'about 278']
+    ]},
+    points: [
+      'To dilute: <b>C<sub>1</sub>V<sub>1</sub> = C<sub>2</sub>V<sub>2</sub></b>.',
+      'The amount of solute stays the same. Only the water changes.'
+    ],
+    notes: [
+      'Normal saline: 0.9 g per 100 mL is 9 g per liter. NaCl has a molecular weight of about 58.5 g/mol, so 9 / 58.5 = 0.154 mol/L, or about 154 mmol/L. That gives about 308 mOsm/L if dissociation were complete.',
+      'D5W: 5 g per 100 mL is 50 g per liter. Glucose has a molecular weight of about 180 g/mol, so 50 / 180 = 0.278 mol/L, about 278 mmol/L. We come back to why D5W behaves very differently from saline inside the body in L06.',
+      'Dilution example: to make 100 mL of 1% solution from a 10% stock, 10% × V<sub>1</sub> = 1% × 100 mL, so V<sub>1</sub> = 10 mL of stock plus 90 mL of water.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C272', eyebrow: 'Rates and equations',
+    title: 'Rearrange the equation before you plug in', hl: 'Rearrange',
+    fig: { kind: 'compare', cap: 'Two bedside equations', cols: [
+      {h:'Cardiac output', items:['CO = HR × SV','70 beats/min × 70 mL/beat = 4,900 mL/min','About 4.9 L/min','Solve for SV: SV = CO / HR']},
+      {h:'Mean arterial pressure', items:['MAP = DBP + 1/3 (SBP − DBP)','120/80: 80 + 1/3 (40) = about 93 mmHg','Sepsis target: at least 65 mmHg','Pulse pressure = SBP − DBP']}
+    ]},
+    points: [
+      'Percent change = (new − baseline) / baseline × 100.',
+      'A 15 second pulse count × 4 = beats per minute.'
+    ],
+    notes: [
+      'Mean arterial pressure is closer to diastolic than systolic pressure because at resting heart rates the heart spends about two thirds of each cycle in diastole. The one-third formula is an estimate that becomes less accurate at high heart rates.',
+      'Rates: an IV order of 1,000 mL over 8 hours runs at 125 mL/hour. Percent change: heart rate from 70 to 105 beats/min is (105 − 70) / 70 × 100 = 50 percent.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C272', tag: 'Change one variable',
+    scenario: 'A resting patient has heart rate 70 beats/min and stroke volume 70 mL. During exercise, <b>heart rate doubles</b> and <b>stroke volume stays the same</b>.',
+    ask: 'Predict each value.',
+    head: ['Value', 'Answer', 'Why'],
+    rows: [
+      {v:'Cardiac output at rest', a:'4.9 L/min', why:'70 × 70 mL = 4,900 mL/min.'},
+      {v:'Cardiac output during exercise', a:'9.8 L/min', why:'140 × 70 mL = 9,800 mL/min.'},
+      {v:'Percent change in cardiac output', a:'+100%', why:'(9.8 − 4.9) / 4.9 × 100 = 100 percent. Double one factor, double the product.'}
+    ],
+    notes: [
+      'Real exercise raises stroke volume too, so cardiac output in a trained person can climb to well over 20 L/min. Holding stroke volume constant isolates the math for today.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C273', eyebrow: 'Reference ranges',
+    title: 'A reference range covers about 95 percent of healthy people', hl: '95 percent',
+    points: [
+      '<b>Mean</b>: the average. <b>Range</b>: lowest to highest.',
+      '<b>Standard deviation</b>: how spread out the values are.',
+      'Most reference ranges are the mean plus or minus about 2 SD.',
+      'So about 1 in 20 healthy people falls outside the range on any one test.'
+    ],
+    fig: { kind: 'bars', cap: 'Example: fasting glucose reference range', max: 130, items: [
+      {l:'Lower limit', v:70, show:'70 mg/dL'},
+      {l:'Typical value', v:90, show:'90 mg/dL'},
+      {l:'Upper limit', v:99, show:'99 mg/dL', alt:true},
+      {l:'Diabetes cutoff', v:126, show:'126 mg/dL', alt:true}
+    ], note: 'A diagnostic cutoff is not the same thing as the upper edge of the reference range.'},
+    notes: [
+      'Why this matters clinically: a value just outside a reference range in an otherwise healthy person is often not disease. Order 20 independent tests on a healthy person and, on average, one will come back flagged. Trends and the full picture matter more than one number.',
+      'Fasting plasma glucose: 70 to 99 mg/dL is commonly given as normal; 100 to 125 mg/dL is impaired fasting glucose; 126 mg/dL or higher on repeat testing meets the criterion for diabetes. These are criteria, which are different from the statistical reference range.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C274', eyebrow: 'Logarithmic scales',
+    title: 'One pH unit is a tenfold change', hl: 'tenfold',
+    points: [
+      'pH = −log [H<sup>+</sup>]. Lower pH means more acid.',
+      'Each pH unit is a <b>tenfold</b> change in H<sup>+</sup>.',
+      'A drop of about 0.3 pH units roughly <b>doubles</b> H<sup>+</sup>.',
+      'Small pH numbers hide big chemical changes.'
+    ],
+    fig: { kind: 'table', cap: 'Blood pH and H<sup>+</sup>', head: ['pH', 'H<sup>+</sup> (nmol/L)', 'Meaning'], rows: [
+      ['7.70', 'about 20', 'Severe alkalemia'],
+      ['7.40', '40', 'Normal arterial blood'],
+      ['7.10', 'about 80', 'Severe acidemia'],
+      ['6.80', 'about 160', 'Near the limit of survival']
+    ]},
+    notes: [
+      'Normal arterial pH is 7.35 to 7.45, which is an H<sup>+</sup> concentration of about 35 to 45 nmol/L. A pH of 7.40 corresponds to exactly 40 nmol/L.',
+      'Because log 2 is about 0.3, each drop of 0.3 pH units doubles H<sup>+</sup>. Students will use this again for acid-base disorders. Other log scales they will see: decibels for sound, and drug dose-response curves plotted on a log dose axis (L08 lab).'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C274', tag: 'Read the log scale',
+    scenario: 'A patient in diabetic ketoacidosis has an arterial pH of <b>7.10</b>. Normal is 7.40.',
+    ask: 'How has her H<sup>+</sup> concentration changed?',
+    options: [
+      {t:'It roughly doubled.', ok:true, why:'A drop of 0.3 pH units is about a twofold rise in H<sup>+</sup>: from 40 to about 80 nmol/L.'},
+      {t:'It rose by 0.3 percent.', why:'pH is not a percent of H<sup>+</sup>. It is a log scale, so 0.3 units is a large change.'},
+      {t:'It rose tenfold.', why:'Tenfold takes a full pH unit, which would be pH 6.40.'},
+      {t:'It fell, because the pH number got smaller.', why:'pH and H<sup>+</sup> move in opposite directions. Smaller pH means more H<sup>+</sup>.'}
+    ],
+    notes: [
+      'Most students pick the 0.3 percent answer or the answer that says H<sup>+</sup> fell. Show the table again and walk down it: 7.40 is 40, 7.10 is about 80.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C013', eyebrow: 'Experiments and error',
+    title: 'Every experiment needs a control', hl: 'control',
+    fig: { kind: 'compare', cap: 'Design and error', cols: [
+      {h:'Design', items:['Independent variable: what you change (x axis)','Dependent variable: what you measure (y axis)','Control: same in every way except the change','The control rules out every other explanation']},
+      {h:'Error', items:['Random error: scatter in both directions','Fix: repeat and average','Systematic error: always off the same way','Fix: change the method or equipment','A cuff too small reads falsely high']}
+    ]},
+    notes: [
+      'C012 graphing rule: the independent variable goes on the x axis and the dependent variable on the y axis. Label both axes with units. The slope is the rate of change of y with x.',
+      'C014: averaging reduces random error but does nothing to systematic error. If the blood pressure cuff is too small for the arm, every reading is falsely high, and the average of ten readings is still falsely high.',
+      'Drug trials randomize people into a treatment group and a placebo group so that the only difference between the groups is the drug.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C014', tag: 'Find the error', head: ['Situation', 'Type of error', 'Why'],
+    scenario: 'Four measurements in today’s lab circuit.',
+    ask: 'Random or systematic?',
+    rows: [
+      {v:'Three partners count the same pulse and get 72, 75 and 70', a:'Random', why:'Values scatter in both directions around the true value.'},
+      {v:'A thermometer reads 0.5 °C (0.9 °F) low on every student', a:'Systematic', why:'Every reading is off the same way, so averaging cannot fix it.'},
+      {v:'An adult cuff is used on a very large arm', a:'Systematic', why:'A cuff that is too small reads falsely high every time.'},
+      {v:'Reaction times vary from trial to trial', a:'Random', why:'Normal biological variation, reduced by repeating and averaging.'}
+    ],
+    notes: [
+      'Tie to Thursday’s circuit: students take vital signs on a partner at rest and after two minutes of stepping (C275). Ask them to name which errors could creep into their own readings.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three habits for every number', hl: 'every number',
+    cards: [
+      'Write the units on every number and make them cancel.',
+      'Rearrange the equation for the unknown before you plug in.',
+      'Read a pH change as a ratio, not a small difference.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

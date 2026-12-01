@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L07 Carriers, pumps and vesicles</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L07', module: 1, unit: 'Cell',
+  title: 'Carriers, pumps and vesicles', hl: 'pumps',
+  sub: 'Tue Jan 26, 2027. How cells move what the lipid bilayer keeps out, and who pays for it.',
+  comps: [
+    ['C028','Facilitated diffusion'],
+    ['C029','Primary active transport'],
+    ['C030','Secondary active transport'],
+    ['C031','Transport maximum and saturation'],
+    ['C032','Vesicular transport'],
+    ['C033','Transepithelial transport']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C028', eyebrow: 'Facilitated diffusion',
+    title: 'Channels and carriers let solutes go downhill', hl: 'downhill',
+    fig: { kind: 'compare', cap: 'Two kinds of transport protein', cols: [
+      {h:'Channel', items:['A water-filled pore','Open to both sides at once','Very fast, millions of ions per second','Mostly ions and water','Can be gated open or closed']},
+      {h:'Carrier', items:['Binds the solute and changes shape','Never open to both sides at once','Slower','Glucose, amino acids, many ions','Shows saturation, specificity, competition']}
+    ]},
+    points: [
+      'Facilitated diffusion uses a protein but <b>no energy</b>.',
+      'Net movement is always <b>down</b> the gradient.',
+      'Example: GLUT carriers bring glucose into most cells.'
+    ],
+    notes: [
+      'Carriers have the same properties as every other binding protein from L04: specificity, competition and saturation. Simple diffusion through the lipid bilayer has none of these, because nothing is binding.',
+      'Glucose concentration inside most cells stays low because hexokinase immediately phosphorylates entering glucose to glucose-6-phosphate, which cannot use the GLUT carrier. That keeps the gradient pointing inward even with no energy spent on the transport step.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C029', eyebrow: 'Primary active transport',
+    title: 'The Na⁺/K⁺ pump spends ATP to build two gradients', hl: 'two gradients',
+    fig: { kind: 'chain', cap: 'One pump cycle', nodes: [
+      {t:'3 Na<sup>+</sup> bind on the inside'},
+      {t:'ATP is split, the pump is phosphorylated and changes shape'},
+      {t:'3 Na<sup>+</sup> are released outside, 2 K<sup>+</sup> bind'},
+      {t:'Phosphate leaves, the pump flips back'},
+      {t:'2 K<sup>+</sup> are released inside'}
+    ]},
+    points: [
+      '<b>3 Na<sup>+</sup> out, 2 K<sup>+</sup> in</b>, one ATP per cycle.',
+      'Builds the Na<sup>+</sup> gradient (high outside) and K<sup>+</sup> gradient (high inside).',
+      'Moves one net positive charge out per cycle.'
+    ],
+    notes: [
+      'Primary active transport uses energy from ATP directly. Other examples: the Ca<sup>2+</sup>-ATPase that keeps cytosolic Ca<sup>2+</sup> very low, and the H<sup>+</sup>/K<sup>+</sup>-ATPase that acidifies the stomach.',
+      'Because it moves 3 positive charges out for every 2 in, the pump is electrogenic and contributes a few millivolts directly to the resting membrane potential. Its much bigger contribution is indirect: it builds the K<sup>+</sup> gradient that sets the resting potential (L10).',
+      'The Na<sup>+</sup> gradient it builds is the energy source for secondary active transport, which is next.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C030', eyebrow: 'Secondary active transport',
+    title: 'Let Na⁺ run downhill and carry something uphill', hl: 'uphill',
+    fig: { kind: 'compare', cap: 'Two directions', cols: [
+      {h:'Symport (same direction)', items:['SGLT: Na<sup>+</sup> and glucose both move into the cell','Na<sup>+</sup> goes down its gradient','Glucose goes up its gradient','Gut and kidney tubule']},
+      {h:'Antiport (opposite directions)', items:['NCX: 3 Na<sup>+</sup> in, 1 Ca<sup>2+</sup> out','Na<sup>+</sup> goes down its gradient','Ca<sup>2+</sup> goes up its gradient','Heart muscle and most cells']}
+    ]},
+    points: [
+      'No ATP is used by the carrier itself.',
+      'The energy comes from the <b>Na<sup>+</sup> gradient</b> the pump built.',
+      'Stop the pump and secondary transport slows as the gradient runs down.'
+    ],
+    notes: [
+      'SGLT1 in the small intestine moves 2 Na<sup>+</sup> with each glucose; SGLT2 in the early proximal tubule moves 1 Na<sup>+</sup> with each glucose. Students need the concept, not the ratios.',
+      'The Na<sup>+</sup>/Ca<sup>2+</sup> exchanger (NCX) is the main route for removing Ca<sup>2+</sup> from cardiac muscle cells after each beat, together with the Ca<sup>2+</sup>-ATPase. This link between Na<sup>+</sup> and Ca<sup>2+</sup> is the basis for how digoxin works, in the next prediction.'
+    ]
+  },
+  {
+    type: 'flow', comp: 'C030', eyebrow: 'The mechanism', title: 'How digoxin makes each heartbeat stronger', hl: 'stronger',
+    sim: { name: 'digoxin' },
+    print: { draw: 'digoxin' },
+    steps: [
+      {t:'The pump keeps Na<sup>+</sup> low inside the cell', pop:'Each cycle moves 3 Na<sup>+</sup> out and 2 K<sup>+</sup> in, using one ATP. That builds a steep Na<sup>+</sup> gradient into the cell.'},
+      {t:'Ca<sup>2+</sup> enters with each beat', pop:'During each heart muscle action potential, Ca<sup>2+</sup> channels open and Ca<sup>2+</sup> flows in. Ca<sup>2+</sup> is the signal that makes the fibers contract.'},
+      {t:'The exchanger spends the Na<sup>+</sup> gradient to remove Ca<sup>2+</sup>', pop:'The Na<sup>+</sup>/Ca<sup>2+</sup> exchanger (NCX) lets 3 Na<sup>+</sup> in for every Ca<sup>2+</sup> it pushes out. It uses no ATP itself.', key:'Secondary active transport: its power source is the Na<sup>+</sup> gradient the pump built.'},
+      {t:'Digoxin blocks some of the pumps', pop:'Digoxin binds the pump at the same spot K<sup>+</sup> binds. With fewer pumps working, Na<sup>+</sup> builds up inside the cell.', key:'Low blood K<sup>+</sup> lets more digoxin bind.'},
+      {t:'Less Ca<sup>2+</sup> is cleared, so each beat is stronger', pop:'A smaller Na<sup>+</sup> gradient slows the exchanger. More Ca<sup>2+</sup> stays in the cell and is stored for the next beat, so each beat releases more Ca<sup>2+</sup> and contracts harder.', clin:'This is why digoxin is used in heart failure.'},
+      {t:'Digoxin also slows the AV node', pop:'Separately, digoxin strengthens vagal (parasympathetic) signals to the SA and AV nodes. That slows the signal passing from the atria to the ventricles.', clin:'In atrial fibrillation, this keeps the ventricles from racing.'}
+    ],
+    notes: ['Step through the boxes, then press S to show the normal heart cell running. Point out the order: pump, then Na<sup>+</sup> gradient, then exchanger, then Ca<sup>2+</sup>. The prediction that follows asks students to run that chain with digoxin added.']
+  },
+  {
+    type: 'predict', comp: 'C030', tag: 'Slow the pump',
+    sim: { name: 'digoxin', change: 'digoxin' },
+    scenario: 'Digoxin is a heart drug that <b>partly blocks the Na<sup>+</sup>/K<sup>+</sup> pump</b> in cardiac muscle cells.',
+    ask: 'Follow the chain. Predict each change.',
+    fig: { kind: 'chain', cap: 'Primary and secondary transport linked', nodes: [
+      {t:'Na<sup>+</sup>/K<sup>+</sup> pump', changed:'Slowed'},
+      {t:'Na<sup>+</sup> inside the cell', q:'up', r:0},
+      {t:'Na<sup>+</sup> gradient into the cell', q:'down', r:1},
+      {t:'Ca<sup>2+</sup> removal by NCX', q:'down', r:2},
+      {t:'Ca<sup>2+</sup> inside the cell', q:'up', r:3},
+      {t:'Strength of contraction', q:'up', r:4}
+    ]},
+    rows: [
+      {v:'Na<sup>+</sup> inside the cell', a:'up', why:'Less Na<sup>+</sup> is pumped out while it keeps leaking in.'},
+      {v:'Na<sup>+</sup> gradient into the cell', a:'down', why:'Higher Na<sup>+</sup> inside shrinks the difference.'},
+      {v:'Ca<sup>2+</sup> removal by NCX', a:'down', why:'The exchanger runs on the Na<sup>+</sup> gradient, which is now weaker.'},
+      {v:'Ca<sup>2+</sup> inside the cell', a:'up', why:'Less is removed, so more is stored and released each beat.'},
+      {v:'Strength of contraction', a:'up', why:'More Ca<sup>2+</sup>, more cross-bridges, stronger beat.'}
+    ],
+    alone: 60, team: 120,
+    notes: [
+      'This is the textbook mechanism for digoxin’s positive inotropic effect in heart failure. It is a five-step chain that rests entirely on today’s two ideas: the pump builds the Na<sup>+</sup> gradient, and the exchanger spends it.',
+      'The therapeutic window is narrow. Too much digoxin overloads cells with Ca<sup>2+</sup> and causes arrhythmias. Low plasma K<sup>+</sup> makes toxicity worse, because K<sup>+</sup> and digoxin compete at the same site on the pump.'
+    ]
+  },
+  {
+    type: 'predict', solver: true, comp: 'C030', tag: 'Low K<sup>+</sup> and digoxin',
+    scenario: 'A patient on a steady digoxin dose starts a water pill that drops his blood K<sup>+</sup> to <b>3.0 mmol/L</b> (normal 3.5 to 5.0). His digoxin dose does not change.',
+    ask: 'What happens in his heart muscle cells?',
+    options: [
+      {t:'Digoxin binds less, so its effect wears off.', why:'It is the other way around. K<sup>+</sup> competes with digoxin at the pump, so less K<sup>+</sup> means more digoxin binds.'},
+      {t:'The Ca<sup>2+</sup> channels stop opening, so the beats get weaker.', why:'Low K<sup>+</sup> does not close the Ca<sup>2+</sup> channels here. Ca<sup>2+</sup> builds up, and the beats get stronger and then irregular.'},
+      {t:'More digoxin binds the pump, so Na<sup>+</sup> inside rises further and Ca<sup>2+</sup> builds up.', ok:true, why:'With less K<sup>+</sup> competing, the same dose blocks more pumps. Every step after the pump follows: more Na<sup>+</sup> inside, a slower exchanger, more Ca<sup>2+</sup>.'},
+      {t:'The exchanger speeds up and clears Ca<sup>2+</sup> faster.', why:'The exchanger runs on the Na<sup>+</sup> gradient. More Na<sup>+</sup> inside means a smaller gradient, so it slows down.'}
+    ],
+    notes: ['Run it live: press S, add digoxin, then Low blood K<sup>+</sup>. Students should see Ca<sup>2+</sup> climb and, with time, extra beats. This sets up the Challenge that follows.']
+  },
+  {
+    type: 'challenge', id: 'digoxin',
+    notes: ['Give teams 6 to 8 minutes. Have them write answers on the print sheet, then call on two teams for question 2 and question 4.']
+  },
+  {
+    type: 'teach', comp: 'C031', eyebrow: 'Saturation',
+    title: 'Carriers have a top speed', hl: 'top speed',
+    fig: { kind: 'trace', cap: 'Transport rate versus solute concentration', ymin: 0, ymax: 100, ticks: [0, 50, 100], yl: 'Transport rate (% of max)',
+      alt: 'Carrier-mediated transport rises and then plateaus at the transport maximum; simple diffusion keeps rising in a straight line',
+      pts: [[0,0],[1,40],[2,62],[3,75],[4,83],[6,91],[8,95],[10,97]],
+      pts2: [[0,0],[10,90]],
+      lines: [{y:100, l:'Transport maximum (Tm)'}],
+      labels: [{x:6, y:91, l:'Carrier (solid)', dy:-14}, {x:5, y:45, l:'Simple diffusion (dashed)', dy:26}]
+    },
+    points: [
+      'When every carrier is busy, the rate cannot go higher: <b>transport maximum</b>.',
+      'Simple diffusion has no maximum. It keeps rising with concentration.'
+    ],
+    notes: [
+      'The transport maximum depends on how many carriers there are and how fast each one cycles. Cells can raise it by inserting more carriers, which is exactly what insulin does with GLUT4 in muscle and fat cells.',
+      'Kidney application: the proximal tubule reabsorbs essentially all filtered glucose at normal plasma levels. Once plasma glucose rises above roughly 180 to 200 mg/dL, the filtered load exceeds what the SGLT carriers can handle, and glucose spills into the urine. That is glucosuria, one of the classic signs of uncontrolled diabetes.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C031', tag: 'Push past the maximum',
+    scenario: 'A patient with uncontrolled diabetes has plasma glucose of <b>350 mg/dL</b>. Her kidney carriers saturate at about 200 mg/dL.',
+    ask: 'Predict each change.',
+    rows: [
+      {v:'Glucose filtered into the tubule', a:'up', why:'Filtration follows plasma concentration, and plasma glucose is high.'},
+      {v:'Glucose reabsorbed', a:'Stays at Tm', why:'Every carrier is already working as fast as it can.'},
+      {v:'Glucose in the urine', a:'up', why:'Whatever is filtered above the transport maximum cannot be reabsorbed.'},
+      {v:'Urine volume', a:'up', why:'Glucose left in the tubule holds water with it, which is why diabetes causes frequent urination.'}
+    ],
+    notes: [
+      'SGLT2 inhibitor drugs such as empagliflozin lower blood glucose by deliberately reducing reabsorption, so patients excrete glucose even at near-normal plasma levels. Same concept, used on purpose.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C032', eyebrow: 'Vesicular transport',
+    title: 'Big cargo moves in membrane bubbles', hl: 'membrane bubbles',
+    fig: { kind: 'table', cap: 'Compare', head: ['Process', 'Trigger', 'Cargo', 'Energy'], rows: [
+      ['Phagocytosis', 'Contact with a particle', 'Bacteria, debris', 'ATP'],
+      ['Pinocytosis', 'Ongoing', 'Extracellular fluid', 'ATP'],
+      ['Receptor-mediated endocytosis', 'Ligand binds receptor', 'LDL cholesterol, iron', 'ATP'],
+      ['Exocytosis', 'Usually a rise in Ca<sup>2+</sup>', 'Hormones, neurotransmitters', 'ATP']
+    ]},
+    notes: [
+      'All vesicular transport requires energy. Phagocytosis uses the actin cytoskeleton to extend pseudopods around a particle; it is mainly done by white blood cells.',
+      'Receptor-mediated endocytosis concentrates a specific ligand at clathrin-coated pits. LDL cholesterol enters cells this way. In familial hypercholesterolemia, the LDL receptor is defective, so LDL stays in the blood.',
+      'Regulated exocytosis is triggered by a rise in intracellular Ca<sup>2+</sup>. This is how neurotransmitters are released (L14) and how many hormones are secreted.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C033', eyebrow: 'Across an epithelium',
+    title: 'Two membranes, two different sets of transporters', hl: 'two different sets',
+    fig: { kind: 'chain', dir: 'row', cap: 'Glucose absorption in the small intestine', nodes: [
+      {t:'Lumen'}, {t:'Apical: SGLT (Na<sup>+</sup> + glucose in)'}, {t:'Cell'}, {t:'Basolateral: GLUT2 (glucose out), Na<sup>+</sup>/K<sup>+</sup> pump (Na<sup>+</sup> out)'}, {t:'Blood'}
+    ]},
+    points: [
+      '<b>Apical</b> membrane faces the lumen. <b>Basolateral</b> faces the blood.',
+      'Glucose goes in by secondary active transport, out by facilitated diffusion.',
+      'The basolateral pump keeps cell Na<sup>+</sup> low so SGLT keeps working.'
+    ],
+    notes: [
+      'Polarized epithelia put different transporters on each side, held apart by tight junctions. This arrangement lets glucose be absorbed even when its concentration in the lumen is lower than in the blood.',
+      'Oral rehydration solution uses this pathway on purpose: glucose and Na<sup>+</sup> in the right ratio drive Na<sup>+</sup> absorption through SGLT, and water follows osmotically. It has saved millions of lives in cholera and other diarrheal illness.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C033', tag: 'Turn off the basolateral pump',
+    scenario: 'An intestinal cell’s <b>basolateral Na<sup>+</sup>/K<sup>+</sup> pumps are blocked</b>. The apical SGLT carriers themselves are untouched.',
+    ask: 'Predict each change over the next several minutes.',
+    fig: { kind: 'chain', cap: 'Same epithelium, one transporter off', nodes: [
+      {t:'Basolateral Na<sup>+</sup>/K<sup>+</sup> pump', changed:'Blocked'},
+      {t:'Na<sup>+</sup> inside the cell', q:'up', r:0},
+      {t:'Na<sup>+</sup> gradient from lumen into cell', q:'down', r:1},
+      {t:'Glucose uptake through SGLT', q:'down', r:2}
+    ]},
+    rows: [
+      {v:'Na<sup>+</sup> inside the cell', a:'up', why:'Na<sup>+</sup> keeps entering through SGLT and is not pumped out.'},
+      {v:'Na<sup>+</sup> gradient from lumen into cell', a:'down', why:'The inside fills with Na<sup>+</sup>, so the gradient shrinks.'},
+      {v:'Glucose uptake through SGLT', a:'down', why:'SGLT runs on the Na<sup>+</sup> gradient. A primary transporter failing stops the secondary one too.'}
+    ],
+    notes: [
+      'Same logic as the digoxin chain: the carrier did not change, its power source did. Students should start recognizing this pattern across tissues.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C029', tag: 'Name the transport', head: ['Process', 'Type', 'Why'],
+    scenario: 'Four ways something crosses a membrane.',
+    ask: 'Simple diffusion, facilitated diffusion, primary active, secondary active, or vesicular?',
+    rows: [
+      {v:'O<sub>2</sub> entering a red blood cell', a:'Simple diffusion', why:'Small and nonpolar, crosses the lipid directly.'},
+      {v:'Glucose entering a muscle cell through GLUT4', a:'Facilitated diffusion', why:'Carrier, downhill, no energy.'},
+      {v:'Ca<sup>2+</sup> pumped into the sarcoplasmic reticulum', a:'Primary active', why:'A Ca<sup>2+</sup>-ATPase uses ATP directly.'},
+      {v:'A neutrophil engulfing a bacterium', a:'Vesicular', why:'Phagocytosis wraps the particle in membrane.'}
+    ],
+    notes: [
+      'Have teams name the clue word in each row: small and nonpolar, carrier downhill, ATP directly, engulf. That is the decision tree.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Facilitated diffusion is downhill. Active transport is uphill and needs energy from ATP or a gradient.',
+      'The Na<sup>+</sup>/K<sup>+</sup> pump builds the Na<sup>+</sup> gradient that powers secondary transport.',
+      'Carriers saturate. Above the transport maximum, the extra spills over.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

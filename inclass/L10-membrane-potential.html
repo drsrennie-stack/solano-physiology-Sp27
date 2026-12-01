@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L10 Membrane potential</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L10', module: 1, unit: 'Nervous',
+  title: 'Membrane potential', hl: 'potential',
+  sub: 'Tue Feb 2, 2027. Why every cell is slightly negative inside, and what changes that number.',
+  comps: [
+    ['C035','Ion distribution and electrochemical gradients'],
+    ['C036','Nernst equation'],
+    ['C037','Resting membrane potential'],
+    ['C038','Ion channel gating'],
+    ['C039','Depolarization and hyperpolarization']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C035', eyebrow: 'Ion distribution',
+    title: 'Each ion has a chemical push and an electrical push', hl: 'electrical push',
+    fig: { kind: 'table', cap: 'Typical concentrations (mmol/L)', head: ['Ion', 'Outside', 'Inside', 'Chemical gradient pushes it'], rows: [
+      ['K<sup>+</sup>', '5', '150', 'Out'],
+      ['Na<sup>+</sup>', '145', '15', 'In'],
+      ['Cl<sup>−</sup>', '108', '10', 'In'],
+      ['Ca<sup>2+</sup>', '1', '0.0001', 'In']
+    ], note: 'Values follow common textbook figures and vary slightly between sources.'},
+    points: [
+      '<b>Chemical</b> gradient: high concentration to low.',
+      '<b>Electrical</b> gradient: toward the opposite charge.',
+      'Add them together: the <b>electrochemical gradient</b>.'
+    ],
+    notes: [
+      'A resting cell is negative inside. That negative charge attracts cations inward and repels anions outward. For Na<sup>+</sup>, both forces point inward, so its electrochemical gradient into the cell is very large. For K<sup>+</sup>, the chemical force points out and the electrical force points in; the chemical force is slightly bigger at rest, so K<sup>+</sup> tends to leak out.',
+      'Ca<sup>2+</sup> inside the cytosol is extraordinarily low, about 10,000 times lower than outside. That huge gradient is why opening even a few Ca<sup>2+</sup> channels produces a large, fast signal.',
+      'Only a tiny number of ions actually need to move to create a membrane potential. Bulk concentrations on each side stay essentially the same. The charge separation sits right at the membrane.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C036', eyebrow: 'Equilibrium potential',
+    title: 'The voltage that exactly balances an ion’s gradient', hl: 'exactly balances',
+    points: [
+      'E<sub>ion</sub> = (61 / z) × log (out / in) at body temperature.',
+      'At E<sub>ion</sub>, there is <b>no net movement</b> of that ion.',
+      'If the membrane is away from E<sub>ion</sub>, the ion moves to pull it back.'
+    ],
+    fig: { kind: 'table', cap: 'Equilibrium potentials from the table', head: ['Ion', 'Calculation', 'E<sub>ion</sub>'], rows: [
+      ['K<sup>+</sup>', '61 × log (5/150)', 'about −90 mV'],
+      ['Na<sup>+</sup>', '61 × log (145/15)', 'about +60 mV'],
+      ['Cl<sup>−</sup>', '−61 × log (108/10)', 'about −63 mV']
+    ]},
+    notes: [
+      'The Nernst equation gives the membrane potential at which the electrical force on one ion exactly cancels its chemical force. The 61 comes from RT/F at body temperature converted to base-10 logs, in millivolts. z is the ion’s charge, so the sign flips for anions and the value halves for Ca<sup>2+</sup>.',
+      'C036 is about using the sign, not grinding the numbers. A cation that is more concentrated outside has a positive equilibrium potential (Na<sup>+</sup>). A cation more concentrated inside has a negative one (K<sup>+</sup>).',
+      'The rule students should leave with: when channels for an ion open, the ion moves in the direction that pushes the membrane potential toward that ion’s equilibrium potential. Open Na<sup>+</sup> channels, the cell heads toward +60. Open K<sup>+</sup> channels, the cell heads toward −90.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C037', eyebrow: 'Resting membrane potential',
+    title: 'At rest, the membrane listens mostly to K⁺', hl: 'mostly to K',
+    fig: { kind: 'trace', cap: 'Where the resting potential sits', ymin: -100, ymax: 80, ticks: [-90, -70, 0, 60], yl: 'mV',
+      alt: 'Number line showing E K at minus 90, resting potential at minus 70, and E Na at plus 60',
+      pts: [[0,-70],[10,-70]],
+      lines: [{y:60, l:'E Na about +60 mV', c:'#8B1E2D', tc:'#8B1E2D'}, {y:-90, l:'E K about −90 mV'}, {y:0, l:'0 mV', c:'#D9DCE3'}],
+      labels: [{x:5, y:-70, l:'Resting neuron about −70 mV', dy:-14, anchor:'middle'}]
+    },
+    points: [
+      'At rest, many K<sup>+</sup> leak channels are open, few Na<sup>+</sup> channels are.',
+      'So the resting potential sits <b>near E<sub>K</sub></b>, pulled a little toward E<sub>Na</sub>.',
+      'The <b>Goldman equation</b> weights each ion by how permeable the membrane is to it.'
+    ],
+    notes: [
+      'The Goldman-Hodgkin-Katz equation is the Nernst equation extended to several ions at once. In words: each ion pulls the membrane potential toward its own equilibrium potential, and the strength of its pull is proportional to the membrane’s permeability to it. At rest in a neuron, permeability to K<sup>+</sup> is many times greater than to Na<sup>+</sup>, so K<sup>+</sup> wins most of the tug of war.',
+      'That is why the resting potential (about −70 mV in a typical neuron, closer to −90 mV in skeletal and cardiac muscle) is near E<sub>K</sub> but not at it. The small Na<sup>+</sup> leak pulls it a little less negative.',
+      'The Na<sup>+</sup>/K<sup>+</sup> pump adds a few millivolts of its own because it is electrogenic, but its main role is maintaining the gradients that make the leak potentials possible.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C037', tag: 'Change the outside K⁺',
+    scenario: 'A patient in kidney failure (from L02) now has plasma K<sup>+</sup> of <b>7.5 mmol/L</b> instead of 5.',
+    ask: 'Predict each change in a resting neuron.',
+    fig: { kind: 'chain', cap: 'Same membrane, smaller K⁺ gradient', nodes: [
+      {t:'Extracellular K<sup>+</sup>', changed:'7.5 mmol/L'},
+      {t:'K<sup>+</sup> concentration gradient', q:'down', r:0},
+      {t:'E<sub>K</sub> (becomes about −79 mV)', q:'Less neg', r:1},
+      {t:'Resting membrane potential', q:'Less neg', r:2}
+    ]},
+    rows: [
+      {v:'K<sup>+</sup> concentration gradient', a:'down', why:'Outside rose while inside stayed about the same.'},
+      {v:'E<sub>K</sub>', a:'Less negative', why:'61 × log (7.5/150) is about −79 mV instead of −90.'},
+      {v:'Resting membrane potential', a:'Less negative (depolarized)', why:'Rest sits near E<sub>K</sub>, so when E<sub>K</sub> moves up, rest moves with it.'}
+    ],
+    alone: 60, team: 120,
+    notes: [
+      'This is hyperkalemia, and the reason it is dangerous: depolarized cardiac cells change their excitability and conduction, which can cause fatal arrhythmias. Students will complete this story in L13 when they see what sustained depolarization does to Na<sup>+</sup> channels.',
+      'If a team asks why only the outside changed: most K<sup>+</sup> is inside cells, so adding K<sup>+</sup> to the ECF changes the small outside number proportionally much more than the large inside number.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C037', tag: 'Change the Na⁺ instead',
+    scenario: 'Same logic, different ion. In a simulation, you raise extracellular <b>Na<sup>+</sup> by the same amount</b> that K<sup>+</sup> rose: 2.5 mmol/L, from 145 to 147.5.',
+    ask: 'Which statement is correct?',
+    options: [
+      {t:'The resting potential shifts as much as it did for K<sup>+</sup>, because the change was the same size.', why:'Size of the concentration change is only half the story. The membrane is far less permeable to Na<sup>+</sup> at rest.'},
+      {t:'The resting potential barely changes, because the resting membrane is much less permeable to Na<sup>+</sup> than to K<sup>+</sup>.', ok:true, why:'In the Goldman equation, an ion with low permeability has little say over the resting potential.'},
+      {t:'The resting potential becomes more negative, because Na<sup>+</sup> is positive.', why:'Adding Na<sup>+</sup> outside raises E<sub>Na</sub> slightly, which would pull rest a tiny bit more positive, not more negative.'},
+      {t:'The cell fires an action potential immediately.', why:'Without opening Na<sup>+</sup> channels, a change in outside Na<sup>+</sup> does not trigger an action potential at rest.'}
+    ],
+    notes: [
+      'This is the C040 lab result students will record: changing K<sup>+</sup> moves the resting potential far more than changing Na<sup>+</sup> by the same amount. With a resting permeability ratio near 1 K<sup>+</sup> to 0.05 Na<sup>+</sup>, the Goldman equation gives about a 5 mV depolarization for the K<sup>+</sup> change and well under 1 mV for the Na<sup>+</sup> change.', 'Keep the change in absolute amounts. A large percentage rise in Na<sup>+</sup> (for example, +50 percent, to about 218 mmol/L) would shift the potential noticeably, because outside Na<sup>+</sup> starts so high. That is not the comparison C040 asks about.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C038', eyebrow: 'Ion channels',
+    title: 'Four ways to open a channel', hl: 'Four ways',
+    fig: { kind: 'table', cap: 'Gating types', head: ['Channel', 'Opened by', 'Example location'], rows: [
+      ['Leak', 'Always partly open', 'K<sup>+</sup> leak channels in every neuron at rest'],
+      ['Voltage-gated', 'A change in membrane potential', 'Na<sup>+</sup> and K<sup>+</sup> channels along the axon'],
+      ['Ligand-gated', 'A chemical binding', 'Acetylcholine receptors at the neuromuscular junction'],
+      ['Mechanically gated', 'Stretch or pressure', 'Touch receptors, hair cells of the inner ear']
+    ]},
+    notes: [
+      'Channels are selective by pore size and charge. A voltage-gated Na<sup>+</sup> channel has two gates, an activation gate and an inactivation gate, which matters a great deal in L13.',
+      'Temperature-sensitive channels (TRP channels) are another group that students may see in the sensory unit; capsaicin from chili peppers activates the heat-sensing TRPV1 channel, which is why spicy food feels hot.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C039', eyebrow: 'Vocabulary of change',
+    title: 'Name the direction, not the voltage', hl: 'direction',
+    fig: { kind: 'trace', cap: 'Label each change on a tracing', ymin: -90, ymax: 40, ticks: [-80, -70, 0, 30], yl: 'mV',
+      alt: 'Tracing from rest at minus 70 depolarizing past zero to overshoot, repolarizing, then hyperpolarizing below rest',
+      pts: [[0,-70],[2,-70],[3,-55],[4,30],[5,-20],[6,-70],[7,-80],[9,-75],[11,-70],[13,-70]],
+      lines: [{y:0, l:'0 mV', c:'#D9DCE3'}],
+      labels: [{x:3, y:-55, l:'Depolarization', anchor:'end', dx:-12, dy:4}, {x:4, y:30, l:'Overshoot', dx:12, dy:6}, {x:5, y:-20, l:'Repolarization', dx:12, dy:6}, {x:7, y:-80, l:'Hyperpolarization', dx:12, dy:18}]
+    },
+    points: [
+      '<b>Depolarization</b>: less negative than rest.',
+      '<b>Repolarization</b>: returning toward rest.',
+      '<b>Hyperpolarization</b>: more negative than rest.',
+      '<b>Overshoot</b>: the part above 0 mV.'
+    ],
+    notes: [
+      'The words describe direction relative to rest, not a fixed voltage. A change from −70 to −60 mV is a depolarization even though the inside is still negative.',
+      'Students commonly say "the cell becomes positive" for any depolarization. Correct it now: depolarization only means less negative than before.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C039', tag: 'Open one channel type', head: ['Channel that opens', 'Membrane moves toward', 'Name of the change'],
+    scenario: 'A neuron rests at −70 mV. In each row, a different channel opens.',
+    ask: 'Where does the membrane head, and what is the change called?',
+    rows: [
+      {v:'Na<sup>+</sup> channels', a:'E<sub>Na</sub> (+60 mV)', why:'Na<sup>+</sup> rushes in, the inside becomes less negative: depolarization.'},
+      {v:'K<sup>+</sup> channels', a:'E<sub>K</sub> (−90 mV)', why:'K<sup>+</sup> leaves, the inside becomes more negative: hyperpolarization.'},
+      {v:'Ca<sup>2+</sup> channels', a:'E<sub>Ca</sub> (very positive)', why:'Ca<sup>2+</sup> enters: depolarization, plus a chemical Ca<sup>2+</sup> signal inside.'},
+      {v:'Cl<sup>−</sup> channels', a:'E<sub>Cl</sub> (about −63 mV)', why:'Small change, sometimes a slight depolarization, but it holds the cell near rest and makes it harder to excite.'}
+    ],
+    notes: [
+      'The Cl<sup>−</sup> row previews inhibition in L15. Whether opening Cl<sup>−</sup> channels hyperpolarizes or slightly depolarizes depends on E<sub>Cl</sub> in that particular cell. Either way, it clamps the membrane near E<sub>Cl</sub> and opposes depolarization, which is why GABA-A and glycine receptors are inhibitory.',
+      'This table is the single most reusable tool in the nervous unit. Students should be able to rebuild it from the four equilibrium potentials.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Open a channel and the membrane heads toward that ion’s equilibrium potential.',
+      'At rest, K<sup>+</sup> permeability dominates, so rest sits near E<sub>K</sub>.',
+      'Raise outside K<sup>+</sup> and the cell depolarizes. Raise outside Na<sup>+</sup> and little happens at rest.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

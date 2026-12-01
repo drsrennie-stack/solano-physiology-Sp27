@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L12 Graded potentials and threshold</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L12', module: 1, unit: 'Nervous',
+  title: 'Graded potentials and threshold', hl: 'threshold',
+  sub: 'Thu Feb 4, 2027. Small local signals that fade with distance, and the one spot where they decide whether the neuron fires.',
+  comps: [
+    ['C055','Graded potentials'],
+    ['C057','Threshold and all or none'],
+    ['C058','Coding of stimulus intensity']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C055', eyebrow: 'Graded potentials',
+    title: 'Bigger stimulus, bigger graded potential', hl: 'bigger graded potential',
+    points: [
+      'Starts where channels open: dendrites or cell body.',
+      'Size is <b>graded</b>: proportional to the stimulus.',
+      'Can be depolarizing or hyperpolarizing.',
+      'Spreads in all directions and <b>fades with distance</b>.'
+    ],
+    fig: { kind: 'trace', cap: 'Same stimulus site, recorded farther away', ymin: -72, ymax: -50, ticks: [-70, -65, -60, -55], yl: 'mV',
+      alt: 'Graded potential that is largest at the stimulus site and smaller at each point farther away',
+      pts: [[0,-70],[1,-70],[1.2,-56],[3,-70],[4,-70],[4.2,-61],[6,-70],[7,-70],[7.2,-66],[9,-70],[10,-70]],
+      lines: [{y:-55, l:'Threshold about −55 mV'}],
+      labels: [{x:1.2, y:-56, l:'At the site', dy:-12}, {x:4.2, y:-61, l:'Farther', dy:-12}, {x:7.2, y:-66, l:'Farthest', dy:-12}]
+    },
+    notes: [
+      'A graded potential begins when a stimulus opens channels, for example ligand-gated channels at a synapse or mechanically gated channels in a sensory ending. The more channels that open, the more charge enters and the larger the change in membrane potential.',
+      'Why it fades (C055 asks for both terms): current leak, because some charge escapes through open leak channels in the membrane as it spreads; and cytoplasmic resistance, because the cytoplasm resists the flow of charge along the inside of the cell. Each bit of membrane loses a little, so the amplitude falls with distance.',
+      'Ohm’s law (V = IR) connects these ideas. Conductance is the inverse of resistance: opening more channels raises conductance, so more current flows for the same driving force. That is why more open channels means a bigger graded potential.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C057', eyebrow: 'Threshold',
+    title: 'The trigger zone is where the decision is made', hl: 'decision',
+    points: [
+      'Graded potentials spread to the <b>trigger zone</b>.',
+      'If the trigger zone reaches <b>threshold</b> (about −55 mV), an action potential fires.',
+      'Below threshold: nothing travels down the axon.',
+      'Above threshold: a full-size action potential, every time.'
+    ],
+    callout: '<b>All or none</b>: a stronger stimulus does not make a bigger action potential.',
+    notes: [
+      'Threshold represents the point at which enough voltage-gated Na<sup>+</sup> channels open that Na<sup>+</sup> entry outpaces K<sup>+</sup> leaving. Past that point, depolarization opens more Na<sup>+</sup> channels, which causes more depolarization: a positive feedback loop (callback to L01).',
+      'Action potential amplitude is fixed because the peak is set by the ion gradients and channel behavior (approaching E<sub>Na</sub> until Na<sup>+</sup> channels inactivate), not by the stimulus. A stronger stimulus just reaches threshold sooner or more often.',
+      'Subthreshold graded potentials are not wasted: they can add together (summation, L15).'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C055', tag: 'Move the stimulus',
+    scenario: 'The same stimulus produces a +20 mV graded potential at a dendrite. Now the stimulus is applied to a dendrite <b>much farther from the trigger zone</b>.',
+    ask: 'Predict each change.',
+    fig: { kind: 'chain', cap: 'Same graded potential, longer trip', nodes: [
+      {t:'Distance to the trigger zone', changed:'Longer'},
+      {t:'Size at the stimulus site', q:'none', r:0},
+      {t:'Size when it reaches the trigger zone', q:'down', r:1},
+      {t:'Chance of an action potential', q:'down', r:2}
+    ]},
+    rows: [
+      {v:'Size at the stimulus site', a:'none', why:'Same stimulus, same channels opening, same starting size.'},
+      {v:'Size at the trigger zone', a:'down', why:'More distance means more current leak and more cytoplasmic resistance along the way.'},
+      {v:'Chance of an action potential', a:'down', why:'A smaller graded potential is less likely to bring the trigger zone to threshold.'}
+    ],
+    notes: [
+      'This is why synapses close to the cell body and trigger zone have more influence than synapses at the far tips of dendrites. Location on the neuron is part of the code.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C055', tag: 'Change the membrane',
+    scenario: 'Same distance as before, but now <b>more leak channels are open</b> along the dendrite.',
+    ask: 'Predict each change.',
+    rows: [
+      {v:'Current lost across the membrane', a:'up', why:'Each open leak channel is another exit for charge.'},
+      {v:'Size of the graded potential at the trigger zone', a:'down', why:'More leak means faster decay with distance.'},
+      {v:'Chance of an action potential', a:'down', why:'The neuron is harder to excite.'}
+    ],
+    notes: [
+      'This is the mechanism behind shunting inhibition: opening channels that do not themselves change the voltage much (for example, Cl<sup>−</sup> channels near E<sub>Cl</sub>) still lets depolarizing current leak away. Preview for L15.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C058', eyebrow: 'Coding intensity',
+    title: 'If every spike is the same size, strength is coded by how many', hl: 'how many',
+    fig: { kind: 'compare', cap: 'Two codes', cols: [
+      {h:'Frequency coding', items:['A stronger stimulus makes a larger graded potential','The trigger zone stays above threshold longer','Action potentials fire more often','Weak: few per second. Strong: many per second']},
+      {h:'Population coding', items:['A stronger stimulus activates more receptors','More sensory neurons fire at once','The CNS reads the number of active neurons']}
+    ]},
+    notes: [
+      'Frequency coding: a larger graded potential holds the trigger zone above threshold for longer, so the neuron fires repeatedly, limited by the refractory period (L13). Firing frequency rises with stimulus strength.',
+      'Population coding: stronger stimuli spread over a larger area or exceed the thresholds of more receptors, so more afferent neurons are recruited.',
+      'Neurotransmitter release at the terminal tracks frequency: more action potentials per second, more transmitter released. The signal that was coded as frequency becomes an amount of chemical again at the synapse.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C058', tag: 'Turn up the stimulus',
+    scenario: 'You press on your fingertip lightly, then <b>much harder</b>. Each touch receptor’s sensory neuron is recorded.',
+    ask: 'Which change is correct for the harder press?',
+    options: [
+      {t:'Each action potential is taller.', why:'Action potentials are all or none. Height does not change with stimulus strength.'},
+      {t:'The action potentials travel faster.', why:'Conduction velocity depends on axon diameter and myelin, not stimulus strength.'},
+      {t:'The threshold of each neuron drops.', why:'Threshold is a property of the trigger zone. The stimulus reaches it more easily; the threshold itself does not move.'},
+      {t:'Each neuron fires more often, and more neurons fire.', ok:true, why:'Frequency coding and population coding both increase with stimulus strength.'}
+    ],
+    notes: [
+      'The taller-spike answer is the most common wrong one. Take a moment with it: if you hear a student say "a bigger action potential," go back to the all-or-none slide.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C057', tag: 'Same logic, below threshold', head: ['Graded potential at trigger zone', 'Action potential?', 'Why'],
+    scenario: 'A neuron rests at −70 mV with threshold at −55 mV.',
+    ask: 'Does each graded potential, as it arrives at the trigger zone, trigger an action potential?',
+    rows: [
+      {v:'+10 mV', a:'No', why:'−70 + 10 = −60 mV, below threshold.'},
+      {v:'+15 mV', a:'Yes', why:'−70 + 15 = −55 mV, reaches threshold.'},
+      {v:'+30 mV', a:'Yes, same size', why:'Reaches threshold sooner and may fire more than once, but each action potential is the same height.'},
+      {v:'−10 mV', a:'No', why:'A hyperpolarizing graded potential moves the trigger zone away from threshold.'}
+    ],
+    notes: [
+      'This sets up summation in L15: two +10 mV potentials that arrive close together can add up to +20 mV and cross threshold.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Graded potentials fade with distance because of current leak and cytoplasmic resistance.',
+      'The trigger zone must reach threshold for an action potential.',
+      'Strength is coded by frequency and by how many neurons fire, never by height.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L02 Control pathways and mass balance</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L02', module: 1, unit: 'Foundations',
+  title: 'Control pathways and mass balance', hl: 'mass balance',
+  sub: 'Thu Jan 21, 2027. Who makes the decision, how far the signal travels, and how the body keeps its totals even.',
+  comps: [
+    ['C007','Local and reflex control pathways'],
+    ['C006','Feedforward control and acclimatization'],
+    ['C008','Mass balance']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C007', eyebrow: 'Who decides',
+    title: 'Local control or reflex control', hl: 'reflex control',
+    fig: { kind: 'compare', cap: 'Compare', cols: [
+      {h:'Local control', items:['The change and the response happen in the same tissue','Cells nearby sense and respond','No brain or gland involved','Fast and limited to that spot','Example: a working muscle dilates its own arterioles']},
+      {h:'Reflex control', items:['The decision is made somewhere else','Signals travel to an integrating center and back','Uses nerves, hormones, or both','Coordinates the whole body','Example: blood pressure falls, the brainstem raises heart rate']}
+    ]},
+    points: [
+      'Ask one question: <b>where is the decision made?</b>',
+      'In the same tissue: local. In a distant center: reflex.'
+    ],
+    notes: [
+      'Silverthorn separates local control, where the stimulus and response occur in the immediate vicinity of the cell or tissue, from long-distance reflex control, where an integrating center outside the tissue decides. Reflex control lets the body set priorities between organs, which local control cannot do.',
+      'Classic local example: when skeletal muscle works, O<sub>2</sub> drops and CO<sub>2</sub>, H<sup>+</sup>, K<sup>+</sup> and adenosine rise in the tissue. These act on the smooth muscle of nearby arterioles, which relax. Blood flow increases to exactly the tissue that needs it. No nerve or hormone is required.',
+      'Local and reflex control often act on the same target and can compete. During heavy exercise, sympathetic reflexes constrict arterioles throughout the body, but local metabolites in active muscle override that constriction there. Students will see this again in the cardiovascular unit.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C007', eyebrow: 'Reflex pathways',
+    title: 'Neural, endocrine, or both', hl: 'both',
+    fig: { kind: 'table', cap: 'Compare the two signal systems', head: ['Feature', 'Neural', 'Endocrine'], rows: [
+      ['Signal', 'Electrical, then a neurotransmitter', 'Hormone in the blood'],
+      ['Who receives it', 'Only the cells the neuron reaches', 'Any cell with a receptor'],
+      ['Speed', 'Milliseconds', 'Seconds to hours'],
+      ['Duration', 'Short', 'Longer'],
+      ['Coding of strength', 'Firing frequency', 'Amount of hormone']
+    ]},
+    points: [
+      'Same seven stops as the feedback loop.',
+      'The efferent path is a nerve, a hormone, or a nerve that releases a hormone.'
+    ],
+    notes: [
+      'Neural reflexes are fast and precisely targeted because the signal only reaches cells contacted by that neuron. Endocrine reflexes are slower and broadcast through the blood, so the effect depends on which cells carry the receptor.',
+      'Neuroendocrine reflexes combine both: a neuron releases a hormone into the blood. Examples are oxytocin and antidiuretic hormone from the posterior pituitary, and epinephrine from the adrenal medulla.',
+      'Strength coding is worth a sentence now because it returns in L12: neurons signal strength by how often they fire, because every action potential is the same size. Endocrine glands signal strength by how much hormone they release.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C007', eyebrow: 'Cannon’s rules for control',
+    title: 'One signal can turn a target up or down', hl: 'up or down',
+    fig: { kind: 'compare', cap: 'Two kinds of control', cols: [
+      {h:'Tonic control', items:['One signal is always on at some level','More signal or less signal moves the target both ways','Example: sympathetic tone on most arterioles','More signal: narrower vessel','Less signal: wider vessel']},
+      {h:'Antagonistic control', items:['Two signals push in opposite directions','Example: heart rate','Sympathetic neurons speed it up','Parasympathetic neurons slow it down','The rate reflects the balance']}
+    ]},
+    points: [
+      'One chemical can have <b>opposite effects</b> in different tissues, depending on the receptor.',
+      'Epinephrine narrows gut arterioles but widens some skeletal muscle arterioles.'
+    ],
+    notes: [
+      'Walter Cannon described properties of homeostatic control that Silverthorn presents as four postulates: the nervous system preserves the fitness of the internal environment; some systems are under tonic control; some are under antagonistic control; and one chemical signal can have different effects in different tissues.',
+      'Tonic control: most systemic arterioles receive a steady background of sympathetic firing. Increase the firing rate and the vessel constricts; decrease it and the vessel dilates. Nothing else needs to change.',
+      'Different effects in different tissues: epinephrine acting on alpha-1 receptors constricts arterioles in the gut and skin, while acting on beta-2 receptors it relaxes arterioles in some skeletal muscle and the smooth muscle of the airways. The receptor, not the signal, decides the response.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C007', tag: 'Sort by who decides', head: ['Response', 'Type', 'Why'],
+    scenario: 'Four responses. Find the place where the decision is made.',
+    ask: 'Local or reflex? If reflex, neural or endocrine?',
+    rows: [
+      {v:'Exercising muscle has less O<sub>2</sub>, and its own arterioles widen', a:'Local', why:'Chemicals from the working muscle act on arterioles right next to it.'},
+      {v:'You stand up, blood pressure dips, and heart rate rises', a:'Neural reflex', why:'Baroreceptors signal the brainstem, which changes autonomic output to the heart.'},
+      {v:'Blood glucose rises after a meal, and the liver stores glucose', a:'Endocrine reflex', why:'Beta cells release insulin, and insulin travels in the blood to the liver.'},
+      {v:'A cut releases histamine, and nearby capillaries leak', a:'Local', why:'Histamine is a paracrine signal acting on vessels in the same spot.'}
+    ],
+    notes: [
+      'If a team calls the glucose example local because the pancreas is "near" the liver, ask how insulin gets to the liver. Anything that has to travel in the blood to reach its target is a hormone, and the pathway is a reflex.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C007', tag: 'Block a tonic signal',
+    scenario: 'Most arterioles get a steady stream of sympathetic signals. A drug <b>blocks the receptors</b> on arteriole smooth muscle that receive those signals.',
+    ask: 'Predict each change in that arteriole.',
+    fig: { kind: 'chain', cap: 'Tonic control, signal blocked', nodes: [
+      {t:'Sympathetic receptors on arteriole muscle', changed:'Blocked'},
+      {t:'Smooth muscle contraction', q:'down', r:0},
+      {t:'Arteriole diameter', q:'up', r:1},
+      {t:'Resistance to flow', q:'down', r:2},
+      {t:'Blood flow through that arteriole', q:'up', r:3}
+    ]},
+    rows: [
+      {v:'Smooth muscle contraction', a:'down', why:'The tonic signal that kept the muscle partly contracted can no longer act.'},
+      {v:'Arteriole diameter', a:'up', why:'Less contraction means a wider vessel.'},
+      {v:'Resistance to flow', a:'down', why:'A wider tube resists flow less.'},
+      {v:'Blood flow through that arteriole', a:'up', why:'Lower resistance lets more blood through at the same pressure.'}
+    ],
+    notes: [
+      'This is how alpha-1 blockers such as prazosin lower blood pressure. Removing tonic constriction across many arterioles lowers total peripheral resistance.',
+      'Clinical tie for later: a common side effect is lightheadedness on standing, because the reflex that would constrict vessels when the patient stands up is blunted.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C006', eyebrow: 'Getting ahead of the change',
+    title: 'Feedforward acts before the change. Acclimatization changes the system.', hl: 'Acclimatization',
+    fig: { kind: 'compare', cap: 'Three ways the body adjusts', cols: [
+      {h:'Negative feedback', items:['Starts after the variable changes','Corrects the error','Example: sweating after core temperature rises']},
+      {h:'Feedforward', items:['Starts before the variable changes','Driven by a cue that a change is coming','Example: smelling food starts stomach secretion']},
+      {h:'Acclimatization', items:['Days to weeks in a new environment','The system itself is remodeled','Example: more red blood cells after weeks at altitude']}
+    ]},
+    points: [
+      'Feedforward makes the disturbance smaller, so feedback has less to fix.',
+      'Acclimatization is reversible. Come back down and it fades.'
+    ],
+    notes: [
+      'Feedforward (anticipatory) control: the sight, smell or thought of food starts saliva and gastric acid secretion through the vagus nerve before food arrives. This is the cephalic phase of digestion, which returns in the digestive unit. Heart rate and ventilation also rise in the seconds before a race starts, driven by the motor cortex rather than by any change in blood gases.',
+      'Acclimatization: when someone moves to high altitude, low arterial O<sub>2</sub> stimulates the kidneys to release erythropoietin. Over several weeks red blood cell production increases, which raises the blood’s O<sub>2</sub>-carrying capacity. Heat acclimatization over about 1 to 2 weeks makes sweating start earlier and increases sweat output, and the sweat contains less sodium.',
+      'Some textbooks use acclimation for changes produced in a lab setting and acclimatization for changes that happen in the natural environment. Students only need the second word, but the distinction appears in some books.',
+      'Biological rhythms are a related form of anticipation: cortisol rises before waking and core temperature is lowest in the early morning, whether or not anything has changed outside.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C006', tag: 'Name the control', head: ['Scenario', 'Type', 'Why'],
+    scenario: 'Four athletes. Look at <b>when</b> the response starts and <b>how long</b> it took to develop.',
+    ask: 'Feedforward, negative feedback, or acclimatization?',
+    rows: [
+      {v:'A sprinter’s heart rate rises in the starting blocks before the gun', a:'Feedforward', why:'Nothing in the blood has changed yet. The brain is anticipating the work.'},
+      {v:'A runner sweats after 15 minutes as core temperature rises', a:'Negative feedback', why:'The response started after the variable changed and pushes it back.'},
+      {v:'After three weeks training in Denver, a cyclist’s red blood cell count is higher', a:'Acclimatization', why:'Weeks in a new environment changed the system itself.'},
+      {v:'Smelling pizza before eating, a student’s stomach starts secreting acid', a:'Feedforward', why:'Secretion starts from a cue that food is coming, before food arrives.'}
+    ],
+    notes: [
+      'Point out the decision rule students can use: before the change is feedforward; after the change and fixing it is feedback; days to weeks and the system itself is different is acclimatization.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C008', eyebrow: 'Mass balance',
+    title: 'What comes in must equal what goes out', hl: 'equal',
+    points: [
+      'Total in body = intake + production − excretion − metabolism',
+      'If the total is steady, <b>in = out</b>.',
+      '<b>Mass flow</b> = concentration × volume flow.',
+      'The kidneys adjust output to match whatever came in.'
+    ],
+    fig: { kind: 'table', cap: 'Typical daily water balance, adult (L/day)', head: ['In', 'L', 'Out', 'L'], rows: [
+      ['Food and drink', '2.2', 'Urine', '1.5'],
+      ['Made by metabolism', '0.3', 'Skin and lungs (insensible)', '0.9'],
+      ['', '', 'Feces', '0.1'],
+      ['<b>Total</b>', '<b>2.5</b>', '<b>Total</b>', '<b>2.5</b>']
+    ], note: 'Values are approximate and vary with diet, climate and activity.'},
+    notes: [
+      'Mass balance is the bookkeeping rule behind every homeostatic variable. The body has a pool of each substance. Inputs are intake (through the gut or lungs) and production by metabolism. Outputs are excretion (urine, feces, breath, sweat) and metabolism, where the substance is converted to something else.',
+      'Mass flow is the amount of a substance moving per unit time: concentration times volume flow. If urine flow is 1 L/day and urine Na<sup>+</sup> is 140 mmol/L, Na<sup>+</sup> excretion is 140 mmol/day. This is the same idea as clearance, which Silverthorn introduces here and which returns in the renal unit.',
+      'Insensible water loss (evaporation from skin and airways) cannot be regulated for homeostasis. Urine output is the adjustable output, which is why the kidney is the main organ of water and salt balance.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C008', tag: 'Run the numbers',
+    scenario: 'A student eats <b>150 mmol of Na<sup>+</sup></b> a day. Sweat and feces together lose <b>10 mmol</b> a day. Her body Na<sup>+</sup> is steady.',
+    ask: 'How much Na<sup>+</sup> must her kidneys excrete each day?',
+    options: [
+      {t:'10 mmol/day', why:'That is only the loss through sweat and feces. It leaves out the kidneys entirely.'},
+      {t:'150 mmol/day', why:'This would only be right if sweat and feces lost nothing. Here they lose 10.'},
+      {t:'160 mmol/day', why:'This adds the 10 instead of subtracting it. Her body would lose Na<sup>+</sup> every day.'},
+      {t:'140 mmol/day', ok:true, why:'Steady total means in equals out: 150 in, so 10 + urine = 150, and urine = 140.'}
+    ],
+    notes: [
+      'Have teams write the equation before the number: intake + production = excretion + metabolism. Na<sup>+</sup> is not produced or metabolized, so intake = excretion.',
+      'Clinical tie: daily Na<sup>+</sup> intake in the US commonly runs about 3,400 mg, which is roughly 150 mmol. The kidneys can excrete large loads, but in heart failure and kidney disease they cannot, so Na<sup>+</sup> and water accumulate.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C008', tag: 'Change the input',
+    scenario: 'A hiker in dry heat <b>sweats 1.5 L more</b> than usual but only <b>drinks 0.5 L more</b>.',
+    ask: 'Predict each change before her body corrects it.',
+    fig: { kind: 'chain', cap: 'Same balance, outputs now larger than inputs', nodes: [
+      {t:'Sweat loss', changed:'+1.5 L'},
+      {t:'Total body water', q:'down', r:0},
+      {t:'Plasma osmolarity', q:'up', r:1},
+      {t:'Thirst', q:'up', r:2},
+      {t:'Urine volume', q:'down', r:3}
+    ]},
+    rows: [
+      {v:'Total body water', a:'down', why:'Out exceeds in by about 1 L.'},
+      {v:'Plasma osmolarity', a:'up', why:'Sweat is more dilute than plasma, so she loses more water than solute.'},
+      {v:'Thirst', a:'up', why:'Rising osmolarity is sensed in the hypothalamus and drives drinking.'},
+      {v:'Urine volume', a:'down', why:'Urine is the output she can adjust, so the kidneys conserve water.'}
+    ],
+    notes: [
+      'The kidneys cannot make up the loss. They can only stop adding to it. The only way to restore body water is intake.',
+      'Mechanism preview: osmoreceptors in the hypothalamus increase antidiuretic hormone (vasopressin) release, which makes the collecting ducts more permeable to water. Students meet this fully in the renal unit.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C008', tag: 'Same logic, new patient',
+    scenario: 'A patient’s kidneys are failing. He keeps eating the <b>same amount of K<sup>+</sup></b>, but his kidneys can now <b>excrete much less</b>.',
+    ask: 'Use the mass balance equation.',
+    rows: [
+      {v:'K<sup>+</sup> intake', a:'none', why:'His diet did not change.'},
+      {v:'K<sup>+</sup> excretion', a:'down', why:'About 90 percent of K<sup>+</sup> leaves in urine, and the kidneys are failing.'},
+      {v:'Total body K<sup>+</sup>', a:'up', why:'In now exceeds out, so the total climbs every day.'},
+      {v:'Plasma K<sup>+</sup>', a:'up', why:'The extra K<sup>+</sup> raises plasma concentration, which is hyperkalemia.'}
+    ],
+    notes: [
+      'Students will come back to this patient in L10 and L13: high plasma K<sup>+</sup> depolarizes the resting membrane potential and can cause dangerous heart rhythms. That is why K<sup>+</sup> is watched so closely in kidney failure.',
+      'The roughly 90 percent figure is a common textbook value for the share of K<sup>+</sup> excreted by the kidneys; most of the rest leaves in feces.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Find where the decision is made: in the tissue is local, somewhere else is a reflex.',
+      'Feedforward acts before the change. Feedback acts after. Acclimatization changes the system over days to weeks.',
+      'If a total is steady, everything in equals everything out.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

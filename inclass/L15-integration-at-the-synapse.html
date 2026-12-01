@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L15 Integration at the synapse</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L15', module: 1, unit: 'Nervous',
+  title: 'Integration at the synapse', hl: 'Integration',
+  sub: 'Tue Feb 9, 2027. A neuron gets thousands of inputs. How it adds them up, and how practice makes a synapse stronger.',
+  comps: [
+    ['C067','Excitatory and inhibitory postsynaptic potentials'],
+    ['C068','Summation and integration'],
+    ['C069','Presynaptic modulation'],
+    ['C070','Synaptic plasticity']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C067', eyebrow: 'EPSPs and IPSPs',
+    title: 'Excite toward threshold, inhibit away from it', hl: 'away from it',
+    fig: { kind: 'compare', cap: 'Compare', cols: [
+      {h:'EPSP (excitatory)', items:['Usually opens channels that let Na<sup>+</sup> in','Depolarizes the postsynaptic cell','Moves the trigger zone toward threshold','Glutamate at AMPA receptors']},
+      {h:'IPSP (inhibitory)', items:['Opens Cl<sup>−</sup> or K<sup>+</sup> channels','Hyperpolarizes or holds the cell near rest','Moves the trigger zone away from threshold','GABA at GABA-A receptors, glycine']}
+    ]},
+    points: [
+      'Use the L10 table: the ion whose channel opens decides the direction.'
+    ],
+    notes: [
+      'EPSPs usually come from ligand-gated cation channels that pass both Na<sup>+</sup> and K<sup>+</sup>; at rest, Na<sup>+</sup> entry dominates, so the net effect is depolarization.',
+      'IPSPs come from Cl<sup>−</sup> channels (GABA-A, glycine receptors) or K<sup>+</sup> channels (for example, GABA-B receptors through G proteins). Both pull the membrane toward a value below threshold.',
+      'Clinical: benzodiazepines and barbiturates enhance GABA-A receptor function, increasing inhibition, which is why they reduce anxiety, cause sedation and stop seizures. Strychnine blocks glycine receptors and removes spinal inhibition, causing severe muscle spasms.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C067', eyebrow: 'Fast and slow responses',
+    title: 'Channel receptors are fast. G protein receptors are slow.', hl: 'slow',
+    fig: { kind: 'compare', cap: 'Two kinds of postsynaptic receptor', cols: [
+      {h:'Ionotropic (receptor-channel)', items:['The receptor is the channel','Opens within a millisecond','Short, fast synaptic potential','Nicotinic ACh, AMPA, GABA-A']},
+      {h:'Metabotropic (GPCR)', items:['Works through a G protein and second messengers','Response starts and ends more slowly','Can open or close channels, or change gene expression','Muscarinic ACh, most amine and peptide receptors']}
+    ]},
+    points: [
+      'A <b>neuromodulator</b> acts slowly, usually through metabotropic receptors, and changes how a synapse responds rather than sending the main message.'
+    ],
+    notes: [
+      'Neurotransmitter versus neuromodulator: a neurotransmitter produces a fast, brief effect on the postsynaptic cell; a neuromodulator acts more slowly, often over a wider area and longer time, and changes the strength of synaptic transmission or the excitability of neurons. The same chemical can play either role depending on the receptor and location.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C068', eyebrow: 'Summation',
+    title: 'The trigger zone adds everything up', hl: 'adds everything up',
+    fig: { kind: 'compare', cap: 'Two ways to add', cols: [
+      {h:'Spatial summation', items:['Inputs from different synapses','Arrive at about the same time','EPSPs add, IPSPs subtract']},
+      {h:'Temporal summation', items:['Inputs from the same synapse','Arrive close together in time','The second starts before the first has faded']}
+    ]},
+    points: [
+      'Net potential at the trigger zone = rest + all EPSPs − all IPSPs.',
+      'Reach threshold, fire. Fall short, nothing travels.'
+    ],
+    notes: [
+      'Integration is the neuron’s decision-making. Each graded potential decays with distance and time (L12), so where a synapse sits and when it fires both matter. Inhibitory synapses on or near the cell body are especially powerful because they act close to the trigger zone.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C068', tag: 'Do the arithmetic',
+    scenario: 'A neuron rests at <b>−70 mV</b>, threshold <b>−55 mV</b>. At the same moment, three excitatory synapses each produce <b>+6 mV</b> and one inhibitory synapse produces <b>−5 mV</b> at the trigger zone.',
+    ask: 'Does the neuron fire?',
+    options: [
+      {t:'Yes. The three EPSPs add to +18 mV, which is more than the 15 mV needed.', why:'This leaves out the IPSP, which subtracts.'},
+      {t:'No. The net change is +13 mV, so the trigger zone only reaches −57 mV.', ok:true, why:'18 − 5 = +13 mV. −70 + 13 = −57 mV, short of −55 mV.'},
+      {t:'Yes. Any EPSP larger than the IPSP causes an action potential.', why:'The net change must reach threshold, not just be positive.'},
+      {t:'No. A single IPSP always blocks firing.', why:'An IPSP only subtracts. If the EPSPs were large enough, the neuron would still fire.'}
+    ],
+    notes: [
+      'Follow-up for fast teams: what is the smallest change that would make it fire? Remove the IPSP (net +18 mV, reaches −52 mV) or add one more EPSP (net +19 mV, reaches −51 mV).'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C068', tag: 'Remove the inhibition',
+    scenario: 'Change the story. Strychnine <b>blocks glycine receptors</b> on spinal motor neurons. Excitatory inputs are unchanged.',
+    ask: 'Predict each change.',
+    fig: { kind: 'chain', cap: 'Same neuron, inhibition removed', nodes: [
+      {t:'Glycine receptors', changed:'Blocked'},
+      {t:'IPSPs at the motor neuron', q:'down', r:0},
+      {t:'Net potential at the trigger zone', q:'Less neg', r:1},
+      {t:'Motor neuron firing', q:'up', r:2},
+      {t:'Muscle contraction', q:'up', r:3}
+    ]},
+    rows: [
+      {v:'IPSPs at the motor neuron', a:'down', why:'Glycine cannot open its Cl<sup>−</sup> channels.'},
+      {v:'Net potential at the trigger zone', a:'Closer to threshold', why:'Nothing is subtracting from the EPSPs.'},
+      {v:'Motor neuron firing', a:'up', why:'Inputs that were balanced before now cross threshold.'},
+      {v:'Muscle contraction', a:'up', why:'Uncontrolled firing produces severe spasms.'}
+    ],
+    notes: [
+      'Tetanus toxin reaches the same outcome by a different step: it travels by retrograde axonal transport (L11) into the spinal cord and blocks release of glycine and GABA from inhibitory interneurons. Same result, different mechanism, which is the point of change-the-story.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C069', eyebrow: 'Presynaptic modulation',
+    title: 'Presynaptic control turns down one input only', hl: 'one input only',
+    fig: { kind: 'compare', cap: 'Where the inhibition lands', cols: [
+      {h:'Postsynaptic inhibition', items:['Acts on the postsynaptic cell','Reduces its response to all inputs','Broad']},
+      {h:'Presynaptic inhibition', items:['A modulating neuron synapses on one axon terminal','Reduces transmitter release from that terminal only','Other inputs to the same cell are untouched','Selective']}
+    ]},
+    points: [
+      'Presynaptic <b>facilitation</b> does the opposite: more release from one terminal.'
+    ],
+    notes: [
+      'Presynaptic inhibition usually works by reducing Ca<sup>2+</sup> entry into the terminal (for example, by increasing K<sup>+</sup> conductance or directly inhibiting Ca<sup>2+</sup> channels), so less transmitter is released per action potential.',
+      'The advantage is selectivity. The postsynaptic neuron can still respond fully to every other input. Endogenous opioids reduce pain partly this way, by inhibiting substance P release from pain afferent terminals (L17).'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C070', eyebrow: 'Synaptic plasticity',
+    title: 'Use a synapse a lot and it gets stronger', hl: 'stronger',
+    fig: { kind: 'chain', cap: 'Long-term potentiation at a glutamate synapse', nodes: [
+      {t:'Glutamate binds AMPA receptors: Na<sup>+</sup> enters, the cell depolarizes'},
+      {t:'Glutamate also binds NMDA receptors, but Mg<sup>2+</sup> plugs the channel'},
+      {t:'Strong, repeated depolarization pushes Mg<sup>2+</sup> out'},
+      {t:'Ca<sup>2+</sup> enters through NMDA receptors'},
+      {t:'Ca<sup>2+</sup> activates second messenger pathways'},
+      {t:'More AMPA receptors are inserted: the next input causes a bigger EPSP'}
+    ]},
+    notes: [
+      'The NMDA receptor is a coincidence detector: it needs both glutamate bound and a depolarized membrane before it passes much current. That only happens when a synapse is used strongly or at the same time as other inputs to the cell.',
+      'Ca<sup>2+</sup> entering through NMDA receptors activates kinases such as CaMKII. In the short term, existing AMPA receptors are phosphorylated and more are inserted. In the long term, gene expression and structural changes stabilize the stronger synapse.',
+      'Long-term potentiation in the hippocampus is a leading cellular model of learning and memory. Its counterpart, long-term depression, weakens synapses with low-level activity.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C070', tag: 'Block one receptor',
+    scenario: 'A drug <b>blocks NMDA receptors</b> (ketamine is one example). AMPA receptors work normally.',
+    ask: 'Predict each change at a synapse during repeated strong stimulation.',
+    fig: { kind: 'chain', cap: 'Same synapse, NMDA blocked', nodes: [
+      {t:'NMDA receptors', changed:'Blocked'},
+      {t:'EPSP from a single input', q:'none', r:0},
+      {t:'Ca<sup>2+</sup> entry during strong stimulation', q:'down', r:1},
+      {t:'New AMPA receptors inserted', q:'down', r:2},
+      {t:'Long-term potentiation', q:'down', r:3}
+    ]},
+    rows: [
+      {v:'EPSP from a single input', a:'none', why:'Single EPSPs come mostly from AMPA receptors.'},
+      {v:'Ca<sup>2+</sup> entry during strong stimulation', a:'down', why:'NMDA receptors are the Ca<sup>2+</sup> route.'},
+      {v:'New AMPA receptors inserted', a:'down', why:'No Ca<sup>2+</sup> signal, no insertion.'},
+      {v:'Long-term potentiation', a:'down', why:'The synapse does not strengthen, so learning at that synapse is impaired.'}
+    ],
+    notes: [
+      'This matches observations that NMDA antagonists impair the formation of new memories. The first row is the important discriminator: blocking NMDA does not wipe out normal transmission, it blocks the change.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'EPSPs push toward threshold. IPSPs push away. The trigger zone adds them.',
+      'Presynaptic inhibition turns down one input without touching the others.',
+      'Long-term potentiation: NMDA lets Ca<sup>2+</sup> in, and more AMPA receptors follow.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

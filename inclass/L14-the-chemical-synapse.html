@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L14 The chemical synapse</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L14', module: 1, unit: 'Nervous',
+  title: 'The chemical synapse', hl: 'synapse',
+  sub: 'Tue Feb 9, 2027. The electrical signal becomes a chemical one and back again. Almost every drug that acts on the nervous system works here.',
+  comps: [
+    ['C064','Sequence at a chemical synapse'],
+    ['C065','Neurotransmitter classes'],
+    ['C066','Neurotransmitter removal'],
+    ['C071','Electrical synapses']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C064', eyebrow: 'The sequence',
+    title: 'Calcium is the link between electrical and chemical', hl: 'Calcium',
+    fig: { kind: 'chain', cap: 'Six steps at a chemical synapse', nodes: [
+      {t:'Action potential arrives at the axon terminal'},
+      {t:'Voltage-gated Ca<sup>2+</sup> channels open, Ca<sup>2+</sup> enters'},
+      {t:'Ca<sup>2+</sup> triggers vesicles to fuse with the membrane (exocytosis)'},
+      {t:'Neurotransmitter diffuses across the cleft'},
+      {t:'Neurotransmitter binds receptors on the postsynaptic cell'},
+      {t:'Postsynaptic response: a graded potential or a second messenger signal'}
+    ]},
+    notes: [
+      'Ca<sup>2+</sup> entry is the key step. The terminal’s large inward Ca<sup>2+</sup> gradient (recall L10) means a short opening of Ca<sup>2+</sup> channels produces a fast, local rise. Ca<sup>2+</sup> binds synaptotagmin, a sensor protein on the vesicle, and SNARE proteins pull the vesicle and plasma membranes together.',
+      'The whole process takes on the order of a millisecond or less, which is the synaptic delay. Most of that delay is the time for Ca<sup>2+</sup> entry and vesicle fusion.',
+      'Botulinum toxin cleaves SNARE proteins so vesicles cannot fuse, which blocks acetylcholine release (C072 clinical correlation).'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C064', tag: 'Remove the calcium',
+    scenario: 'In a lab preparation, the extracellular fluid around a synapse is replaced with a solution that has <b>almost no Ca<sup>2+</sup></b>. An action potential arrives normally.',
+    ask: 'Predict each change.',
+    fig: { kind: 'chain', cap: 'Same synapse, no outside Ca²⁺', nodes: [
+      {t:'Extracellular Ca<sup>2+</sup>', changed:'Removed'},
+      {t:'Action potential in the terminal', q:'none', r:0},
+      {t:'Ca<sup>2+</sup> entry into the terminal', q:'down', r:1},
+      {t:'Neurotransmitter release', q:'down', r:2},
+      {t:'Postsynaptic response', q:'down', r:3}
+    ]},
+    rows: [
+      {v:'Action potential in the terminal', a:'none', why:'Action potentials depend on Na<sup>+</sup> and K<sup>+</sup>, not Ca<sup>2+</sup>.'},
+      {v:'Ca<sup>2+</sup> entry into the terminal', a:'down', why:'There is no Ca<sup>2+</sup> outside to enter.'},
+      {v:'Neurotransmitter release', a:'down', why:'Vesicle fusion is triggered by Ca<sup>2+</sup>.'},
+      {v:'Postsynaptic response', a:'down', why:'No transmitter, no receptor binding, no response.'}
+    ],
+    notes: [
+      'This classic experiment shows that Ca<sup>2+</sup> entry, not the action potential itself, is what links electrical activity to transmitter release.',
+      'Clinical tie: Lambert-Eaton syndrome is an autoimmune disease in which antibodies attack the voltage-gated Ca<sup>2+</sup> channels in motor nerve terminals, producing weakness through this exact mechanism.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C065', eyebrow: 'Neurotransmitter classes',
+    title: 'Seven chemical families', hl: 'Seven',
+    fig: { kind: 'table', cap: 'Know a member and a usual effect', head: ['Class', 'Examples', 'Usual effect'], rows: [
+      ['Acetylcholine', 'ACh', 'Excitatory at skeletal muscle; varies elsewhere'],
+      ['Amines', 'Norepinephrine, epinephrine, dopamine, serotonin, histamine', 'Varies with receptor'],
+      ['Amino acids', 'Glutamate / GABA, glycine', 'Main excitatory / main inhibitory'],
+      ['Peptides', 'Substance P, endorphins, enkephalins', 'Often modulate pain and mood'],
+      ['Purines', 'ATP, adenosine', 'Varies'],
+      ['Gases', 'Nitric oxide', 'Diffuses freely, acts inside the target cell'],
+      ['Lipids', 'Endocannabinoids', 'Often travel backward to the presynaptic cell']
+    ]},
+    notes: [
+      'Glutamate is the main excitatory neurotransmitter of the CNS. GABA is the main inhibitory transmitter in the brain, and glycine is a major inhibitory transmitter in the spinal cord and brainstem.',
+      'Catecholamines (dopamine, norepinephrine, epinephrine) are made from tyrosine; serotonin is made from tryptophan.',
+      'The effect of a transmitter depends on the receptor it binds, not on the transmitter alone. Acetylcholine excites skeletal muscle through nicotinic receptors but slows the heart through muscarinic receptors. This is Cannon’s idea from L02 again.',
+      'Nitric oxide is not stored in vesicles. It is made on demand and diffuses through membranes, acting on guanylyl cyclase inside the target cell.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C066', eyebrow: 'Clearing the cleft',
+    title: 'Three ways to end the message', hl: 'end the message',
+    fig: { kind: 'compare', cap: 'Removal routes', cols: [
+      {h:'Enzyme breakdown', items:['Acetylcholinesterase splits ACh in the cleft','Choline is taken back and reused','Blocked by neostigmine, organophosphates']},
+      {h:'Reuptake', items:['Transporters pull transmitter back into the terminal or glia','Norepinephrine, dopamine, serotonin, glutamate, GABA','Blocked by SSRIs, cocaine']},
+      {h:'Diffusion', items:['Transmitter drifts out of the cleft','Works for every transmitter','Slow on its own']}
+    ]},
+    notes: [
+      'Blocking removal makes the signal stronger and longer, which is how many drugs work: SSRIs prolong serotonin action; cocaine blocks dopamine, norepinephrine and serotonin reuptake; AChE inhibitors prolong acetylcholine.',
+      'Inside the terminal, monoamine oxidase (MAO) breaks down amines; MAO inhibitors are an older class of antidepressant.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C066', tag: 'Block reuptake',
+    scenario: 'A patient starts an SSRI, which <b>blocks serotonin reuptake transporters</b>.',
+    ask: 'Predict each change at a serotonin synapse right after the drug acts.',
+    fig: { kind: 'chain', cap: 'Same synapse, reuptake blocked', nodes: [
+      {t:'Serotonin reuptake transporter', changed:'Blocked'},
+      {t:'Serotonin released per action potential', q:'none', r:0},
+      {t:'Serotonin in the cleft', q:'up', r:1},
+      {t:'Time serotonin stays in the cleft', q:'up', r:2},
+      {t:'Postsynaptic receptor activation', q:'up', r:3}
+    ]},
+    rows: [
+      {v:'Serotonin released per action potential', a:'none', why:'Release depends on Ca<sup>2+</sup> entry, which is unchanged.'},
+      {v:'Serotonin in the cleft', a:'up', why:'It is released normally but cleared more slowly.'},
+      {v:'Time serotonin stays in the cleft', a:'up', why:'Reuptake was the main removal route.'},
+      {v:'Postsynaptic receptor activation', a:'up', why:'More transmitter for longer means more binding.'}
+    ],
+    notes: [
+      'Important honest caveat for students: the reuptake block happens within hours, but the mood effects of SSRIs usually take weeks. The delay is thought to involve receptor adaptation and other slower changes, which is L08’s receptor modulation at work. The mechanism of depression itself is more complex than "low serotonin."'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C064', tag: 'Same logic, different step', head: ['Toxin or disease', 'Step affected', 'Postsynaptic response'],
+    scenario: 'Four problems at the neuromuscular junction, where acetylcholine activates skeletal muscle.',
+    ask: 'Which step is hit, and is the muscle response bigger or smaller?',
+    rows: [
+      {v:'Botulinum toxin', a:'Vesicle fusion', why:'SNARE proteins are cleaved, so ACh is not released. Response smaller: flaccid paralysis.'},
+      {v:'Myasthenia gravis', a:'Receptor binding', why:'Antibodies reduce the number of working ACh receptors. Response smaller: weakness that worsens with use.'},
+      {v:'Lambert-Eaton syndrome', a:'Ca<sup>2+</sup> entry', why:'Antibodies block terminal Ca<sup>2+</sup> channels. Response smaller.'},
+      {v:'Neostigmine given for myasthenia', a:'Removal', why:'AChE is blocked so ACh lasts longer. Response bigger, which offsets the lost receptors.'}
+    ],
+    alone: 60, team: 120,
+    notes: [
+      'This is the C072 lab correlation in prediction form. The value is in matching each problem to one step in the six-step sequence. If students can do that, they can reason through any new synaptic drug.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C071', eyebrow: 'Electrical synapses',
+    title: 'Gap junctions pass current directly', hl: 'directly',
+    fig: { kind: 'compare', cap: 'Compare', cols: [
+      {h:'Electrical synapse', items:['Gap junctions connect the two cells','Ions flow straight through','Almost no delay','Usually two-way','Little room for modulation','Synchronizes groups of cells: heart, smooth muscle, some brain regions']},
+      {h:'Chemical synapse', items:['A cleft separates the cells','Transmitter must be released and bind','Short synaptic delay','One-way','Highly adjustable: many drug and modulation targets','Most synapses in the nervous system']}
+    ]},
+    notes: [
+      'Gap junctions are channels made of connexin proteins that join the cytoplasm of two cells. Current passes directly, so the signal is fast and can go in either direction.',
+      'The trade-off is control. Chemical synapses can be strengthened, weakened, inhibited or amplified at many steps (release, receptors, removal), which is why learning and most drug actions happen at chemical synapses.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Action potential, Ca<sup>2+</sup> in, vesicles fuse, transmitter crosses, binds, response.',
+      'The receptor decides the effect, not the transmitter.',
+      'Block removal and the signal gets stronger. Block release or receptors and it gets weaker.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

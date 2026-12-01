@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L06 Body water, osmolarity and tonicity</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L06', module: 1, unit: 'Cell',
+  title: 'Body water, osmolarity and tonicity', hl: 'tonicity',
+  sub: 'Tue Jan 26, 2027, lab lecture. Where the water is, what makes it move, and what an IV bag does once it is inside a patient.',
+  comps: [
+    ['C009','Body fluid compartments'],
+    ['C010','Compartment separation and clinical volume shifts'],
+    ['C024','Osmolarity and tonicity'],
+    ['C025','Osmosis and cell volume']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C009', eyebrow: 'Body fluid compartments',
+    title: 'Two thirds inside cells, one third outside', hl: 'Two thirds',
+    fig: { kind: 'bars', cap: '70 kg adult man, liters', max: 42, items: [
+      {l:'Total body water', v:42, show:'42 L'},
+      {l:'Intracellular fluid', v:28, show:'28 L'},
+      {l:'Extracellular fluid', v:14, show:'14 L', alt:true},
+      {l:'Interstitial fluid', v:10.5, show:'10.5 L', alt:true},
+      {l:'Plasma', v:3.5, show:'3.5 L', alt:true}
+    ], note: 'Total body water is about 60 percent of body weight in a young adult man and lower in women and older adults.'},
+    points: [
+      'ICF: high K<sup>+</sup>, low Na<sup>+</sup>.',
+      'ECF: high Na<sup>+</sup> and Cl<sup>−</sup>, low K<sup>+</sup>.',
+      'ECF splits into <b>interstitial fluid (3/4)</b> and <b>plasma (1/4)</b>.'
+    ],
+    notes: [
+      'The standard textbook numbers for a 70 kg man: total body water 60 percent of body weight, about 42 L. Two thirds intracellular (28 L), one third extracellular (14 L). Extracellular splits into interstitial fluid (three quarters, 10.5 L) and plasma (one quarter, 3.5 L).',
+      'Women average a lower percentage of body water, often around 50 to 55 percent, because they average a higher percentage of body fat, and fat tissue holds little water. Body water percentage also falls with age.',
+      'The cell membrane separates ICF from ECF and is selectively permeable. The capillary wall separates plasma from interstitial fluid and lets everything except most proteins and cells through, so plasma and interstitial fluid have almost identical ion concentrations.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C024', eyebrow: 'Osmolarity',
+    title: 'Water follows particles', hl: 'particles',
+    points: [
+      '<b>Osmolarity</b>: total dissolved particles per liter.',
+      'Body fluids are about <b>280 to 300 mOsm/L</b>.',
+      'Water moves toward the side with <b>more particles</b>.',
+      'Inside and outside cells are at <b>osmotic equilibrium</b>.'
+    ],
+    callout: 'Count particles: 1 mmol glucose = 1 mOsm. 1 mmol NaCl = 2 mOsm. 1 mmol CaCl<sub>2</sub> = 3 mOsm.',
+    notes: [
+      'Osmolarity is a property of a solution: how many particles are dissolved per liter, regardless of what they are. Osmotic pressure is the pressure that would be needed to stop water from moving into that solution through a water-only membrane.',
+      'Water crosses cell membranes freely in most cells (through the bilayer and aquaporins), so ICF and ECF stay at about the same osmolarity. Any change in ECF osmolarity is followed within minutes by water moving in or out of cells until they match again.',
+      'Students often confuse "concentration of water" with "concentration of solute." Keep it simple: water moves toward more particles.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C024', eyebrow: 'Tonicity',
+    title: 'Tonicity is what happens to the cell', hl: 'to the cell',
+    fig: { kind: 'compare', cap: 'Osmolarity versus tonicity', cols: [
+      {h:'Osmolarity', items:['Describes a solution','Counts every particle','Compare two solutions: isosmotic, hyperosmotic, hyposmotic','Has units: mOsm/L']},
+      {h:'Tonicity', items:['Describes the effect on a cell','Counts only particles that cannot enter the cell','Isotonic: no change. Hypotonic: cell swells. Hypertonic: cell shrinks','No units']}
+    ]},
+    points: [
+      '<b>Nonpenetrating</b> solutes stay outside: NaCl behaves this way.',
+      '<b>Penetrating</b> solutes enter the cell: urea does.',
+      'Tonicity depends on the <b>nonpenetrating</b> solutes only.'
+    ],
+    notes: [
+      'This is one of the hardest ideas in the first module and one of the most clinically useful. NaCl acts as a nonpenetrating solute because the Na<sup>+</sup>/K<sup>+</sup> pump pushes any Na<sup>+</sup> that leaks in back out. Urea crosses membranes and ends up equal on both sides, so it does not hold water outside the cell.',
+      'Rules for predicting tonicity: (1) Assume all intracellular solutes are nonpenetrating. (2) Compare the nonpenetrating solute concentration of the cell with that of the solution. (3) If the cell has more nonpenetrating solute, water moves in and the solution is hypotonic. If the cell has less, water moves out and the solution is hypertonic. If they match, the solution is isotonic.',
+      'So a solution can be isosmotic but hypotonic: 300 mOsm/L of urea has the same osmolarity as the cell, but urea enters, water follows it in, and the cell swells.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C025', tag: 'Red blood cells in four beakers', head: ['Solution', 'Cell volume', 'Why'],
+    scenario: 'Red blood cells (about 300 mOsm/L of nonpenetrating solute) are placed in four solutions.',
+    ask: 'Does each cell swell, shrink, or stay the same?',
+    rows: [
+      {v:'300 mOsm/L NaCl', a:'none', why:'Same nonpenetrating solute inside and out. Isotonic.'},
+      {v:'150 mOsm/L NaCl', a:'up', why:'Fewer nonpenetrating particles outside, so water enters. Hypotonic.'},
+      {v:'500 mOsm/L NaCl', a:'down', why:'More nonpenetrating particles outside, so water leaves. Hypertonic, the cell crenates.'},
+      {v:'300 mOsm/L urea', a:'up', why:'Isosmotic, but urea enters the cell and water follows. Hypotonic, and the cell can lyse.'}
+    ],
+    alone: 60, team: 120,
+    notes: [
+      'Row 4 is the whole point of C024. Students who say "no change" are using osmolarity, not tonicity. Ask: can urea get into the cell? Then what is the nonpenetrating concentration outside? Zero.',
+      'This exact setup is the C027 lab with red blood cells: normal shape, crenation and hemolysis.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C010', eyebrow: 'Volume shifts',
+    title: 'Ask two questions about any fluid you give', hl: 'two questions',
+    points: [
+      'Where does it go <b>first</b>? An IV goes into the ECF.',
+      'Does it change ECF <b>osmolarity</b>? If so, water shifts in or out of cells.',
+      'If osmolarity rises, water leaves cells. If it falls, water enters cells.'
+    ],
+    fig: { kind: 'table', cap: 'Common IV fluids', head: ['Fluid', 'mOsm/L', 'Acts as', 'Ends up mainly in'], rows: [
+      ['0.9% NaCl', 'about 308', 'Isotonic', 'ECF'],
+      ['5% dextrose (D5W)', 'about 278', 'Hypotonic once glucose is used', 'All compartments'],
+      ['3% NaCl', 'about 1,027', 'Hypertonic', 'ECF, pulls water out of cells']
+    ]},
+    notes: [
+      'Normal saline stays in the ECF because Na<sup>+</sup> is held outside cells. It expands interstitial fluid and plasma in about the same 3:1 ratio as they already exist.',
+      'D5W is the trap: it is roughly isosmotic in the bag, but cells take up and metabolize the glucose. What is left is free water, which distributes into every compartment in proportion to its size, about two thirds into cells. That is why D5W is a poor choice for restoring blood volume.',
+      'Osmolarity values listed are calculated assuming complete dissociation of NaCl; measured values are slightly lower.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C010', tag: 'Give a liter of saline',
+    scenario: 'A dehydrated patient receives <b>1 L of 0.9% NaCl</b> (isotonic) by IV.',
+    ask: 'Predict each change.',
+    fig: { kind: 'chain', cap: 'Isotonic fluid added to the ECF', nodes: [
+      {t:'Isotonic NaCl into the ECF', changed:'+1 L'},
+      {t:'ECF volume', q:'up', r:0},
+      {t:'ECF osmolarity', q:'none', r:1},
+      {t:'ICF volume', q:'none', r:2}
+    ]},
+    rows: [
+      {v:'ECF volume', a:'up', why:'The fluid enters the ECF, and the Na<sup>+</sup> keeps it there.'},
+      {v:'ECF osmolarity', a:'none', why:'The fluid has the same osmolarity as the ECF.'},
+      {v:'ICF volume', a:'none', why:'No osmotic gradient, so no water moves into or out of cells.'},
+      {v:'Plasma volume', a:'up', why:'About one quarter of the liter stays in plasma, the rest moves into interstitial fluid.'}
+    ],
+    notes: [
+      'This is why isotonic saline is the standard fluid for restoring circulating volume. Only about a quarter of it stays in the vessels, which is one reason large volumes are given in shock.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C010', tag: 'Same liter, different fluid',
+    scenario: 'Change one thing. The same patient receives <b>1 L of D5W</b> instead. The glucose is taken up and used by cells within a short time.',
+    ask: 'Predict each change after the glucose is gone.',
+    fig: { kind: 'chain', cap: 'Glucose used, free water left behind', nodes: [
+      {t:'D5W into the ECF', changed:'+1 L'},
+      {t:'ECF osmolarity', q:'down', r:0},
+      {t:'Water into cells', q:'up', r:1},
+      {t:'ICF volume', q:'up', r:2},
+      {t:'Share that stays in plasma', q:'down', r:3}
+    ]},
+    rows: [
+      {v:'ECF osmolarity', a:'down', why:'Once glucose is used, 1 L of pure water is left in the ECF.'},
+      {v:'Water moving into cells', a:'up', why:'Cells now have more particles than the ECF, so water enters them.'},
+      {v:'ICF volume', a:'up', why:'About two thirds of the liter ends up inside cells.'},
+      {v:'Share that stays in plasma (vs saline)', a:'down', why:'Only about one twelfth stays in plasma, compared with one quarter for saline.'}
+    ],
+    notes: [
+      'Run the math with teams: free water distributes into total body water. Two thirds goes to ICF (about 667 mL). One third goes to ECF (about 333 mL), and a quarter of that is plasma (about 83 mL). Compare with 250 mL of plasma from saline.',
+      'Clinical tie: giving large volumes of hypotonic fluid can cause hyponatremia and brain cell swelling, which is especially dangerous in children and after surgery.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C010', tag: 'Same logic, opposite direction',
+    scenario: 'A patient with severe hyponatremia has swollen brain cells. She receives a small volume of <b>3% NaCl</b> (hypertonic).',
+    ask: 'Predict each change.',
+    rows: [
+      {v:'ECF osmolarity', a:'up', why:'Concentrated NaCl adds many nonpenetrating particles to the ECF.'},
+      {v:'Water movement', a:'Out of cells', why:'Cells now have fewer particles than the ECF, so water leaves them.'},
+      {v:'Brain cell volume', a:'down', why:'Losing water shrinks the swollen cells back toward normal.'},
+      {v:'ECF volume', a:'up', why:'The water leaving cells adds to the ECF.'}
+    ],
+    notes: [
+      'Hypertonic saline is used with careful monitoring because correcting Na<sup>+</sup> too fast can damage the brain (osmotic demyelination). Students do not need that detail, but it shows why the rate of correction matters, not only the direction.',
+      'Same two questions every time: where does it go first, and what does it do to ECF osmolarity?'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'ICF 2/3, ECF 1/3. ECF is 3/4 interstitial, 1/4 plasma.',
+      'Osmolarity counts all particles. Tonicity counts only the ones that cannot enter the cell.',
+      'For any IV fluid: where does it go first, and what does it do to ECF osmolarity?'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

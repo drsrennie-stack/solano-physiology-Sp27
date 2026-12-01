@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L01 Homeostasis and feedback</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L01', module: 1, unit: 'Foundations',
+  title: 'Homeostasis and feedback', hl: 'feedback',
+  sub: 'Tue Jan 19, 2027. Every system this term comes back to one question: what is being held steady, and how?',
+  comps: [
+    ['C001','Physiology and levels of function'],
+    ['C002','Structure and function relationship'],
+    ['C003','Homeostasis defined'],
+    ['C004','Feedback loop components'],
+    ['C005','Negative and positive feedback']
+  ],
+  slides: [
+  {
+    type: 'set', n: 1, minutes: 20, title: 'Levels and structure', hl: 'structure',
+    comps: ['C001', 'C002'], plan: ['Lecture', '2 predictions', 'Problem solver'],
+    notes: ['Course introduction happens before this set. Keep it to about 20 minutes so Sets 2 and 3 get their full time.']
+  },
+  {
+    type: 'teach', comp: 'C001', eyebrow: 'Levels of organization',
+    title: 'Pick the level where the answer is complete', hl: 'complete',
+    points: [
+      'Physiology asks <b>how</b> the body works, not only what each part is.',
+      'Every process can be described at more than one level.',
+      'Each level has properties the level below it does not have.',
+      'Explain a process at the lowest level that still gives the whole answer.'
+    ],
+    fig: { kind: 'chain', dir: 'col', cap: 'Levels of organization', nodes: [
+      {t:'Molecule: a sodium potassium pump'},
+      {t:'Cell: a neuron holding its resting charge'},
+      {t:'Tissue: nervous tissue'},
+      {t:'Organ: the heart beating'},
+      {t:'Organ system: blood pressure held steady'},
+      {t:'Organism: you stand up without fainting'}
+    ]},
+    notes: [
+      'Physiology studies function: how molecules, cells and organs carry out the work of staying alive. Anatomy tells us the parts; physiology tells us what the parts do and how they are controlled.',
+      'Emergent properties are the key idea here. A single cardiac muscle cell contracts, but a coordinated heartbeat that moves blood only exists at the organ level. Blood pressure regulation does not exist in any one organ. It needs the heart, the vessels, the kidneys and the nervous system working together, so it is an organ system property.',
+      'Two kinds of answers to "why": a teleological answer gives the purpose (we shiver to make heat), and a mechanistic answer gives the steps (cold receptors signal the hypothalamus, which drives motor neurons to the skeletal muscles). In this course we want students to give the mechanism, and to name the level where that mechanism is complete.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C001', tag: 'Sort by level', head: ['Process', 'Level', 'Why'],
+    scenario: 'Three things happen in your body right now.',
+    ask: 'Name the level that best explains each one.',
+    rows: [
+      {v:'A pump moves 3 Na<sup>+</sup> out and 2 K<sup>+</sup> into a cell', a:'Molecule', why:'One protein does the whole job by changing shape when it splits ATP.'},
+      {v:'The stomach churns a meal', a:'Organ', why:'Smooth muscle layers of one organ contract in a coordinated pattern.'},
+      {v:'Blood glucose stays near 90 mg/dL between meals', a:'Organ system', why:'Pancreas, liver, muscle and fat all take part, so no single organ explains it.'}
+    ],
+    notes: [
+      'If a team says "cell" for the pump, ask: which part of the cell does the work? One transport protein does, so molecule is the complete answer.',
+      'If a team says "organ" for glucose, ask them to name every organ involved. Once they list the pancreas, liver, skeletal muscle and adipose tissue, they see it has to be the system level.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C002', eyebrow: 'Structure and function',
+    title: 'If you know the structure, you can predict the function', hl: 'predict',
+    points: [
+      'Thin walls and a large surface area let gases and nutrients cross quickly.',
+      'The rate of diffusion goes up with surface area and down with thickness.',
+      'Change the structure and the function changes with it.',
+      'The same rule works in every organ system.'
+    ],
+    fig: { kind: 'compare', cap: 'Two systems, same rule', cols: [
+      {h:'Lung alveoli', items:['Walls about one cell thick','Roughly 70 m<sup>2</sup> of total surface in an adult','Oxygen crosses in a fraction of a second']},
+      {h:'Small intestine', items:['Folds, villi and microvilli','Hundreds of times the area of a flat tube','More surface means more absorption']}
+    ]},
+    notes: [
+      'Structure and function is one of the big themes we come back to all term. Silverthorn lists it alongside homeostasis, biological energy use, and communication as the main threads that tie the systems together.',
+      'Preview of Fick’s law (C023, coming in L05): rate of diffusion is proportional to surface area times the concentration gradient, divided by membrane thickness. Students do not need the equation today. They need the direction: more area, faster; thicker barrier, slower.',
+      'The alveolar exchange surface in an adult is commonly given as about 50 to 100 m<sup>2</sup>, and the barrier between air and blood is under a micrometer thick. The intestine gains area at three levels: circular folds, villi and microvilli on the enterocytes.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C002', tag: 'Change one structure',
+    scenario: 'Emphysema destroys the <b>walls between alveoli</b>. Many small air sacs merge into fewer large ones. The wall that is left is not thicker.',
+    ask: 'Predict each change.',
+    fig: { kind: 'chain', cap: 'Same chain, one thing changed', nodes: [
+      {t:'Alveolar walls', changed:'Destroyed'},
+      {t:'Total surface area for exchange', q:'down', r:0},
+      {t:'Rate of O<sub>2</sub> transfer into blood', q:'down', r:1}
+    ]},
+    rows: [
+      {v:'Total surface area', a:'down', why:'Fewer, larger sacs have less total wall than many small ones.'},
+      {v:'Rate of oxygen transfer', a:'down', why:'Diffusion rate depends on surface area, so less area means slower transfer.'},
+      {v:'Thickness of the barrier', a:'none', why:'Emphysema removes wall but does not thicken what is left. That is a different disease (fibrosis).'}
+    ],
+    notes: [
+      'The third row is the one to argue about. Many students assume any lung disease thickens the membrane. In emphysema the problem is lost area. In pulmonary fibrosis the problem is a thicker barrier. Both lower the transfer rate, but for different reasons, which is exactly why knowing the structure matters.',
+      'Emphysema also destroys the capillary beds in those walls and causes air trapping, but keep today’s focus on the one variable: area.'
+    ]
+  },
+  {
+    type: 'predict', optional: true, comp: 'C002', tag: 'Same logic, new organ',
+    scenario: 'In celiac disease, gluten triggers an immune reaction that <b>flattens the villi</b> of the small intestine.',
+    ask: 'Use the same logic you used for the lung.',
+    rows: [
+      {v:'Absorptive surface area', a:'down', why:'Flat villi give far less surface than tall ones.'},
+      {v:'Nutrient absorption', a:'down', why:'Less area means less absorption, just as less alveolar area meant less oxygen transfer.'},
+      {v:'Unabsorbed nutrients left in the gut', a:'up', why:'What is not absorbed stays in the lumen, which is why patients can have diarrhea and fatty stools.'}
+    ],
+    notes: [
+      'Point out that the reasoning was identical to the emphysema slide. That is the habit we are building: once they know the rule, a new organ is just a new example.',
+      'Clinical tie: untreated celiac disease often presents with iron deficiency anemia and weight loss because iron and calories are absorbed in the proximal small intestine where the damage is often worst.'
+    ]
+  },
+  {
+    type: 'predict', solver: true, comp: 'C002', tag: 'One amino acid',
+    scenario: 'In sickle cell disease, <b>one amino acid</b> in the hemoglobin beta chain is replaced. When oxygen is low, the changed hemoglobin sticks together into long fibers, red blood cells bend into a sickle shape, and they jam in small vessels. The patient has episodes of severe pain.',
+    ask: 'Where does the problem start, and where does the patient feel it?',
+    options: [
+      {t:'It starts at the cell level, because red blood cells change shape, and the symptoms stay at the cell level.', why:'The cell changes shape because of something that happened first, inside the protein. Pain is felt by the whole person, not by one cell.'},
+      {t:'It starts at the molecular level, in hemoglobin, and the blocked vessels cause pain in organs and in the whole person.', ok:true, why:'A change in primary structure changes how the protein behaves, which changes the cell, which blocks vessels in organs. One molecule, felt at every level above it.'},
+      {t:'It starts at the organ level, because the spleen is damaged.', why:'Spleen damage is a later result of sickled cells, not the starting point.'},
+      {t:'It starts at the organism level, because the disease is inherited.', why:'It is inherited, but the first functional change is in the hemoglobin molecule.'}
+    ],
+    notes: ['This combines C001 and C002: the structure of one molecule changes its function, and the effect climbs every level of organization.']
+  },
+  {
+    type: 'set', n: 2, minutes: 25, title: 'Holding the inside different from the outside', hl: 'different',
+    comps: ['C003'], plan: ['Lecture', 'Mechanism', 'Live cell', '1 prediction', 'Problem solver']
+  },
+  {
+    type: 'teach', comp: 'C003', eyebrow: 'Homeostasis',
+    title: 'Homeostasis means a variable stays in a range', hl: 'range',
+    points: [
+      '<b>Regulated variable</b>: the thing held steady, such as core temperature.',
+      '<b>Set point</b>: the target value, about 37.0 °C (98.6 °F) for core temperature.',
+      '<b>Normal range</b>: the small swing around the set point.',
+      'Steady does not mean still. The value is always moving a little.'
+    ],
+    callout: '<b>Homeostasis</b> is keeping the internal environment, the extracellular fluid, stable while conditions outside change.',
+    fig: { kind: 'trace', cap: 'Core temperature over a day', ymin: 36.0, ymax: 38.0, ticks: [36.0, 36.5, 37.0, 37.5, 38.0], yl: '°C',
+      alt: 'Core temperature oscillating slightly above and below 37 degrees Celsius over a day',
+      pts: [[0,36.9],[1,36.8],[2,36.7],[3,36.6],[4,36.6],[5,36.7],[6,36.8],[7,36.9],[8,37.0],[9,37.1],[10,37.2],[11,37.2],[12,37.3],[13,37.3],[14,37.2],[15,37.1],[16,37.0],[17,36.9]],
+      lines: [{y:37.0, l:'Set point 37.0 °C (98.6 °F)'}],
+      note: 'Core temperature normally drifts a few tenths of a degree over the day, lowest in the early morning.'
+    },
+    notes: [
+      'Claude Bernard described the milieu intérieur, the internal environment, in the 1800s. Walter Cannon named homeostasis in the 1920s. The internal environment is the extracellular fluid that bathes every cell. Cells can only survive if that fluid stays within certain limits for temperature, pH, osmolarity, glucose, oxygen and ion concentrations.',
+      'Students often think of the set point as a single fixed number. It is better described as a range, and the range itself can shift: body temperature has a circadian rhythm of about 0.5 °C (0.9 °F), lowest in the early morning, and the set point is deliberately raised in fever.',
+      'Homeostasis fails when the disturbance is larger than the body’s ability to correct it. That is the definition of pathophysiology we will use all term.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C003', eyebrow: 'Homeostasis is not equilibrium',
+    title: 'The body holds its compartments different on purpose', hl: 'different',
+    points: [
+      '<b>Equilibrium</b>: no net movement, both sides the same.',
+      '<b>Steady state</b>: values stay constant because energy keeps them there.',
+      'Inside and outside the cell are in chemical disequilibrium for your whole life.',
+      'Pumps that use ATP keep the differences in place.'
+    ],
+    fig: { kind: 'bars', cap: 'Approximate ion concentrations (mmol/L)', max: 150, items: [
+      {l:'Na<sup>+</sup> outside', v:145, alt:true}, {l:'Na<sup>+</sup> inside', v:15},
+      {l:'K<sup>+</sup> outside', v:5, alt:true}, {l:'K<sup>+</sup> inside', v:140}
+    ], note: 'Values are typical textbook figures and vary slightly between sources.'},
+    notes: [
+      'This is the distinction in C003 that students lose points on. Homeostasis is a dynamic steady state, not equilibrium. The extracellular and intracellular fluids are in osmotic equilibrium (water moves freely, so their osmolarity is about the same), but they are in chemical and electrical disequilibrium.',
+      'Na<sup>+</sup> is about 145 mmol/L outside and about 15 mmol/L inside. K<sup>+</sup> is about 4 to 5 mmol/L outside and about 140 mmol/L inside. Both ions leak down their gradients all the time. The Na<sup>+</sup>/K<sup>+</sup>-ATPase spends ATP to put them back.',
+      'Say it plainly: equilibrium is what happens when the energy stops. A cell at equilibrium is a dead cell.'
+    ]
+  },
+  {
+    type: 'flow', comp: 'C003', eyebrow: 'The mechanism', title: 'How a cell stays out of equilibrium', hl: 'out of equilibrium',
+    sim: { name: 'naKPump' },
+    steps: [
+      {t:'Na<sup>+</sup> leaks in and K<sup>+</sup> leaks out', pop:'Leak channels are always partly open. Each ion moves down its own concentration gradient: Na<sup>+</sup> into the cell, K<sup>+</sup> out of it.', key:'Left alone, leaks would erase both gradients.'},
+      {t:'The mitochondrion makes ATP', pop:'Cellular respiration rebuilds ATP from ADP and phosphate. It needs oxygen and a working electron transport chain.'},
+      {t:'The pump splits one ATP', pop:'The Na<sup>+</sup>/K<sup>+</sup>-ATPase hydrolyzes ATP. The phosphate it picks up changes the pump’s shape.', key:'This is primary active transport: ATP is used directly.'},
+      {t:'3 Na<sup>+</sup> go out and 2 K<sup>+</sup> come in', pop:'Each cycle moves both ions against their gradients. Three positive charges leave for every two that enter.'},
+      {t:'Pumping matches leaking', pop:'When the pump moves ions as fast as they leak, the amounts inside and outside hold steady.', key:'That is a steady state, not equilibrium. It lasts only as long as ATP keeps coming.'}
+    ],
+    notes: ['Step through the boxes, then press S to show the cell running. Students should be able to point to each step in the live cell before they predict.']
+  },
+  {
+    type: 'predict', comp: 'C003', tag: 'Turn off the energy',
+    sim: { name: 'naKPump', change: 'cyanide' },
+    scenario: 'Cyanide stops cells from making ATP. Picture a cell a few minutes after cyanide arrives.',
+    ask: 'Predict each change.',
+    fig: { kind: 'chain', cap: 'Mechanism', nodes: [
+      {t:'ATP production', changed:'Stopped'},
+      {t:'Na<sup>+</sup>/K<sup>+</sup> pump activity', q:'down', r:0},
+      {t:'Na<sup>+</sup> inside the cell', q:'up', r:1},
+      {t:'K<sup>+</sup> inside the cell', q:'down', r:2},
+      {t:'Difference between inside and outside', q:'down', r:3}
+    ]},
+    rows: [
+      {v:'Na<sup>+</sup>/K<sup>+</sup> pump activity', a:'down', why:'The pump needs ATP for every cycle.'},
+      {v:'Na<sup>+</sup> inside the cell', a:'up', why:'Na<sup>+</sup> keeps leaking in, and nothing is pumping it back out.'},
+      {v:'K<sup>+</sup> inside the cell', a:'down', why:'K<sup>+</sup> keeps leaking out, and nothing is pumping it back in.'},
+      {v:'Difference between inside and outside', a:'down', why:'The cell drifts toward equilibrium. That is a step toward cell death, not toward homeostasis.'}
+    ],
+    alone: 45, team: 90,
+    notes: [
+      'This is the first time students run a full mechanism chain. Have them predict top to bottom, because each row depends on the one above it.',
+      'Simulation: before students predict, press S to show the normal cell running. Point out that ATP is made and spent at the same rate, and that the pump puts back what the leaks let through. Press S again to return to the card. Step 3 runs the normal cell for about five seconds, adds cyanide, and lets the ATP stock run out. Then step through Cards up and check each row against what they just watched. The dots are a teaching model in relative units, not real concentrations.',
+      'Extension for strong teams: water follows the Na<sup>+</sup> that enters, so the cell swells. Cell swelling is one of the earliest signs of cell injury on a pathology slide.'
+    ]
+  },
+  {
+    type: 'predict', solver: true, comp: 'C003', tag: 'A different block',
+    scenario: 'Ouabain is a toxin that <b>blocks the Na<sup>+</sup>/K<sup>+</sup> pump itself</b>. The mitochondria keep working normally and keep making ATP.',
+    ask: 'What happens to this cell?',
+    options: [
+      {t:'Nothing changes, because the cell still has plenty of ATP.', why:'ATP is only useful if the pump can use it. With the pump blocked, ATP cannot move any ions.'},
+      {t:'Na<sup>+</sup> inside falls, because the mitochondria keep making ATP.', why:'Na<sup>+</sup> keeps leaking in, and nothing pumps it out, so it rises.'},
+      {t:'K<sup>+</sup> inside rises, because ATP keeps the pump running.', why:'The pump is blocked, so no K<sup>+</sup> is brought back in. K<sup>+</sup> inside falls as it leaks out.'},
+      {t:'Na<sup>+</sup> inside rises and K<sup>+</sup> inside falls, even though ATP is available.', ok:true, why:'The leaks continue and the pump cannot answer them. Same result as cyanide, but a different step in the chain is broken.'}
+    ],
+    notes: ['Point to the flow chart: cyanide broke step 2, ouabain breaks step 3. Students should see that the outcome is the same because every step after the break fails either way. Digoxin, which students meet in L07, is a related heart drug that partly blocks the same pump.']
+  },
+  {
+    type: 'set', n: 3, minutes: 30, title: 'Feedback loops', hl: 'Feedback',
+    comps: ['C004', 'C005'], plan: ['Lecture', 'Mechanism', '2 predictions', 'Problem solver']
+  },
+  {
+    type: 'teach', comp: 'C004', eyebrow: 'The feedback loop',
+    title: 'Every control loop has the same seven stops', hl: 'seven stops',
+    points: [
+      'The <b>sensor</b> detects the change.',
+      'The <b>integrating center</b> compares it with the set point and decides.',
+      'The <b>effector</b> does the work.',
+      '<b>Afferent</b> arrives at the center. <b>Efferent</b> exits it.'
+    ],
+    fig: { kind: 'loop', cap: 'The loop we will fill in all term', center: 'Regulated variable', stops: [
+      {k:'Stimulus'}, {k:'Sensor'}, {k:'Afferent path'}, {k:'Integrating center'}, {k:'Efferent path'}, {k:'Effector'}, {k:'Response'}
+    ]},
+    notes: [
+      'Silverthorn calls this a reflex control pathway and uses the words input signal and output signal for the afferent and efferent paths. Use both sets of words so students recognize them in any book.',
+      'The integrating center is where the set point lives. It compares the incoming signal with the set point and sends out a command in proportion to the difference, which engineers call the error signal.',
+      'Leave this empty loop on the board or screen. We fill it in three times today.'
+    ]
+  },
+  {
+    type: 'flow', comp: 'C004', eyebrow: 'The mechanism', title: 'A cold morning in a T-shirt', hl: 'cold morning',
+    print: { draw: 'loop7' },
+    steps: [
+      {t:'Stimulus: core temperature starts to fall', pop:'Cold air pulls heat from your skin faster than your body makes it.'},
+      {t:'Sensor: thermoreceptors in the skin and hypothalamus', pop:'Skin receptors give an early warning. Receptors in the hypothalamus track the core temperature, which is the variable being held steady.'},
+      {t:'Afferent path: sensory neurons', pop:'The signal travels in to the integrating center. Afferent arrives, efferent exits.'},
+      {t:'Integrating center: hypothalamus', pop:'The hypothalamus compares core temperature with the set point, about 37.0 °C (98.6 °F), and sends out a command in proportion to the gap.'},
+      {t:'Efferent path: sympathetic and somatic motor neurons', pop:'Sympathetic neurons go to skin arterioles. Somatic motor neurons go to skeletal muscle.'},
+      {t:'Effectors: skin arterioles and skeletal muscle', pop:'Arterioles constrict, so less warm blood reaches the surface. Muscles shiver, which makes heat.'},
+      {t:'Response: core temperature returns toward the set point', pop:'As the gap closes, the commands shrink and the loop turns itself down.', key:'The response opposes the stimulus. That is negative feedback.'}
+    ],
+    notes: ['Same seven stops as the empty loop on the previous slide. Click any box to reopen it while you talk.']
+  },
+  {
+    type: 'predict', comp: 'C004', tag: 'Same loop, hormone version', head: ['Stop in the loop', 'Answer', 'Why'],
+    scenario: 'You eat a large meal. <b>Blood glucose rises.</b>',
+    ask: 'Fill in each stop of the loop.',
+    rows: [
+      {v:'Sensor', a:'Beta cells of the pancreas', why:'Beta cells take up glucose and sense its level directly.'},
+      {v:'Integrating center', a:'The same beta cells', why:'One cell type both senses and decides, so there is no separate afferent path.'},
+      {v:'Efferent path', a:'Insulin in the blood', why:'In a hormone loop the command travels in the blood, not along a nerve.'},
+      {v:'Effectors', a:'Liver, skeletal muscle, fat', why:'These tissues respond to insulin by taking up and storing glucose.'},
+      {v:'Response', a:'Blood glucose falls', why:'The response opposes the stimulus, so this is negative feedback.'}
+    ],
+    alone: 60, team: 120,
+    notes: [
+      'This is the C004 skill: tracing body temperature or blood glucose through every step. Expect teams to invent an afferent nerve. Ask: what would the nerve carry, if the beta cell already knows the glucose level?',
+      'Depth for later units: beta cells sense glucose because glucose enters through GLUT transporters and is metabolized, which raises ATP, closes ATP-sensitive K<sup>+</sup> channels, depolarizes the cell, opens Ca<sup>2+</sup> channels, and triggers insulin release. Students will see this again in L29.'
+    ]
+  },
+  {
+    type: 'predict', optional: true, comp: 'C004', tag: 'Reverse the stimulus',
+    scenario: 'Now flip the story. You are running on a hot afternoon and <b>core temperature starts to rise</b>.',
+    ask: 'Use the same loop. Predict each effector response.',
+    fig: { kind: 'chain', cap: 'Same loop, opposite stimulus', nodes: [
+      {t:'Core temperature', changed:'Rising'},
+      {t:'Diameter of skin arterioles', q:'up', r:0},
+      {t:'Sweat gland output', q:'up', r:1},
+      {t:'Shivering', q:'down', r:2},
+      {t:'Heat lost through the skin', q:'up', r:3}
+    ]},
+    rows: [
+      {v:'Diameter of skin arterioles', a:'up', why:'Vasodilation brings warm blood to the surface where heat can leave.'},
+      {v:'Sweat gland output', a:'up', why:'Evaporating sweat carries heat away.'},
+      {v:'Shivering', a:'down', why:'The body has no reason to make extra heat.'},
+      {v:'Heat lost through the skin', a:'up', why:'Every response pushes temperature back down toward the set point.'}
+    ],
+    notes: [
+      'Same sensor, same integrating center, same effectors. Only the direction of the commands changes. This is the "change the story" habit: students should not need a new loop.',
+      'Evaporation of sweat is the main route of heat loss during exercise in a warm environment. When humidity is high, sweat drips instead of evaporating, and heat loss fails even though sweating continues.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C005', eyebrow: 'Negative and positive feedback',
+    title: 'Negative feedback stops itself. Positive feedback needs an outside stop.', hl: 'outside stop',
+    fig: { kind: 'compare', cap: 'Compare', cols: [
+      {h:'Negative feedback', items:['Response opposes the stimulus','Holds a variable near its set point','Shuts itself off as the variable returns','Most of the body’s loops','Example: temperature, glucose, blood pressure']},
+      {h:'Positive feedback', items:['Response makes the stimulus bigger','Does not hold a set point','Keeps growing until something outside ends it','Used to finish a job fast','Example: labor, blood clotting, the LH surge']}
+    ]},
+    points: [
+      'Negative means <b>opposite</b>, not bad.',
+      'The correction always comes after the change, so the variable swings a little around the set point.'
+    ],
+    notes: [
+      'Labor: the baby’s head stretches the cervix, stretch receptors signal the hypothalamus, the posterior pituitary releases oxytocin, oxytocin strengthens uterine contractions, and stronger contractions push the head harder against the cervix. Delivery of the baby removes the stretch, which ends the loop.',
+      'Because negative feedback only acts after a change, the regulated variable oscillates around the set point. The faster and stronger the loop, the smaller the oscillation.',
+      'A positive feedback loop that does not stop is dangerous. In late shock, poor heart perfusion weakens the heart, which lowers blood pressure further. Guyton calls this a vicious cycle.'
+    ]
+  },
+  {
+    type: 'predict', optional: true, comp: 'C005', tag: 'Sort four loops', head: ['Loop', 'Type', 'Why'],
+    scenario: 'Four loops. Look at whether the response <b>opposes</b> the stimulus or <b>adds to</b> it.',
+    ask: 'Negative or positive?',
+    rows: [
+      {v:'You stand up, blood pressure dips, heart rate rises', a:'Negative', why:'The faster heart rate brings blood pressure back up.'},
+      {v:'Rising estrogen before ovulation triggers a surge of LH', a:'Positive', why:'High estrogen boosts GnRH and LH release, and LH keeps the follicle growing and making estrogen until ovulation ends it.'},
+      {v:'Blood CO<sub>2</sub> rises and you breathe faster', a:'Negative', why:'Faster breathing removes CO<sub>2</sub> and lowers it again.'},
+      {v:'Thrombin activates clotting factors that make more thrombin', a:'Positive', why:'Each step makes more of the trigger until the clot seals the vessel.'}
+    ],
+    notes: [
+      'The LH surge is the classic exception in endocrinology: most of the time estrogen inhibits LH (negative feedback), but sustained high estrogen in the late follicular phase switches the hypothalamus and pituitary to positive feedback. Students will meet this again in L30.',
+      'For clotting, the outside stop is that the clot is local and the cascade is limited by anticoagulant proteins and by the vessel being sealed.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C005', tag: 'Clinical case',
+    scenario: 'Patient A has an infection. Her temperature is <b>39.0 °C (102.2 °F)</b>. She is shivering and says she feels cold.',
+    ask: 'Why is she shivering when she is already hot?',
+    options: [
+      {t:'Her thermoreceptors are damaged, so they send the wrong signal.', why:'Her receptors read her temperature correctly. The problem is the target, not the reading.'},
+      {t:'Shivering is a positive feedback loop that raises temperature until the fever breaks.', why:'Shivering is still negative feedback. It is moving her toward a target, not running away from one.'},
+      {t:'The infection raised her set point, so the hypothalamus reads 39.0 °C as too cold.', ok:true, why:'Pyrogens raise the set point. Her loop is working correctly toward the new, higher target.'},
+      {t:'She has heat stroke, so her body can no longer control temperature.', why:'In heat stroke the set point is normal and heat loss has failed. She would feel hot, not cold.'}
+    ],
+    notes: [
+      'Mechanism for the notes: immune cells release cytokines such as interleukin-1 and interleukin-6. These act at the hypothalamus to increase prostaglandin E2, which raises the thermoregulatory set point. The body then uses all its heat-gain tools (vasoconstriction, shivering, behavior) until core temperature reaches the new set point.',
+      'This ties C003, C004 and C005 together and sets up the next prediction.'
+    ]
+  },
+  {
+    type: 'predict', optional: true, comp: 'C005', tag: 'Change the set point back',
+    scenario: 'Patient A takes acetaminophen. Her <b>set point drops back toward 37.0 °C (98.6 °F)</b>, but her body is still at 39.0 °C (102.2 °F).',
+    ask: 'Predict what her body does next.',
+    fig: { kind: 'chain', cap: 'Same loop, new set point', nodes: [
+      {t:'Hypothalamic set point', changed:'Lowered'},
+      {t:'Sweating', q:'up', r:0},
+      {t:'Skin blood flow', q:'up', r:1},
+      {t:'Shivering', q:'down', r:2},
+      {t:'Core temperature', q:'down', r:3}
+    ]},
+    rows: [
+      {v:'Sweating', a:'up', why:'Now 39.0 °C is above the set point, so the loop reads her as too hot.'},
+      {v:'Skin blood flow', a:'up', why:'Skin arterioles dilate to move heat to the surface. Her face flushes.'},
+      {v:'Shivering', a:'down', why:'There is no longer a reason to make heat.'},
+      {v:'Core temperature', a:'down', why:'Heat loss now exceeds heat production until she reaches the new set point.'}
+    ],
+    notes: [
+      'This is the "fever breaking" that families describe: sudden sweating and flushing. It is the same loop students drew for the hot run, triggered this time by a change in set point instead of a change in temperature.',
+      'Acetaminophen and NSAIDs lower fever by reducing prostaglandin E2 production in the brain. Close the lesson by returning to the question: what is being held steady, and how?'
+    ]
+  },
+  {
+    type: 'predict', solver: true, comp: 'C004', tag: 'Find the broken stop',
+    scenario: 'A spinal cord injury cuts the <b>sympathetic neurons to the skin of the legs</b>. On a cold day, the skin arterioles of the legs stay wide open.',
+    ask: 'Which stop in the temperature loop has failed for the legs?',
+    options: [
+      {t:'The sensor', why:'Thermoreceptors still detect the cold. The information reaches the hypothalamus through other pathways.'},
+      {t:'The integrating center', why:'The hypothalamus still works and still sends the command. The command just cannot reach the legs.'},
+      {t:'The efferent path', ok:true, why:'Sympathetic neurons carry the command out to the skin arterioles. Cut them and the arterioles never get the signal to constrict.'},
+      {t:'The effector', why:'The arteriole smooth muscle is intact. It would constrict if the signal arrived.'}
+    ],
+    notes: ['Ask the follow-up out loud: what happens to heat loss from the legs? It stays high, so these patients can lose heat quickly in the cold.']
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Name the level where an explanation is complete.',
+      'Every loop: stimulus, sensor, afferent, integrating center, efferent, effector, response.',
+      'Negative feedback stops itself. Positive feedback needs something outside the loop to stop it.'
+    ],
+    notes: ['Exit question idea: draw the loop for a person who stands up quickly and feels lightheaded. Students will meet the full baroreceptor reflex later, but they can already place the sensor, integrating center and effectors.']
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

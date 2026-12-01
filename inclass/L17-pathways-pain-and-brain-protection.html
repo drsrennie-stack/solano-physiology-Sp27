@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L17 Pathways, pain and brain protection</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L17', module: 1, unit: 'Nervous',
+  title: 'Pathways, pain and brain protection', hl: 'pain',
+  sub: 'Thu Feb 11, 2027. Where touch, pain and movement signals cross over, how the body turns pain down, and what protects the brain.',
+  comps: [
+    ['C077','Ascending and descending pathways'],
+    ['C105','Somatosensory pathways'],
+    ['C106','Pain and its modulation'],
+    ['C078','Cerebrospinal fluid and the blood brain barrier']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C077', eyebrow: 'Three pathways',
+    title: 'Know where each pathway crosses', hl: 'crosses',
+    fig: { kind: 'table', cap: 'Ascending and descending pathways', head: ['Pathway', 'Carries', 'Crosses the midline in'], rows: [
+      ['Dorsal column (medial lemniscus)', 'Fine touch, vibration, position sense', 'Medulla'],
+      ['Spinothalamic (anterolateral)', 'Pain, temperature, crude touch', 'Spinal cord, near where it enters'],
+      ['Corticospinal (lateral)', 'Voluntary movement commands', 'Medulla (pyramids)']
+    ]},
+    points: [
+      'Every one of them ends up on the opposite side.',
+      'What differs is <b>where</b> it crosses.',
+      'That difference tells you where a lesion is.'
+    ],
+    notes: [
+      'Dorsal column: first-order neurons enter the cord and ascend on the same side in the dorsal columns to the medulla. Second-order neurons cross there and ascend to the thalamus. Third-order neurons go to the somatosensory cortex.',
+      'Spinothalamic: first-order neurons synapse in the dorsal horn soon after entering. Second-order neurons cross within a segment or two and ascend on the opposite side to the thalamus.',
+      'Lateral corticospinal: upper motor neurons in the primary motor cortex descend; most fibers cross in the pyramids of the medulla and then descend in the lateral column to synapse on lower motor neurons (directly or through interneurons). A smaller anterior tract crosses lower down, in the cord.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C077', tag: 'Cut half the cord',
+    scenario: 'A stab wound cuts the <b>right half</b> of the spinal cord at the mid-thoracic level.',
+    ask: 'Below the injury, which side loses what?',
+    head: ['Function lost below the lesion', 'Side', 'Why'],
+    rows: [
+      {v:'Voluntary movement', a:'Right (same side)', why:'Corticospinal fibers already crossed in the medulla, so they travel on the right below that point.'},
+      {v:'Fine touch and vibration', a:'Right (same side)', why:'Dorsal column fibers have not crossed yet. They ascend on the side they entered.'},
+      {v:'Pain and temperature', a:'Left (opposite side)', why:'Spinothalamic fibers cross soon after entering, so the left body’s pain fibers travel on the right.'}
+    ],
+    alone: 60, team: 120,
+    notes: [
+      'This is Brown-Séquard syndrome. The pattern is so specific that the crossing points of three pathways can be worked out from one patient. Pain and temperature loss on the opposite side typically begins a segment or two below the lesion, because the fibers take a short distance to cross.',
+      'If students struggle, draw a vertical midline and three colored paths. Mark where each crosses, then draw the cut.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C105', eyebrow: 'Somatosensory cortex',
+    title: 'The map is sized by receptor density, not body size', hl: 'receptor density',
+    points: [
+      'Touch signals end in the <b>primary somatosensory cortex</b>, the postcentral gyrus.',
+      'Each body region has its own area: a <b>map</b> called the homunculus.',
+      'Lips, tongue and fingertips get huge areas. The back gets a small one.',
+      'More receptors, more cortex, finer discrimination.'
+    ],
+    callout: 'Two-point discrimination is finest where the cortical map is largest.',
+    notes: [
+      'The somatosensory cortex receives input from the thalamus. The left cortex maps the right side of the body. The area devoted to each body part is proportional to the density of its sensory receptors and the precision of sensation, not to the part’s physical size.',
+      'Receptive fields are small and densely packed in the fingertips and lips, and large and sparse on the back. Students will measure this with two-point discrimination in the sensory lab (C107, Module 2).',
+      'The cortical map can change. After an amputation, the area for the missing limb can be taken over by neighboring regions, which is one hypothesis for phantom limb sensations.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C106', eyebrow: 'Pain',
+    title: 'Two kinds of pain on two kinds of fiber', hl: 'two kinds of fiber',
+    fig: { kind: 'compare', cap: 'Fast and slow pain', cols: [
+      {h:'Fast pain', items:['A-delta fibers: thin, myelinated','Sharp, well localized','Arrives first','Mechanical and thermal nociceptors']},
+      {h:'Slow pain', items:['C fibers: thinnest, unmyelinated','Dull, aching, burning, poorly localized','Arrives later and lasts','Many are polymodal nociceptors']}
+    ]},
+    points: [
+      'Stub your toe: a sharp jolt first, then a throbbing ache.',
+      'Same injury, two fibers, two conduction speeds (L13).'
+    ],
+    notes: [
+      'Nociceptors are free nerve endings that respond to damaging or potentially damaging stimuli: strong mechanical force, extreme temperatures, and chemicals released by injured tissue (K<sup>+</sup>, H<sup>+</sup>, bradykinin, prostaglandins). Prostaglandins sensitize nociceptors, which is why NSAIDs reduce pain.',
+      'Pain afferents release glutamate and substance P onto second-order neurons in the dorsal horn, which ascend in the spinothalamic tract.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C106', eyebrow: 'Referred pain and pain control',
+    title: 'The cord shares wires, and the brain can turn pain down', hl: 'turn pain down',
+    fig: { kind: 'compare', cap: 'Three ideas', cols: [
+      {h:'Referred pain', items:['Visceral and skin afferents converge on the same dorsal horn neurons','The brain assigns the pain to the skin','Heart pain felt in the left arm and jaw']},
+      {h:'Gate control', items:['Touch fibers (A-beta) excite inhibitory interneurons','Those interneurons reduce pain transmission','Rubbing a bumped elbow helps']},
+      {h:'Endogenous opioids', items:['Descending pathways release enkephalins and endorphins','They inhibit pain transmission in the dorsal horn','Morphine uses the same receptors']}
+    ]},
+    notes: [
+      'Referred pain is explained by convergence: second-order neurons receive input from both a visceral organ and a patch of skin. The brain is used to signals from the skin, so it interprets visceral pain as skin pain. Classic patterns: heart to the left arm and jaw, gallbladder to the right shoulder, appendix early on to the area around the navel.',
+      'Gate control: in the dorsal horn, an inhibitory interneuron tonically inhibits the pain projection neuron. Pain fibers inhibit the interneuron (opening the gate). Large touch fibers excite it (closing the gate). So rubbing or vibration reduces the pain signal sent upward.',
+      'Descending modulation: pathways from the periaqueductal gray of the midbrain and the medulla project to the dorsal horn and release endogenous opioids and other transmitters that reduce pain transmission, partly through presynaptic inhibition of substance P release (L15).'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C106', tag: 'Close the gate',
+    scenario: 'A child bumps her elbow and immediately <b>rubs it hard</b>.',
+    ask: 'Predict each change in the dorsal horn.',
+    fig: { kind: 'chain', cap: 'Gate control', nodes: [
+      {t:'Touch fiber (A-beta) activity', changed:'Rubbing'},
+      {t:'Inhibitory interneuron activity', q:'up', r:0},
+      {t:'Pain projection neuron firing', q:'down', r:1},
+      {t:'Pain signal reaching the brain', q:'down', r:2}
+    ]},
+    rows: [
+      {v:'Inhibitory interneuron activity', a:'up', why:'Touch fibers excite the interneuron.'},
+      {v:'Pain projection neuron firing', a:'down', why:'The interneuron inhibits it.'},
+      {v:'Pain signal reaching the brain', a:'down', why:'The gate is partly closed, so less pain travels up the spinothalamic tract.'},
+      {v:'Activity of the pain fibers themselves', a:'none', why:'The injury is still there. The signal is reduced in the cord, not at the elbow.'}
+    ],
+    notes: [
+      'TENS units (transcutaneous electrical nerve stimulation) are based on the same idea: they stimulate large touch fibers to reduce pain transmission.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C106', tag: 'Same gate, chemical version',
+    scenario: 'Change the story. Instead of rubbing, a patient receives <b>morphine</b>, which acts on opioid receptors in the dorsal horn.',
+    ask: 'Which statement is correct?',
+    options: [
+      {t:'Morphine reduces substance P release from pain fiber terminals and inhibits the projection neuron.', ok:true, why:'Opioid receptors act both presynaptically and postsynaptically in the dorsal horn, the same targets as the body’s own enkephalins.'},
+      {t:'Morphine destroys the pain receptors at the injury.', why:'Morphine does not damage nociceptors. It acts on transmission in the CNS.'},
+      {t:'Morphine works by blocking voltage-gated Na<sup>+</sup> channels like lidocaine.', why:'That is how local anesthetics work. Opioids act through G protein-coupled opioid receptors.'},
+      {t:'Morphine activates touch fibers so the gate closes.', why:'Morphine acts directly on opioid receptors, not by activating touch fibers.'}
+    ],
+    notes: [
+      'Tie three lessons together: opioid receptors are G protein-coupled receptors (L09), the presynaptic effect is presynaptic inhibition (L15), and tolerance with long-term use is receptor down-regulation (L08).'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C078', eyebrow: 'Protecting the brain',
+    title: 'The brain floats, and its capillaries are sealed', hl: 'sealed',
+    fig: { kind: 'compare', cap: 'Two layers of protection', cols: [
+      {h:'Cerebrospinal fluid', items:['Made mainly by the choroid plexus','About 150 mL at any time, replaced several times a day','Buoyancy: the brain’s effective weight drops to a small fraction','Cushions against impact','Carries away wastes']},
+      {h:'Blood brain barrier', items:['Brain capillary cells joined by tight junctions','Astrocytes help maintain them','Lipid-soluble molecules diffuse through','Water-soluble molecules need a transporter','A few areas lack it so the brain can sample blood']}
+    ]},
+    notes: [
+      'CSF is secreted mainly by the choroid plexus in the ventricles, flows through the ventricles into the subarachnoid space, and is reabsorbed into venous blood through the arachnoid villi. Total volume is about 150 mL, and roughly 500 mL is made per day, so it turns over several times daily. These are commonly cited approximate values.',
+      'The brain weighs about 1,400 g in air, but floating in CSF its effective weight is commonly given as about 50 g, which keeps it from being crushed under its own weight.',
+      'The blood brain barrier exists at the capillaries: endothelial cells are joined by tight junctions and lack the gaps found in most capillaries. Glucose enters through GLUT transporters; amino acids through carriers. Lipid-soluble substances, including O<sub>2</sub>, CO<sub>2</sub>, alcohol, nicotine, many anesthetics and many psychoactive drugs, diffuse straight through. Circumventricular organs, such as areas of the hypothalamus that monitor blood osmolarity, lack a full barrier.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C078', tag: 'Will it cross?', head: ['Molecule', 'Crosses the BBB?', 'Why'],
+    scenario: 'Four molecules in the blood.',
+    ask: 'Does each one reach the neurons easily?',
+    rows: [
+      {v:'Ethanol', a:'Yes', why:'Small and lipid soluble, it diffuses through the endothelial membranes.'},
+      {v:'Dopamine', a:'No', why:'Water soluble with no transporter at the barrier, so it cannot be given as a drug for Parkinson disease.'},
+      {v:'L-dopa', a:'Yes', why:'An amino acid carrier transports it in, and neurons convert it to dopamine.'},
+      {v:'A large, charged antibiotic', a:'Poorly', why:'Charged and large, with no carrier. This is why brain infections are hard to treat.'}
+    ],
+    notes: [
+      'L-dopa is a clean example of using a transporter to get a drug past the barrier. It is usually given with carbidopa, which blocks the conversion of L-dopa to dopamine outside the brain; carbidopa itself does not cross.',
+      'Inflammation, as in meningitis, makes the barrier leakier, which allows some antibiotics that normally cross poorly to reach the CSF.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Dorsal column and corticospinal cross in the medulla. Spinothalamic crosses in the cord.',
+      'Fast pain on A-delta fibers, slow pain on C fibers. Rubbing and opioids close the gate.',
+      'Lipid soluble crosses the blood brain barrier. Water soluble needs a transporter.'
+    ],
+    notes: ['This is the last new lesson before Exam 1 on Thu Feb 18. Remind students that everything from L01 to L17 is fair game.']
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

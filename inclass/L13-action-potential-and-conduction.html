@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L13 The action potential and conduction</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L13', module: 1, unit: 'Nervous',
+  title: 'The action potential and conduction', hl: 'action potential',
+  sub: 'Thu Feb 4, 2027. Two channel types, three phases, and the rules that send the signal one way down the axon.',
+  comps: [
+    ['C056','Action potential phases'],
+    ['C059','Refractory periods'],
+    ['C060','Conduction velocity'],
+    ['C061','Effects of altered extracellular ions']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C056', eyebrow: 'Phases',
+    title: 'Na⁺ in to rise, K⁺ out to fall', hl: 'K⁺ out to fall',
+    fig: { kind: 'trace', cap: 'Neuron action potential', ymin: -90, ymax: 40, ticks: [-80, -70, -55, 0, 30], yl: 'mV',
+      alt: 'Action potential: rest at minus 70, threshold at minus 55, peak at plus 30, after-hyperpolarization near minus 80, return to rest',
+      pts: [[0,-70],[1,-70],[1.6,-55],[2.1,30],[2.8,-40],[3.3,-70],[3.8,-80],[5,-76],[6.5,-71],[8,-70]],
+      lines: [{y:-55, l:'Threshold'}, {y:0, l:'0 mV', c:'#D9DCE3'}],
+      labels: [{x:1.6, y:-55, l:'1 Threshold', anchor:'end', dx:-12, dy:4}, {x:2.1, y:30, l:'2 Peak: Na⁺ channels inactivate', dx:12, dy:4}, {x:2.8, y:-40, l:'3 Falling: K⁺ leaves', dx:12, dy:6}, {x:3.8, y:-80, l:'4 After-hyperpolarization', dx:12, dy:18}]
+    },
+    points: [
+      '<b>Rising</b>: voltage-gated Na<sup>+</sup> channels open, Na<sup>+</sup> rushes in.',
+      '<b>Peak</b>: Na<sup>+</sup> channels inactivate. Slow K<sup>+</sup> channels are now open.',
+      '<b>Falling</b>: K<sup>+</sup> leaves the cell.',
+      '<b>After-hyperpolarization</b>: K<sup>+</sup> channels close slowly, so the cell dips toward E<sub>K</sub>.'
+    ],
+    notes: [
+      'The voltage-gated Na<sup>+</sup> channel has two gates. The activation gate opens quickly when the membrane depolarizes. The inactivation gate closes a little later and stays closed until the membrane repolarizes. That built-in delay is what limits the peak and creates the refractory period.',
+      'Voltage-gated K<sup>+</sup> channels open in response to the same depolarization but more slowly, so the K<sup>+</sup> efflux arrives just as Na<sup>+</sup> entry is being shut off. They also close slowly, which produces the after-hyperpolarization toward E<sub>K</sub>.',
+      'Very few ions actually cross during one action potential. The concentrations of Na<sup>+</sup> and K<sup>+</sup> inside and outside barely change, and the Na<sup>+</sup>/K<sup>+</sup> pump is not needed to repolarize. It restores the gradients over the long run.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C056', tag: 'Block the Na⁺ channels',
+    scenario: 'A dentist injects <b>lidocaine</b>, which blocks voltage-gated Na<sup>+</sup> channels in the nerve to your tooth.',
+    ask: 'Predict each change when the drill stimulates that nerve.',
+    fig: { kind: 'chain', cap: 'Same neuron, Na⁺ channels blocked', nodes: [
+      {t:'Voltage-gated Na<sup>+</sup> channels', changed:'Blocked'},
+      {t:'Graded potential at the sensory ending', q:'none', r:0},
+      {t:'Na<sup>+</sup> entry at the trigger zone', q:'down', r:1},
+      {t:'Action potentials sent to the brain', q:'down', r:2},
+      {t:'Pain felt', q:'down', r:3}
+    ]},
+    rows: [
+      {v:'Graded potential at the sensory ending', a:'none', why:'The receptor’s own stimulus-gated channels still open.'},
+      {v:'Na<sup>+</sup> entry at the trigger zone', a:'down', why:'The channels that would carry it are blocked.'},
+      {v:'Action potentials sent to the brain', a:'down', why:'No rising phase means no action potential, so nothing is conducted.'},
+      {v:'Pain felt', a:'down', why:'The brain receives no signal. The area is numb.'}
+    ],
+    notes: [
+      'Tetrodotoxin from pufferfish blocks the same channels and can cause fatal paralysis of breathing muscles. This is the clinical correlation in C062.',
+      'Small-diameter pain fibers tend to be blocked by local anesthetic before large motor fibers, which is why sensation is lost before movement in many nerve blocks.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C056', tag: 'Block the K⁺ channels instead',
+    scenario: 'Change the story. In a simulation, you leave the Na<sup>+</sup> channels alone and <b>block the voltage-gated K<sup>+</sup> channels</b>.',
+    ask: 'Predict each change to the action potential.',
+    rows: [
+      {v:'Rising phase', a:'none', why:'Na<sup>+</sup> channels still open normally.'},
+      {v:'Speed of repolarization', a:'down', why:'K<sup>+</sup> cannot leave quickly, so the membrane comes down slowly, only through leak channels.'},
+      {v:'Duration of the action potential', a:'up', why:'Slower repolarization makes a wider action potential.'},
+      {v:'After-hyperpolarization', a:'down', why:'It depends on those K<sup>+</sup> channels staying open late.'}
+    ],
+    notes: [
+      'Tetraethylammonium (TEA) is the classic lab blocker. The drug 4-aminopyridine (dalfampridine) blocks K<sup>+</sup> channels and is used to improve walking in some people with multiple sclerosis: by prolonging the action potential, it helps signals get across demyelinated segments.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C059', eyebrow: 'Refractory periods',
+    title: 'After firing, the neuron needs a moment to reset', hl: 'reset',
+    fig: { kind: 'compare', cap: 'Two refractory periods', cols: [
+      {h:'Absolute refractory period', items:['Na<sup>+</sup> channels are open or inactivated','No stimulus of any strength can fire another action potential','Lasts about 1 to 2 milliseconds']},
+      {h:'Relative refractory period', items:['Some Na<sup>+</sup> channels have reset','K<sup>+</sup> channels are still open','A stronger than normal stimulus can fire it']}
+    ]},
+    points: [
+      'Refractory periods set a <b>maximum firing rate</b>.',
+      'They keep the action potential traveling <b>one way</b>.'
+    ],
+    notes: [
+      'Inactivation gates reopen only after the membrane repolarizes, so a stretch of axon that just fired cannot fire again right away. The action potential behind the wave front is in its refractory period, so the depolarizing current spreading backward cannot restart it. That is why conduction is one-directional from trigger zone to terminal.',
+      'Maximum frequency: if the absolute refractory period is about 1 ms, the neuron cannot fire more than about 1,000 times per second, and in practice much lower rates are typical.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C060', eyebrow: 'Conduction velocity',
+    title: 'Wider and myelinated is faster', hl: 'faster',
+    fig: { kind: 'table', cap: 'Ranking axons', head: ['Axon', 'Diameter', 'Myelin', 'Speed'], rows: [
+      ['Motor neuron to skeletal muscle', 'Large', 'Yes', 'Fastest'],
+      ['Touch and proprioception fibers', 'Large', 'Yes', 'Fast'],
+      ['Sharp pain fibers (A-delta)', 'Small', 'Thin', 'Moderate'],
+      ['Dull, aching pain fibers (C)', 'Smallest', 'No', 'Slowest']
+    ]},
+    points: [
+      '<b>Diameter</b>: a wider axon has less internal resistance.',
+      '<b>Myelin</b>: less leak and saltatory conduction.',
+      'Continuous conduction (unmyelinated) is slow. Saltatory conduction is fast.'
+    ],
+    notes: [
+      'A wider axon offers less resistance to current flowing along its inside, the same way a wide pipe carries more water. Invertebrates such as the squid achieve speed with giant unmyelinated axons. Vertebrates use myelin, which gives high speed with thin axons and saves space.',
+      'Fastest myelinated motor fibers conduct roughly 70 to 120 m/s; unmyelinated C fibers about 0.5 to 2 m/s. These ranges vary by source. The order is what students need.',
+      'The fast and slow pain fibers return in L17: sharp first pain and dull second pain arrive at different times because they travel on different fibers.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C060', tag: 'Rank them', head: ['Axon', 'Rank (1 = fastest)', 'Why'],
+    scenario: 'Four axons in one nerve.',
+    ask: 'Rank by conduction velocity.',
+    rows: [
+      {v:'Large, myelinated', a:'1', why:'Low internal resistance plus saltatory conduction.'},
+      {v:'Small, myelinated', a:'2', why:'Myelin still allows saltatory conduction, but higher resistance slows it.'},
+      {v:'Large, unmyelinated', a:'3', why:'Low resistance, but continuous conduction.'},
+      {v:'Small, unmyelinated', a:'4', why:'High resistance and continuous conduction.'}
+    ],
+    notes: [
+      'Ranks 2 and 3 depend on the exact sizes. In mammals, myelin dominates at the sizes found in real nerves, so a small myelinated axon usually beats a large unmyelinated one. Accept a team’s reasoning if they can defend it with both factors.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C061', eyebrow: 'Ion disturbances',
+    title: 'Too much K⁺: first more excitable, then less', hl: 'then less',
+    points: [
+      '<b>Hyperkalemia</b>: rest depolarizes, closer to threshold.',
+      'Held depolarization slowly <b>inactivates</b> Na<sup>+</sup> channels.',
+      'Fewer Na<sup>+</sup> channels available, so action potentials weaken or fail.',
+      '<b>Hypokalemia</b>: rest hyperpolarizes, farther from threshold, harder to fire.'
+    ],
+    notes: [
+      'This completes the kidney-failure patient from L02 and L10. Mild hyperkalemia brings the resting potential closer to threshold, so cells can be more excitable. With further or sustained depolarization, inactivation gates close on many Na<sup>+</sup> channels and do not reset because the cell never fully repolarizes. Now the cell is less excitable, and conduction slows. In the heart, this is how hyperkalemia leads to dangerous arrhythmias and, at high levels, cardiac arrest.',
+      'Hypokalemia moves the resting potential more negative (closer to E<sub>K</sub>), so a larger stimulus is needed to reach threshold. Clinically this causes muscle weakness, and it also causes arrhythmias through effects on cardiac repolarization.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C061', tag: 'Same patient, worse K⁺',
+    scenario: 'The kidney-failure patient’s plasma K<sup>+</sup> keeps rising, and his cells stay <b>depolarized for a long time</b>.',
+    ask: 'Predict each change in his heart and nerve cells.',
+    fig: { kind: 'chain', cap: 'Sustained depolarization', nodes: [
+      {t:'Resting membrane potential', changed:'Held depolarized'},
+      {t:'Na<sup>+</sup> channels stuck inactivated', q:'up', r:0},
+      {t:'Na<sup>+</sup> channels available to open', q:'down', r:1},
+      {t:'Speed of the rising phase', q:'down', r:2},
+      {t:'Excitability', q:'down', r:3}
+    ]},
+    rows: [
+      {v:'Na<sup>+</sup> channels stuck inactivated', a:'up', why:'Inactivation gates close with depolarization and need repolarization to reset.'},
+      {v:'Na<sup>+</sup> channels available to open', a:'down', why:'Inactivated channels cannot open.'},
+      {v:'Speed of the rising phase', a:'down', why:'Fewer channels mean slower Na<sup>+</sup> entry.'},
+      {v:'Excitability', a:'down', why:'Action potentials weaken or fail, and conduction slows.'}
+    ],
+    notes: [
+      'Emergency treatment includes IV calcium to stabilize cardiac membranes, insulin with glucose to shift K<sup>+</sup> into cells (insulin stimulates the Na<sup>+</sup>/K<sup>+</sup> pump), and removal of K<sup>+</sup> from the body. Each of these ties back to something students have learned in this module.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Rise: Na<sup>+</sup> in. Fall: K<sup>+</sup> out. Dip: K<sup>+</sup> channels close slowly.',
+      'Inactivated Na<sup>+</sup> channels make the refractory period and keep conduction one way.',
+      'Diameter and myelin set conduction speed.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L16 Spinal reflexes</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+window.LESSON = {
+  id: 'L16', module: 1, unit: 'Nervous',
+  title: 'Spinal reflexes', hl: 'reflexes',
+  sub: 'Tue Feb 9, 2027, lab lecture. The spinal cord makes decisions on its own. Every reflex is the feedback loop from L01 built out of neurons.',
+  comps: [
+    ['C073','Reflex arc components'],
+    ['C074','Muscle spindle and stretch reflex'],
+    ['C075','Golgi tendon organ'],
+    ['C076','Withdrawal and crossed extensor reflexes']
+  ],
+  slides: [
+  {
+    type: 'teach', comp: 'C073', eyebrow: 'The reflex arc',
+    title: 'Five parts, same as every control loop', hl: 'Five parts',
+    fig: { kind: 'chain', cap: 'Reflex arc', nodes: [
+      {t:'Receptor: detects the stimulus'},
+      {t:'Sensory neuron: enters through the dorsal root'},
+      {t:'Integrating center: synapses in the spinal cord'},
+      {t:'Motor neuron: leaves through the ventral root'},
+      {t:'Effector: skeletal muscle contracts or relaxes'}
+    ]},
+    points: [
+      '<b>Monosynaptic</b>: sensory neuron synapses directly on the motor neuron.',
+      '<b>Polysynaptic</b>: one or more interneurons in between.',
+      'Only the stretch reflex is truly monosynaptic.'
+    ],
+    notes: [
+      'Map this onto the L01 loop: receptor = sensor, sensory neuron = afferent path, spinal cord = integrating center, motor neuron = efferent path, muscle = effector.',
+      'Even the stretch reflex has a polysynaptic part: the reciprocal inhibition of the antagonist uses an inhibitory interneuron. So "monosynaptic" describes the path to the muscle being stretched.',
+      'Reflexes still send information up to the brain, which is why you feel the tack after you have already pulled your foot away.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C074', eyebrow: 'Muscle spindle',
+    title: 'Stretch a muscle and it pulls back', hl: 'pulls back',
+    fig: { kind: 'chain', cap: 'Patellar tendon tap', nodes: [
+      {t:'Tap stretches the quadriceps'},
+      {t:'Muscle spindles stretch, Ia sensory neurons fire faster'},
+      {t:'Ia neurons excite quadriceps motor neurons directly'},
+      {t:'Ia neurons also excite an inhibitory interneuron'},
+      {t:'Quadriceps contracts, hamstring motor neurons are inhibited'},
+      {t:'Knee extends'}
+    ]},
+    points: [
+      'Spindles sit <b>parallel</b> to muscle fibers and sense <b>length and stretch</b>.',
+      '<b>Reciprocal inhibition</b> relaxes the antagonist.',
+      '<b>Gamma motor neurons</b> keep the spindle taut as the muscle shortens.'
+    ],
+    notes: [
+      'Muscle spindles are made of small intrafusal fibers inside a capsule. Their sensory endings fire tonically at rest and fire faster when the muscle is stretched. The ordinary contracting fibers are extrafusal fibers, innervated by alpha motor neurons.',
+      'Alpha-gamma coactivation: when the brain activates alpha motor neurons, it also activates gamma motor neurons, which contract the ends of the intrafusal fibers. That keeps the spindle from going slack as the muscle shortens, so it can still report length.',
+      'The stretch reflex resists unexpected changes in muscle length and supports posture. It is a negative feedback loop: stretch causes contraction, which reduces stretch.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C074', tag: 'Tap the tendon',
+    scenario: 'You tap a student’s <b>patellar tendon</b> during the lab circuit.',
+    ask: 'Predict each change.',
+    fig: { kind: 'chain', cap: 'Stretch reflex with reciprocal inhibition', nodes: [
+      {t:'Quadriceps', changed:'Stretched'},
+      {t:'Ia afferent firing', q:'up', r:0},
+      {t:'Quadriceps motor neuron firing', q:'up', r:1},
+      {t:'Hamstring motor neuron firing', q:'down', r:2},
+      {t:'Knee angle (extension)', q:'up', r:3}
+    ]},
+    rows: [
+      {v:'Ia afferent firing', a:'up', why:'Spindles in the quadriceps are stretched.'},
+      {v:'Quadriceps motor neuron firing', a:'up', why:'Direct excitatory synapse from the Ia neuron.'},
+      {v:'Hamstring motor neuron firing', a:'down', why:'The Ia neuron excites an inhibitory interneuron that inhibits the antagonist.'},
+      {v:'Knee extension', a:'up', why:'Quadriceps contracts while the hamstrings relax: the knee jerk.'}
+    ],
+    notes: [
+      'Deep tendon reflexes are graded 0 to 4+ (C079). A reflex is absent or reduced when any part of the arc is damaged (lower motor neuron problem). It is exaggerated when descending inhibition from the brain is lost (upper motor neuron lesion, such as after a stroke or spinal cord injury).'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C073', tag: 'Cut one part of the arc', head: ['Damage', 'Knee jerk', 'Why'],
+    scenario: 'Same tap. In each row, one part of the reflex arc is damaged.',
+    ask: 'Normal, reduced or absent, or exaggerated?',
+    rows: [
+      {v:'The L3 to L4 dorsal roots are cut', a:'Absent', why:'The sensory signal cannot enter the cord.'},
+      {v:'The femoral nerve motor fibers are damaged', a:'Absent or reduced', why:'The command cannot reach the quadriceps.'},
+      {v:'A stroke damages descending motor pathways from the brain', a:'Exaggerated', why:'The arc is intact, but the brain’s inhibition of it is lost.'},
+      {v:'The patient is distracted by squeezing her hands together', a:'Normal or stronger', why:'Nothing is damaged. Distraction removes voluntary tensing that can mask the reflex.'}
+    ],
+    notes: [
+      'Row 4 is the Jendrassik maneuver students will use in the lab. It shows that the brain normally adjusts reflex strength, a theme that returns in motor control (L24).'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C075', eyebrow: 'Golgi tendon organ',
+    title: 'Too much tension, and the muscle backs off', hl: 'backs off',
+    fig: { kind: 'compare', cap: 'Two muscle sensors', cols: [
+      {h:'Muscle spindle', items:['Parallel to muscle fibers','Senses length and stretch','Ia afferent','Reflex: the same muscle contracts','Monosynaptic to its own muscle']},
+      {h:'Golgi tendon organ', items:['In series, in the tendon','Senses tension (force)','Ib afferent','Reflex: the same muscle is inhibited','Polysynaptic through an inhibitory interneuron']}
+    ]},
+    notes: [
+      'The Golgi tendon organ sits where muscle meets tendon and is squeezed when the muscle generates force. Its Ib afferent excites inhibitory interneurons that reduce firing of the same muscle’s motor neurons, and it excites the antagonist.',
+      'For many years it was taught mainly as a protective reflex that prevents tendon damage. Current thinking is that it provides continuous force feedback that helps the CNS fine-tune contraction. The protective role is still a reasonable way to introduce it.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C075', tag: 'Same muscle, different sensor',
+    scenario: 'A weightlifter holds a very heavy barbell in a biceps curl. Her biceps develops <b>very high tension</b>.',
+    ask: 'Predict each change in the Golgi tendon organ reflex.',
+    rows: [
+      {v:'Ib afferent firing from the biceps tendon', a:'up', why:'Tendon organs fire in proportion to tension.'},
+      {v:'Inhibitory interneuron activity', a:'up', why:'Ib afferents excite these interneurons.'},
+      {v:'Biceps motor neuron firing', a:'down', why:'The interneuron inhibits the motor neurons to the same muscle.'},
+      {v:'Triceps motor neuron firing', a:'up', why:'The reflex also excites the antagonist.'}
+    ],
+    notes: [
+      'Compare with the spindle slide: spindle stretch excites its own muscle; tendon organ tension inhibits its own muscle. That contrast is C075.'
+    ]
+  },
+  {
+    type: 'teach', comp: 'C076', eyebrow: 'Withdrawal and crossed extensor',
+    title: 'Pull one leg away, stiffen the other', hl: 'stiffen the other',
+    fig: { kind: 'compare', cap: 'Step on a tack with the right foot', cols: [
+      {h:'Right leg (same side)', items:['Flexors excited','Extensors inhibited','Foot lifts off the tack','Flexor withdrawal reflex']},
+      {h:'Left leg (opposite side)', items:['Extensors excited','Flexors inhibited','Leg straightens to take your weight','Crossed extensor reflex']}
+    ]},
+    points: [
+      'Pain afferents branch to many interneurons on <b>both sides</b> of the cord.',
+      'Polysynaptic, so it spreads across several segments.'
+    ],
+    notes: [
+      'The withdrawal reflex starts with nociceptors. Interneurons spread the signal up and down several spinal segments and across the midline. On the injured side, flexors contract and extensors relax. On the opposite side, extensors contract and flexors relax so the body does not fall.',
+      'This is a good example of divergence: one sensory input reaches many motor neurons through interneurons.'
+    ]
+  },
+  {
+    type: 'predict', comp: 'C076', tag: 'Switch sides',
+    scenario: 'Now the tack is under the <b>left foot</b>.',
+    ask: 'Predict each muscle group.',
+    head: ['Muscle group', 'Activity', 'Why'],
+    rows: [
+      {v:'Left hamstrings (flexors)', a:'up', why:'Withdrawal on the injured side.'},
+      {v:'Left quadriceps (extensors)', a:'down', why:'Reciprocal inhibition on the injured side.'},
+      {v:'Right quadriceps (extensors)', a:'up', why:'Crossed extensor: the other leg takes the weight.'},
+      {v:'Right hamstrings (flexors)', a:'down', why:'Inhibited so the supporting leg stays straight.'}
+    ],
+    notes: [
+      'Have teams physically stand on one leg as they answer. It makes the crossed extensor obvious.'
+    ]
+  },
+  {
+    type: 'wrap', title: 'Three things to take with you', hl: 'take with you',
+    cards: [
+      'Receptor, sensory neuron, integrating center, motor neuron, effector.',
+      'Spindles sense stretch and excite their own muscle. Tendon organs sense tension and inhibit it.',
+      'Withdrawal on one side, extension on the other.'
+    ]
+  }
+  ]
+};
+</script>
+<script src="sims.js"></script>
+<script src="clicker-config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="challenges.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
