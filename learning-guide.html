@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning Guide · BIO 005 Human Physiology</title>
+<meta name="description" content="The BIO 005 Learning Guide: every course resource on one page, for the week that is open now.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="assets/fonts-site.css">
+<style>
+/* THE LEARNING GUIDE. The front door of the physiology site (index.html opens it).
+   Nov 8 2026: rebuilt in the layout of the BIO 004 Learning Guide: a dark band, six
+   shaded "Want to..." rows with big numbers and icon links, and a side menu.
+   Reads bio005-part2-data.js. learning-guide.html?week=10 opens on a particular week. */
+:root{--deep:#060B1A;--navy:#0B1530;--rust:#8B3A2E;--rust-d:#7A2E24;--terra-on-dark:#C9624C;--gold:#B8924A;--gold2:#E3C27D;--blue:#3D5A80;--ink:#2A3949;--mute:#454B5C;--rule:#E1E3E8;--page:#FAFAF9}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--deep);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.skip{position:absolute;left:-999px;top:8px;background:var(--deep);color:#fff;padding:10px 14px;border-radius:8px;z-index:50;font-weight:700}.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* band */
+.band{background:linear-gradient(120deg,#060B1A 0%,#0E1A33 60%,#1B2A4A 100%);color:#fff;padding:30px 0 24px}
+.bin{max-width:1180px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center}
+.logo{grid-row:span 2;opacity:.95}
+@media (max-width:640px){.bin{grid-template-columns:minmax(0,1fr)}.logo{display:none}}
+.eyebrow{margin:0;color:var(--gold2);font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.band h1{font-family:"Open Sans",system-ui,sans-serif;font-weight:800;font-size:clamp(40px,7vw,68px);line-height:1;margin:6px 0 2px;letter-spacing:-.03em}
+.band h1 .sm{display:block;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:clamp(20px,3vw,28px);font-weight:700;letter-spacing:-.01em;color:var(--gold2);margin-top:6px}
+.words{grid-column:1/-1;margin:10px 0 0;font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#C8D2DA}
+.stats{grid-column:1/-1;list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.stat b{display:block;font-family:"Open Sans",system-ui,sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.1}
+.stat span{display:block;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.online{grid-column:1/-1;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14.5px;color:#DCE2EE}
+.online b{color:#fff}
+.online label{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+.online select{font:inherit;font-weight:700;min-height:40px;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:#fff;color:var(--deep)}
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:22px 22px 40px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+@media (max-width:1060px){.wrap{grid-template-columns:minmax(0,1fr) 230px}}
+@media (max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.rows{display:grid;gap:12px;min-width:0}
+.row{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);border-radius:16px;overflow:hidden;border:1px solid var(--rule);box-shadow:0 1px 3px rgba(0,0,0,.06);background:#F7F6F3}
+@media (max-width:980px){.row{grid-template-columns:minmax(0,1fr)}.ls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.ls{grid-template-columns:minmax(0,1fr)}}
+.q{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;padding:20px 22px}
+.n{font-family:"Open Sans",system-ui,sans-serif;font-size:clamp(64px,8vw,88px);font-weight:800;line-height:.85;letter-spacing:-.05em;color:var(--rust-d)}
+.want{margin:0;font-size:17px;font-weight:600;color:var(--ink)}
+.q h2{margin:0;font-size:clamp(19px,2.2vw,23px);font-weight:700;line-height:1.15;color:var(--deep)}
+.q h2 .big{display:block;font-family:"Open Sans",system-ui,sans-serif;font-size:clamp(26px,3.2vw,34px);font-weight:800;letter-spacing:.01em;text-transform:uppercase;color:var(--rust-d);line-height:1.05}
+.q p.d{grid-column:1/-1;margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--ink);max-width:46ch}
+.t1 .q{background:linear-gradient(135deg,#E1E5ED,#F3F4F7)}
+.t2 .q{background:linear-gradient(135deg,#F3E8D2,#FBF6EC)}
+.t3 .q{background:linear-gradient(135deg,#DCE3EE,#F1F4F8)}
+.t4 .q{background:linear-gradient(135deg,#EFDCD6,#F9F1EE)}
+.t5 .q{background:linear-gradient(135deg,#E6E3DA,#F5F3EE)}
+.t6 .q{background:linear-gradient(135deg,#DFE6E2,#F2F5F3)}
+.ls{list-style:none;margin:0;padding:14px 16px;display:grid;gap:8px;align-content:center}
+.ls a,.ls .soon{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px 6px 6px;background:#fff;border:1px solid var(--rule);border-radius:10px;color:var(--deep);font-size:14.5px;font-weight:700;line-height:1.25;text-decoration:none;transition:border-color 150ms ease,transform 150ms ease}
+.ls a:hover{border-color:var(--deep);transform:translateY(-1px)}
+.ls .tx{flex:1;min-width:0}
+.ls .ar{margin-left:auto;color:#8a6a24;font-weight:800}
+.ls .soon{color:var(--mute);background:#FBFBFA;border-style:dashed;cursor:default}
+.ls .soon .li{background:#9AA0AC}
+.pill{flex:none;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--gold2);color:var(--deep)}.pill.req{background:var(--rust-d);color:#fff}.pill.rec{background:var(--gold2);color:var(--deep)}.pill.pre{background:var(--deep);color:var(--gold2)}.pill.ref{background:#fff;color:var(--mute);border:1px solid #9AA0AC}
+.soon .pill{background:#E6E8EE;color:var(--mute)}
+.li{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;color:#fff;background:var(--deep)}
+.li svg{width:17px;height:17px}
+.li.t{background:var(--rust-d)}.li.g{background:var(--gold);color:var(--deep)}.li.b{background:var(--blue)}
+/* the New pointer, as on the anatomy guide */
+.point{position:relative}.point>a{box-shadow:0 0 0 2px #DCB45C;outline-offset:2px}
+.pointarrow{position:absolute;left:-78px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;color:var(--rust-d);line-height:1;pointer-events:none;animation:nudge 1.1s ease-in-out infinite}
+.pointarrow b{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--rust-d);border-radius:999px;padding:2px 7px;margin-top:2px}
+@keyframes nudge{0%,100%{transform:translateY(-50%) translateX(0)}50%{transform:translateY(-50%) translateX(10px)}}
+@media (max-width:980px){.pointarrow{display:none}}
+/* Nov 8 2026: this week's order, with Done checks and a progress bar */
+.plan{border-radius:16px;border:1px solid var(--rule);box-shadow:0 1px 3px rgba(0,0,0,.06);background:#fff;padding:18px 20px}
+.plan h2{font-family:"Open Sans",system-ui,sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,24px);margin:0 0 4px;color:var(--deep)}
+.plan h2 span{color:var(--rust,#8B3A2E)}
+.plan .pk{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--rust,#8B3A2E)}
+.pbar{height:14px;border-radius:999px;background:#ECEFF4;overflow:hidden;margin:10px 0 4px}.pbar span{display:block;height:100%;background:var(--deep);border-radius:999px;transition:width .3s ease}
+@media (prefers-reduced-motion:reduce){.pbar span{transition:none}}
+.ptxt{font-weight:800;font-size:14px;margin:0 0 8px}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px;padding:4px 8px;border:1px solid var(--rule);border-radius:10px}
+.steps .n{font-family:"Open Sans",system-ui,sans-serif;font-weight:800;font-size:20px;color:var(--rust,#8B3A2E);text-align:center}
+.steps a{font-weight:700;color:var(--deep);text-decoration:none}.steps a:hover{text-decoration:underline}
+.steps .why{display:block;font-size:12.5px;font-weight:600;color:var(--mute,#414B5C)}
+.steps label{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:800;cursor:pointer;padding:6px 4px}
+.steps input{width:20px;height:20px}
+.steps li.done{background:#ECEFF4}.steps li.done a{color:var(--mute,#414B5C)}
+.steps li.soon{border-style:dashed;color:var(--mute,#414B5C)}
+.plan .tiny{font-size:12.5px;color:var(--mute,#414B5C);margin:10px 0 0}
+.plan button.clr{font:inherit;font-size:12.5px;font-weight:700;background:none;border:0;color:var(--rust,#8B3A2E);text-decoration:underline;cursor:pointer;padding:0}
+#wkList .pc{font-size:11px;font-weight:800;color:var(--mute,#414B5C);margin-left:6px}
+@media print{.plan{box-shadow:none}.plan button.clr{display:none}}
+/* Nov 8 2026: Done checks inside the pre-work and assignment rows, and the pace card */
+/* Nov 28 2026: the graded row is a dark band so it stands apart; Start here marker on the study guide */
+.row.graded{background:#060B1A;border-color:#060B1A;box-shadow:0 10px 24px rgba(6,11,26,.28)}
+.row.graded .q{background:#060B1A}
+.row.graded .q .n{color:#E3C27D}
+.row.graded .want{color:#E3C27D;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.row.graded .q h2,.row.graded .q h2 .big,.row.graded .q p.d{color:#fff}
+.row.graded .ls li.ck label{color:#fff}
+.row.graded .ls li.opt{color:#E3C27D}
+.row.graded .ls a:focus-visible,.row.graded input:focus-visible{outline:3px solid #E3C27D;outline-offset:2px}
+.ls li.starthere{display:flex;justify-content:flex-start}
+.starthere .tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#7A2E24;color:#fff;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;animation:starthop 1.1s ease-in-out infinite}
+.starthere .tag svg{width:14px;height:14px}
+@keyframes starthop{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media print{.row.graded,.row.graded .q{background:none;border-color:#000}.row.graded .want,.row.graded .q .n,.row.graded .q h2,.row.graded .q h2 .big,.row.graded .q p.d,.row.graded .ls li.ck label{color:#000}.starthere .tag{background:none;color:#000;border:1px solid #000;animation:none}}
+.row.wide{grid-template-columns:minmax(0,8fr) minmax(0,12fr)}@media (max-width:980px){.row.wide{grid-template-columns:minmax(0,1fr)}}
+.ls li.opt{margin:8px 0 0;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.ls li.ck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+.ls li.ck label{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:800;cursor:pointer;padding:8px 4px;min-height:44px}
+.ls li.ck input{width:20px;height:20px}
+.ls li.ck.done a{background:#ECEFF4;color:var(--mute)}
+.tx .tm{display:block;font-size:13px;font-weight:600;color:#5A6172;margin-top:2px}.pa .ph{display:block;font-size:12.5px;font-weight:700;color:#5A6172;margin-top:2px;text-transform:none;letter-spacing:0}
+.pace .rules{margin:6px 0 10px;padding-left:20px;font-size:14px;line-height:1.5;color:var(--ink);max-width:70ch}.pace .rules li{margin:3px 0}
+.pace .lead{margin:4px 0 8px;font-size:14.5px;line-height:1.5;color:var(--ink);max-width:70ch}
+.units{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.units button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(120px,auto);gap:4px 14px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--deep);font:inherit;text-align:left;cursor:pointer}
+.units button:hover{border-color:var(--deep)}
+.units button[aria-current="true"]{border:2px solid var(--deep)}
+.units .pw{font-weight:800;font-size:14.5px}.units .pt{display:block;font-size:12.5px;font-weight:600;color:var(--mute)}
+.units .pa{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:right}.units .pa b{display:block;font-size:15px;letter-spacing:0;text-transform:none;color:var(--deep)}
+.units .ps{font-size:13px;font-weight:800;text-align:right}.units .ps.late{color:var(--rust-d)}
+.units .mini{grid-column:1/-1;height:6px;border-radius:999px;background:#ECEFF4;overflow:hidden}.units .mini span{display:block;height:100%;background:var(--deep)}
+.units li.done button{background:#ECEFF4}
+@media (max-width:620px){.units button{grid-template-columns:minmax(0,1fr) auto}.units .ps{grid-column:1/-1;text-align:left}}
+#pace{margin:0 0 12px}
+/* side menu */
+.side{display:grid;gap:14px;min-width:0}
+.box{background:#fff;border:1px solid var(--rule);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.box h2{margin:0;padding:11px 16px;background:var(--deep);color:var(--gold2);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.box ul{list-style:none;margin:0;padding:8px}
+.box li a,.box li button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--deep);font:inherit;font-size:14px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
+.box li a:hover,.box li button:hover{background:#F2F3F6}
+.box .li{width:28px;height:28px}
+.box .ch{margin-left:auto;color:var(--rust-d);font-weight:800}
+.box li button[aria-current="true"]{background:var(--deep);color:#fff}
+.box li button .d{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.box li button[aria-current="true"] .d{color:#C8D2DA}
+.box .now{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.box li button:not([aria-current="true"]) .now{color:var(--rust-d)}
+.sig{text-align:center;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);padding:6px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ls a:hover{transform:none}}
+@media print{.band{background:none;color:#000}.eyebrow,.band h1 .sm,.stat span,.words{color:#000}.online select,.pointarrow{display:none}.row,.box{break-inside:avoid;box-shadow:none}.q{background:none!important}.box h2{background:none;color:#000;border-bottom:1px solid #000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" target="_self">Skip to the guide</a>
+<header class="band">
+  <div class="bin">
+    <div>
+      <p class="eyebrow">Dr. Rennie · Yuba College · Fall 2026</p>
+      <h1>BIO 005<span class="sm">Human Physiology Learning Guide</span></h1>
+    </div>
+    <img class="logo" src="icon.svg" width="64" height="76" alt="">
+    <p class="words">Lecture material · PhysioEx · Study guide · Graded work</p>
+    <ul class="stats" id="stats" aria-label="Where we are in the course"></ul>
+    <div class="online">
+      <span><b>Everything is online.</b> From Blood Vessel Physiology on, one unit is due every two class days.</span>
+      <label for="wkSel">Show me <select id="wkSel"></select></label>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="rows"><div id="pace"></div><div class="rows" id="rows"></div></div>
+  <aside class="side" aria-label="More options">
+    <nav class="box" aria-labelledby="qlH"><h2 id="qlH">Quick links</h2><ul id="quick"></ul></nav>
+    <nav class="box" aria-labelledby="wkH"><h2 id="wkH">Part 2 units</h2><ul id="wkList"></ul></nav>
+    <nav class="box" aria-labelledby="mhH"><h2 id="mhH">More help</h2><ul id="more"></ul></nav>
+    <p class="sig">Dr. Rennie · BIO 005 · Yuba College</p>
+  </aside>
+</main>
+
+<script src="bio005-part2-data.js"></script>
+<script src="bio005-demo-data.js"></script>
+<script>
+(function () {
+  var D = window.BIO005_PART2; if (!D) { return; }
+  var A = D.always, weeks = D.weeks;
+  /* Nov 28 2026, Scrubs: Heart Physiology now uses the same format as the later units. */
+  weeks.forEach(function (w) { if (w.wk === 9) w.pathway = true; });
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pd(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+  function dayName(d) { return d.toLocaleDateString('en-US', { weekday: 'long' }); }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  function openNow() {
+    var cur = null;
+    weeks.forEach(function (w) { if (today >= pd(w.opens) && today <= pd(w.closes) && (!cur || w.wk < cur.wk)) { cur = w; } });
+    if (cur) { return cur; }
+    return today < pd(weeks[0].opens) ? weeks[0] : weeks[weeks.length - 1];
+  }
+  var nowWk = openNow();
+  var want = +new URLSearchParams(location.search).get('week');
+  var cur = null;
+
+  var ICON = {
+    video: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+    play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>',
+    note: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/>',
+    slides: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
+    cards: '<rect x="4" y="7" width="12" height="13" rx="2"/><path d="M8 3h11a1 1 0 0 1 1 1v12"/>',
+    brain: '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/>',
+    target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',
+    print: '<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
+    flask: '<path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9.5V2"/><path d="M8 2h8"/>',
+    upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',
+    chat: '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/>',
+    exam: '<rect x="5.5" y="5" width="13" height="16" rx="2"/><path d="M9 5V3.5h6V5"/><path d="M9.5 13.5l2 2 3.5-4"/>',
+    steps: '<path d="M4 20h4v-4h4v-4h4V8h4"/>',
+    doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
+    cal: '<rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+    flag: '<path d="M5 3v18"/><path d="M5 4h11l-2 4 2 4H5"/>',
+    people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5c2.5 0 5 1.5 5 4.5"/>',
+    access: '<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
+  };
+  function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICON[n] || ICON.doc) + '</svg>'; }
+  function attrs(url) { return /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ' target="_top"'; }
+  /* one link in a row; url empty means not posted yet */
+  function L(label, url, ic, col, pill, isNew) {
+    if (!url) { return '<li><span class="soon"><span class="li" aria-hidden="true">' + svg(ic) + '</span><span class="tx">' + esc(label) + '</span><span class="pill">not posted yet</span></span></li>'; }
+    var ext = /^https?:/.test(url);
+    return '<li' + (isNew ? ' class="point"' : '') + '><a href="' + esc(url) + '"' + attrs(url) + '>'
+      + (isNew ? '<span class="pointarrow" aria-hidden="true"><svg viewBox="0 0 48 28" width="48" height="28"><path d="M3 14h34M27 4l10 10-10 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>New</b></span><span class="sr">New: </span>' : '')
+      + '<span class="li ' + (col || '') + '" aria-hidden="true">' + svg(ic) + '</span><span class="tx">' + esc(label) + '</span>'
+      + (pill ? '<span class="pill ' + ({ 'Required': 'req', 'Recommended': 'rec', 'Pre-work': 'pre', 'Reference': 'ref', 'Optional': 'ref', 'Start here': 'rec' }[pill] || '') + '">' + esc(pill) + '</span>' : '')
+      + '<span class="ar" aria-hidden="true">' + (ext ? '&#8599;' : '&#8594;') + '</span>' + (ext ? '<span class="sr"> (opens in a new tab)</span>' : '') + '</a></li>';
+  }
+  function ROW(n, tint, wantTxt, big, rest, desc, links, wide, extra) {
+    return '<section class="row ' + tint + (n < 3 || wide ? ' wide' : '') + (extra ? ' ' + extra : '') + '" aria-labelledby="q' + n + '"><div class="q"><span class="n" aria-hidden="true">' + n + '</span>'
+      + '<div><p class="want">' + esc(wantTxt) + '</p><h2 id="q' + n + '"><span class="big">' + esc(big) + '</span>' + esc(rest) + '</h2></div>'
+      + '<p class="d">' + esc(desc) + '</p></div><ul class="ls">' + links.join('') + '</ul></section>';
+  }
+  function S(label, url, ic, col) {
+    var ext = /^https?:/.test(url);
+    return '<li><a href="' + esc(url) + '"' + attrs(url) + '><span class="li ' + (col || '') + '" aria-hidden="true">' + svg(ic) + '</span><span>' + esc(label) + '</span><span class="ch" aria-hidden="true">' + (ext ? '&#8599;' : '&#8250;') + '</span>' + (ext ? '<span class="sr"> (opens in a new tab)</span>' : '') + '</a></li>';
+  }
+
+  /* Nov 8 2026: each unit in six sections (pre-work, assignments, notes, videos, learning tools, help).
+     Pre-work and assignments carry Done checks saved in this browser; the pace card uses them to show
+     how many units are left against the five-day pace. */
+  var PKEY = 'bio005-progress-v1';
+  function prog() { try { return JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { return {}; } }
+  function saveProg(p) { try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch (e) {} }
+  function it(label, url, ic, col, pill, key) { return { label: label, url: url || '', ic: ic, col: col, pill: pill, key: key || label }; }
+  /* Nov 12 2026: about how long each item takes, from the unit's times in the data file */
+  function T(x, w, k) { if (w && w.times && w.times[k]) x.time = w.times[k]; return x; }
+  function preWork(w) {
+    var lv = w.lectureVideo || {};
+    /* Nov 11 2026, Scrubs: no all-notes-on-one-page hub. Pre-work links straight to the notes, one per topic. */
+    var tn = w.topicNotes || [], rd = tn.length > 1
+      ? tn.map(function (n) { return it('Read the notes: ' + n.label, n.url, 'note', '', 'Pre-work'); })
+      : [T(it('Read the written notes', tn.length ? tn[0].url : w.notes, 'note', '', 'Pre-work'), w, 'notes')];
+    return [T(it('Watch the lecture video', lv.url, 'video', '', 'Pre-work'), w, 'video')].concat(rd);
+  }
+  function labName(w) { return 'Do the lab circuit: ' + String(w.lab.label).split(' (')[0].replace(/^Clinical lab: /, ''); }
+  function assignments(w) {
+    var a = [];
+    if (w.pathway) {
+      /* Nov 28 2026, Scrubs: from Blood Vessels on, two graded items a unit. The two Teach-Backs are inside the Mastery Check. PhysioEx is the lab and is not graded here. */
+      var uid = UNIT_ID[w.wk], x;
+      var B5 = window.B5DEMO, cv = function (slot) { return B5 ? B5.canvas(uid, slot) : w.mastery; };
+      /* Nov 28 2026, Scrubs: four graded items a unit, all in Canvas. The two Teach-Backs are their own quizzes. */
+      x = it('Mastery Check, 50 points: go to Canvas', cv('mastery'), 'target', 'g', 'Required', 'mastery2'); x.time = '25 short case questions. 28 minutes, one attempt. Opens in LockDown Browser'; a.push(x);
+      x = it('Lecture Teach-Back, 25 points: go to Canvas', cv('lecture'), 'video', 't', 'Required', 'tblec'); x.time = 'On camera. 8 minutes to record, 15 minutes in all, one attempt'; a.push(x);
+      x = it('Lab Teach-Back, 25 points: go to Canvas', cv('lab'), 'video', 't', 'Required', 'tblab'); x.time = 'On camera, from PhysioEx. 8 minutes to record, 15 minutes in all, one attempt'; a.push(x);
+      x = it('Discussion, 20 points: go to Canvas', cv('discussion'), 'chat', 't', 'Required', 'disc2'); x.time = 'about how you learned. One post and two graded replies'; a.push(x);
+    } else {
+      a.push(T(it('Rx Cards for this topic', A.rx + '?week=' + w.wk, 'cards', 't', 'Required', 'Rx Cards this week'), w, 'rx'));
+      a.push(T(it(labName(w), w.lab.url, 'flask', 'b', 'Required', 'lab'), w, 'lab'));
+      if (w.cases) { a.push(T(it('Claim and do your Wiggers case', w.cases.url, 'grid', 't', 'Required'), w, 'wiggers')); a.push(T(it('Claim and do your cardiac lab case', w.cases.url2, 'grid', 't', 'Required'), w, 'cardiaccase')); }
+      a.push(T(it(w.discussion.label, w.discussion.url, 'chat', 't', 'Required'), w, 'discussion'));
+      a.push(T(it('Mastery Check', w.mastery, 'target', 'g', 'Required'), w, 'mastery'));
+    }
+    return a;
+  }
+  function reinforce(w) {
+    var r = [];
+    r.push(L('Competencies with prompts', w.prompts, 'target', 'b', 'Recommended'));
+    return '<li class="opt">Optional: make it stick</li>' + r.join('');
+  }
+  /* Nov 28 2026: PhysioEx is the lab for the units from Blood Vessels on. */
+  var UNIT_ID = { 9: 'heart', 10: 'vessels', 11: 'blood', 12: 'digestion', 13: 'breathing', 14: 'kidney', 15: 'acidbase' };
+  function labWork(w) {
+    if (!w.pathway) return [];
+    var u = window.B5DEMO && window.B5DEMO.unit(UNIT_ID[w.wk]);
+    return [it('PhysioEx ' + (u ? u.px : 'for this unit'), 'https://mlm.pearson.com', 'flask', 'b', '', 'physioex')];
+  }
+  function checkable(w) { return preWork(w).concat(labWork(w), assignments(w)); }
+  /* items not posted yet still count, so a unit is only done once all of it is posted and checked */
+  function counts(w) { var p = prog()[w.wk] || {}, st = checkable(w); return [st.filter(function (x) { return x.url && p[x.key]; }).length, st.length]; }
+  function isDone(w) { var c = counts(w); return c[1] > 0 && c[0] === c[1]; }
+  var P0 = pd(D.pace.start);
+  /* Nov 11 2026: the units are spread evenly from the start of Part 2 to the due date, so the last one lands on December 9. */
+  var SPAN = D.pace.end ? Math.round((pd(D.pace.end) - P0) / 86400000) + 1 : D.pace.days * weeks.length;
+  /* Nov 12 2026, Scrubs: pace by hours. 16 to 20 hours a week is about two units a week, with a full week for the heart. */
+  /* Nov 28 2026, Scrubs: due dates are back. Units from Blood Vessels on use the due date in bio005-demo-data.js. */
+  function dueOf(w) { var u = w && w.pathway && window.B5DEMO && window.B5DEMO.unit(UNIT_ID[w.wk]); return u ? window.B5DEMO.dueDate(u) : null; }
+  function aim(i) { var du = dueOf(weeks[i]); if (du) return du; if (D.pace.aims && D.pace.aims[i]) return pd(D.pace.aims[i]); var d = new Date(P0); d.setDate(d.getDate() + Math.round(SPAN * (i + 1) / weeks.length) - 1); return d; }
+  function U(w) { return 'Unit ' + (weeks.indexOf(w) + 1); }
+  function longDay(d) { return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
+  function firstOpen() { for (var i = 0; i < weeks.length; i++) { if (!isDone(weeks[i])) return weeks[i]; } return weeks[weeks.length - 1]; }
+
+  function CK(x, wk) {
+    var p = (prog()[wk] || {}), done = !!p[x.key];
+    if (!x.url) return '<li class="ck"><span class="soon"><span class="li" aria-hidden="true">' + svg(x.ic) + '</span><span class="tx">' + esc(x.label) + '</span><span class="pill">not posted yet</span></span><span></span></li>';
+    var ext = /^https?:/.test(x.url), id = 'ck' + wk + '_' + x.key.replace(/[^A-Za-z0-9]/g, '').slice(0, 40);
+    return '<li class="ck' + (done ? ' done' : '') + '"><a href="' + esc(x.url) + '"' + attrs(x.url) + '><span class="li ' + (x.col || '') + '" aria-hidden="true">' + svg(x.ic) + '</span><span class="tx">' + esc(x.label) + (x.time ? '<span class="tm">' + esc(x.time) + '</span>' : '') + '</span>' +
+      '<span class="ar" aria-hidden="true">' + (ext ? '&#8599;' : '&#8594;') + '</span>' + (ext ? '<span class="sr"> (opens in a new tab)</span>' : '') + '</a>' +
+      '<label for="' + id + '"><input type="checkbox" id="' + id + '" data-k="' + esc(x.key) + '"' + (done ? ' checked' : '') + '> Done</label></li>';
+  }
+
+  function paceHtml() {
+    var done = 0; for (var i = 0; i < weeks.length && isDone(weeks[i]); i++) done++;
+    var expect = 0; weeks.forEach(function (w, i) { if (aim(i) < today) expect++; });
+    var left = weeks.length - done, next = weeks[Math.min(done, weeks.length - 1)], ni = Math.min(done, weeks.length - 1);
+        var msg;
+    if (!left) msg = '<b>Every unit is checked off.</b>';
+    else if (done >= expect) msg = '<b>You are on pace.</b> Next: finish ' + esc(next.title) + ' by ' + longDay(aim(ni)) + '.';
+    else msg = '<b>You are ' + (expect - done) + ' unit' + (expect - done === 1 ? '' : 's') + ' behind the pace.</b> Finish ' + esc(next.title) + ' next. You have ' + left + ' unit' + (left === 1 ? '' : 's') + ' left.';
+    var li = weeks.map(function (w, i) {
+      var c = counts(w), pct = c[1] ? Math.round(100 * c[0] / c[1]) : 0, st = isDone(w) ? 'Done' : c[0] ? c[0] + ' of ' + c[1] + ' done' : 'Not started';
+      var late = !isDone(w) && aim(i) < today;
+      return '<li' + (isDone(w) ? ' class="done"' : '') + '><button type="button" data-wk="' + w.wk + '"><span class="pw">' + U(w) + '<span class="pt">' + esc(w.title) + '</span></span>' +
+        '<span class="pa">' + (w.pathway ? 'Due, 10:00 pm' : 'Aim to finish by') + '<b>' + (w.pathway ? dayName(aim(i)).slice(0, 3) + ', ' : '') + fmt(aim(i)) + '</b>' + (w.pathway ? '<span class="ph">about 6 to 8 hours</span>' : (w.hours ? '<span class="ph">' + esc(w.hours) + '</span>' : '')) + '</span><span class="ps' + (late ? ' late' : '') + '">' + st + (late ? (w.pathway ? ', past due' : ', past the aim date') : '') + '</span>' +
+        '<span class="mini" aria-hidden="true"><span style="width:' + pct + '%"></span></span></button></li>';
+    }).join('');
+    return '<section class="plan pace" aria-labelledby="paceH"><p class="pk">Pace yourself</p><h2 id="paceH">Your units <span>left</span></h2>' +
+      '<p class="lead"><b>Each unit now has its own due date.</b> Heart Physiology and Blood Vessel Physiology are both due Tuesday, December 1. After that, one unit is due every two class days at 10:00 pm. Nothing is due on a weekend. Each unit is the lecture material, PhysioEx and four graded items, about 6 to 8 hours in all. The dates are in the list below.</p>' +
+      '<ul class="rules" aria-label="How the rest of the term works">' +
+        '<li><b>Due dates.</b> Everything in a unit is due at 10:00 pm on its date.</li>' +
+        '<li><b>Late work.</b> Up to 24 hours late earns half credit. More than 24 hours late earns a zero.</li>' +
+        '<li><b>Weekends.</b> Nothing is due on a Saturday or Sunday. If you work, or your week is full, use them to work ahead.</li>' +
+        '<li><b>What is graded.</b> In each unit: a Mastery Check (50 points), a Lecture Teach-Back (25), a Lab Teach-Back (25) and a discussion (20). That is 120 points a unit, all turned in through Canvas.</li>' +
+        '<li><b>One attempt each.</b> The Mastery Check is 25 questions in 28 minutes. Each Teach-Back is its own timed quiz: 8 minutes to record, 15 minutes in all.</li>' +
+        '<li><b>LockDown Browser.</b> Mastery Checks open only in Respondus LockDown Browser. No webcam is used. Teach-Backs do not use it.</li>' +
+        '<li><b>Use a computer.</b> A phone screen is too small to draw on, and LockDown Browser will not run on it.</li>' +
+        '<li><b>Practice first.</b> Do the Practice Teach-Back and the LockDown Browser practice in the Heart module before a graded one. Neither is graded.</li>' +
+        '<li><b>No final exam.</b></li>' +
+        '<li><b>Everything is open.</b> When you finish a unit, go on to the next one. You do not have to wait for a due date.</li>' +
+        '<li><b>Earlier work.</b> Heart or Blood Vessel work you already turned in keeps its credit.</li></ul>' +
+      '<p class="ptxt" aria-live="polite">' + msg + '</p><ol class="units">' + li + '</ol>' +
+      '<p class="tiny">This tracker uses the Done boxes you check on this page, saved in this browser only.</p></section>';
+  }
+  function unitHead(w) {
+    var c = counts(w), pct = c[1] ? Math.round(100 * c[0] / c[1]) : 0, i = weeks.indexOf(w);
+    return '<section class="plan" aria-labelledby="planH"><p class="pk">Unit ' + (i + 1) + ' of ' + weeks.length + (w.pathway ? ' · due ' + longDay(aim(i)) + ' at 10:00 pm' : ' · aim to finish by ' + longDay(aim(i))) + (w.pathway ? ' · about 6 to 8 hours' : (w.hours ? ' · ' + esc(w.hours) : '')) + '</p><h2 id="planH"><span>' + esc(w.title) + '</span></h2>' +
+      '<div class="pbar" role="progressbar" aria-label="' + esc(w.title) + ' progress" aria-valuemin="0" aria-valuemax="' + c[1] + '" aria-valuenow="' + c[0] + '"><span style="width:' + pct + '%"></span></div>' +
+      '<p class="ptxt" id="planTxt" aria-live="polite">' + c[0] + ' of ' + c[1] + ' done</p>' +
+      '<p class="tiny">' + (w.pathway ? 'Open the study guide, then watch the lecture and read the notes, run PhysioEx, and do the Mastery Check, the two Teach-Backs and the discussion.' : 'Watch the lecture and read the notes first, then the assignments in any order.') + ' Check Done as you finish each one. <button type="button" class="clr" id="planClr">Clear my checks for this unit</button></p></section>';
+  }
+  function wireChecks(w) {
+    var box = document.getElementById('rows');
+    box.onchange = function (e) {
+      var t = e.target; if (!t || t.type !== 'checkbox') return;
+      var p = prog(); p[w.wk] = p[w.wk] || {}; if (t.checked) p[w.wk][t.getAttribute('data-k')] = 1; else delete p[w.wk][t.getAttribute('data-k')]; saveProg(p);
+      t.closest('li').classList.toggle('done', t.checked);
+      var c = counts(w), bar = document.querySelector('#rows .pbar');
+      bar.setAttribute('aria-valuenow', c[0]); bar.firstChild.style.width = (c[1] ? Math.round(100 * c[0] / c[1]) : 0) + '%';
+      document.getElementById('planTxt').textContent = c[0] + ' of ' + c[1] + ' done';
+      drawPace(); weekCounts(); stats();
+    };
+    var clr = document.getElementById('planClr');
+    if (clr) clr.addEventListener('click', function () { var p = prog(); delete p[w.wk]; saveProg(p); render(w); });
+  }
+  function drawPace() {
+    var el = document.getElementById('pace'); el.innerHTML = paceHtml();
+    el.querySelectorAll('button[data-wk]').forEach(function (b) {
+      b.setAttribute('aria-current', b.getAttribute('data-wk') === String(cur.wk) ? 'true' : 'false');
+      b.addEventListener('click', function () { render(weeks.filter(function (w) { return String(w.wk) === b.getAttribute('data-wk'); })[0]); document.getElementById('rows').scrollIntoView({ block: 'start' }); });
+    });
+  }
+  function weekCounts() {
+    document.querySelectorAll('#wkList button').forEach(function (b) {
+      var w = weeks.filter(function (x) { return String(x.wk) === b.getAttribute('data-wk'); })[0]; if (!w) return;
+      var c = counts(w), el = b.querySelector('.pc');
+      if (!el) { el = document.createElement('span'); el.className = 'pc'; b.firstChild.appendChild(el); }
+      el.textContent = isDone(w) ? 'Done' : c[0] ? c[0] + ' of ' + c[1] + ' done' : '';
+      var nw = b.querySelector('.now'), here = w.wk === firstOpen().wk;
+      if (here && !nw) { nw = document.createElement('span'); nw.className = 'now'; nw.textContent = 'Now'; b.appendChild(nw); }
+      if (!here && nw) nw.parentNode.removeChild(nw);
+    });
+  }
+  function stats() {
+    var done = 0;
+    for (var i = 0; i < weeks.length && isDone(weeks[i]); i++) done++;
+    var nx = firstOpen();
+    /* the next due date that has not passed, among the units not yet checked off */
+    var nd = null, ndw = null; weeks.forEach(function (w) { var du = dueOf(w); if (du && !isDone(w) && du >= today && (!nd || du < nd)) { nd = du; ndw = w; } });
+    var days = nd ? Math.round((nd - today) / 86400000) : 0;
+    document.getElementById('stats').innerHTML = [
+      '<b>' + fmt(today) + '</b><span>Today · ' + dayName(today) + '</span>',
+      '<b>' + U(nx) + '</b><span>Now: ' + esc(nx.title) + '</span>',
+      '<b>' + done + ' of ' + weeks.length + '</b><span>Units done</span>',
+      nd ? '<b>' + fmt(nd) + '</b><span>Next due: ' + esc(ndw.title) + ', 10:00 pm</span>' : '<b>Done</b><span>No due dates left</span>',
+      nd ? '<b>' + (days > 0 ? days + ' day' + (days === 1 ? '' : 's') : 'Today') + '</b><span>Until the next due date</span>' : '<b>0 days</b><span>Until the next due date</span>'
+    ].map(function (s) { return '<li class="stat">' + s + '</li>'; }).join('');
+  }
+
+  function render(w) {
+    cur = w;
+    var lv = w.lectureVideo || {}, vids = w.videos, tn = w.topicNotes || [];
+    var notes = [];
+    tn.forEach(function (n) { notes.push(L('Notes online: ' + n.label, n.url, 'note', '', 'Reference')); notes.push(L('Notes to print (PDF): ' + n.label, n.pdf, 'print', '', 'Reference')); });
+    notes.push(L('Competency list for this unit', w.competencies, 'target', '', 'Reference'));
+    var same = vids && lv.url && lv.url === vids.url;
+    var videos = [L('Lecture video' + (same ? ': one player, by chapter' : ''), lv.url, 'video', '', 'Pre-work'),
+      same ? '' : L('Concept videos for this unit', vids ? vids.url : '', 'play', 't', 'Recommended'),
+      L('Concept videos, all of Part 2', A.videos, 'play', 't', 'Reference')];
+    var tools = [];
+    if (w.cases && !w.pathway) tools.push(L('Wiggers diagram template, to print', 'wiggers-template.html', 'print', 'b', 'Reference'));
+    tools.push(L('Practice exam for this unit', w.practice, 'exam', 'g', 'Recommended'), L('Practice exam, all of Part 2 so far', A.practiceAll, 'exam', 'g', 'Recommended'),
+      L('Competency packet, the whole course', A.packet, 'print', 'g', 'Reference'));
+    if (w.pathway) tools.push(L('How the mastery pathway works', D.pathwayPage, 'steps', 'g', 'Reference'));
+    var adesc = w.pathway
+      ? 'Any order. Pick a target on each one, 70, 80, 90 or 100 percent. Score at least 70% on each to open the next unit.'
+      : 'Claim one Wiggers case and one cardiac lab case, draw them by hand, and post both in Discussion 9. Rx Cards are graded by how many cards you answer in each topic.';
+    var rows;
+    if (w.pathway) {
+      /* Nov 28 2026, Scrubs: lecture material, PhysioEx, an optional study guide, then four graded items. Every link once. */
+      var uid = UNIT_ID[w.wk], pdfs = tn.map(function (n) { return L('Notes to print (PDF)' + (tn.length > 1 ? ': ' + n.label : ''), n.pdf, 'print', '', 'Reference'); });
+      rows = unitHead(w)
+        + ROW(1, 't5', 'Start here', 'Study guide', '', 'Open this first and keep it beside you while you watch the lecture, read the notes and run PhysioEx. It lists what to be able to explain. Not turned in.', [
+            '<li class="starthere"><span class="tag">Start here <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>',
+            L('Study guide for this unit', 'demo-study.html?unit=' + uid, 'target', 'g', 'Start here')])
+        + ROW(2, 't1', 'Learn it', 'Lecture material', '', 'Watch the lecture and read the written notes. The Mastery Check questions and your Lecture Teach-Back both come from them.', preWork(w).map(function (x) { return CK(x, w.wk); }).concat((w.moreVideos || []).length ? ['<li class="opt">' + esc(w.moreTitle || 'ABG videos and practice') + '</li>'] : [], (w.moreVideos || []).map(function (v) { return L(v.label, v.url, v.pill === 'Practice' ? 'practice' : 'video', '', v.pill || 'YouTube'); }), ['<li class="opt">If you want them</li>'], pdfs))
+        + ROW(3, 't4', 'Then the lab', 'PhysioEx', '', 'Run these in Mastering A&P. They are not graded here. Your Lab Teach-Back comes from them.', labWork(w).map(function (x) { return CK(x, w.wk); }), true)
+        + ROW(4, 't3', 'Optional practice', 'Before the Mastery Check', '', 'Use these to test yourself once you have been through the material. Optional, and not graded.', [
+            L('Rx Cards for this unit', A.rx + '?week=' + w.wk + '&only=1', 'cards', 't', 'Optional'),
+            L('Practice exam for this unit', w.practice, 'exam', 'g', 'Optional')])
+        + ROW(5, 't2', 'Graded', 'Four things to turn in', '', 'These four are your grade for the unit: 120 points. All four are in Canvas. The two Teach-Backs together count as much as the 25 questions, and you cannot see a Teach-Back question ahead of time.', assignments(w).map(function (x) { return CK(x, w.wk); }).concat(window.B5DEMO ? ['<li class="opt">New to the recording tool?</li>', L('Practice Teach-Back, not graded: go to Canvas', window.B5DEMO.PRACTICE, 'video', 't', 'Recommended')] : []), true, 'graded')
+        + ROW(6, 't6', 'Need', 'Help', ' with something?', 'Everything is online, so questions go on the Virtual Office board where the whole class can read the answer.', [
+            L('Virtual Office, the question board', D.virtualOffice, 'chat', 't'),
+            L('How the rest of the course works', 'demo-overview.html', 'doc', ''),
+            L('Accessibility', A.accessibility, 'access', 'b')]);
+    } else {
+    rows = unitHead(w)
+      + ROW(1, 't1', 'Do this first', 'Pre-work', '', 'Watch the lecture and read the written notes before any assignment. Everything you turn in this unit builds on them. The optional tools under the notes help it stick.', preWork(w).map(function (x) { return CK(x, w.wk); }).concat([reinforce(w)]))
+      + ROW(2, 't2', 'Turn these in', 'Assignments', '', adesc, assignments(w).map(function (x) { return CK(x, w.wk); }))
+      + ROW(3, 't3', 'Read and review', 'Your notes', '', 'The written notes for this unit, each part labeled with its competency numbers. Print the PDF if you like paper.', notes)
+      + ROW(4, 't4', 'Watch', 'Your videos', '', "The lecture video, and Dr. Rennie's short concept videos in one player. Press play once and the unit runs through, or start at the topic you need.", videos)
+      + ROW(5, 't5', 'Practice with', 'Learning tools', '', 'Practice exams and reference sheets. Recommended, not graded.', tools)
+      + ROW(6, 't6', 'Need', 'Help', ' with something?', 'Everything is online, so questions go on the Virtual Office board where the whole class can read the answer.', [
+          L('Virtual Office, the question board', D.virtualOffice, 'chat', 't'),
+          L('Accessibility', A.accessibility, 'access', 'b')]);
+    }
+    document.getElementById('rows').innerHTML = rows;
+    wireChecks(w); drawPace(); weekCounts(); stats();
+    document.getElementById('wkSel').value = String(w.wk);
+    document.querySelectorAll('#wkList button').forEach(function (b) { b.setAttribute('aria-current', b.getAttribute('data-wk') === String(w.wk) ? 'true' : 'false'); });
+    document.title = 'Learning Guide · ' + w.title + ' · BIO 005 Human Physiology';
+    try { if (history.replaceState) { history.replaceState(null, '', location.pathname + '?week=' + w.wk + location.hash); } } catch (e) {}
+    send();
+  }
+
+  document.getElementById('quick').innerHTML = [
+    S('My syllabus', A.syllabus, 'doc'),
+    S('Canvas modules', D.canvasModules, 'grid', 'g'), S('Contact Dr. Rennie', D.virtualOffice, 'chat', 'b')].join('');
+  document.getElementById('more').innerHTML = [
+    S('Concept videos, Part 2', A.videos, 'play', 't'), S('Accessibility', A.accessibility, 'access', 'b')].join('');
+  var sel = document.getElementById('wkSel');
+  sel.innerHTML = weeks.map(function (w) { return '<option value="' + w.wk + '">' + esc(w.title) + '</option>'; }).join('');
+  sel.addEventListener('change', function () { render(weeks.filter(function (w) { return String(w.wk) === sel.value; })[0]); });
+  document.getElementById('wkList').innerHTML = weeks.map(function (w) {
+    return '<li><button type="button" data-wk="' + w.wk + '"><span>' + U(w) + '<span class="d">' + esc(w.title) + '</span></span>' + (w.wk === firstOpen().wk ? '<span class="now">Now</span>' : '') + '</button></li>';
+  }).join('');
+  document.querySelectorAll('#wkList button').forEach(function (b) {
+    b.addEventListener('click', function () { render(weeks.filter(function (w) { return String(w.wk) === b.getAttribute('data-wk'); })[0]); document.getElementById('main').scrollIntoView({ block: 'start' }); });
+  });
+
+  /* iframe height sender, so Canvas can size the frame */
+  var id = 'bio005-learning-guide';
+  function send() { var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); try { parent.postMessage({ type: 'resize', id: id, frameId: id, frame: id, height: h }, '*'); } catch (e) {} }
+  window.addEventListener('load', send); window.addEventListener('resize', send);
+  if (window.ResizeObserver) { new ResizeObserver(send).observe(document.body); }
+  cur = weeks.filter(function (w) { return w.wk === want; })[0] || firstOpen();
+  render(cur);
+})();
+</script>
+</body>
+</html>

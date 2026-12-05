@@ -1,0 +1,7 @@
+Push these two files to the ROOT of human-physiology-Fa26 (replace the existing ones).
+
+bio005-part2-data.js   Renal unit now lists the Armando Hasudungan short lectures by part (1 to 7),
+                       then your urinalysis lecture (8).
+learning-guide.html    Lets each unit give its own heading to the extra video list.
+
+No Canvas change is needed.
