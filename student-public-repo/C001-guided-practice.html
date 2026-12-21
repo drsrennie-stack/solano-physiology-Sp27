@@ -1,0 +1,792 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C001 Physiology and levels of function · guided practice</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--ink:#2A2A2D;--ox:#7B2D26;--ox-h:#5F221D;--gold:#B8924A;--mute:#6E6E74;--line:#DCDCDF;--tint:#F2F2F3;--paper:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#FAFAFA;color:var(--ink);font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:17px;line-height:1.5;font-style:normal}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:9}.skip:focus{left:8px}
+header{padding:18px 28px 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.eb{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ox)}
+h1{font-size:22px;font-weight:600;line-height:1.25;margin-top:2px}
+.sub{font-size:15px;color:var(--mute)}
+.stagewrap{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
+.stagewrap svg{display:block;width:100%;height:auto;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+.stagewrap.dark{--ink:#ECECEE;--ox:#E08C78;--gold:#D6B477;--mute:#A6A6AC;--line:#45454B;--tint:#2C2C31;--paper:#1E1E22}
+.fi{opacity:0;animation:fi .55s ease forwards}@keyframes fi{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fi{animation:none;opacity:1}}
+button,select{font:600 14px 'Plus Jakarta Sans',Arial,sans-serif;border-radius:3px;padding:9px 16px;cursor:pointer;border:1px solid var(--ink);background:#fff;color:var(--ink);transition:transform 200ms ease,box-shadow 200ms ease}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.10)}
+button.primary{background:var(--ox);border-color:var(--ox);color:#fff}button.primary:hover{background:var(--ox-h)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tog{font-size:15px;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+
+[hidden]{display:none!important}
+.tabs{display:flex;gap:4px;padding:0 24px;flex-wrap:wrap;align-items:flex-end}
+.tab{border:1px solid #CDBFA6;border-bottom:none;background:#EFE6D6;color:#3E3326;font-weight:600;font-size:14px;padding:9px 16px 8px;border-radius:6px 6px 0 0;box-shadow:none}
+.tab:hover{transform:none;box-shadow:none;background:#F5EEE2}
+.tab.on{background:#fff;border-color:var(--line);color:var(--ox);position:relative;top:1px}
+.ck{color:var(--ox)}
+.folder{border-top:1px solid var(--line);padding-top:16px}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:20px;padding:0 24px 28px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.coach{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:18px 20px;position:sticky;top:12px;display:flex;flex-direction:column;gap:12px}
+.stepno{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.bar{height:6px;background:#ECE9E4;overflow:hidden} .bar span{display:block;height:100%;width:0;background:var(--ox);transition:width .5s ease}
+.coach h2{font-size:22px;font-weight:600;outline:none} .say{font-size:17px;line-height:1.55} .say b{color:var(--ox);font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.ask{border:2px solid var(--ink);border-radius:6px;padding:14px 16px 12px;margin-top:6px;background:#fff}
+.askl{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ox);font-weight:600;margin-bottom:4px}
+.q{font-size:18px;font-weight:600;outline:none;margin:0 0 10px}
+.opts{display:flex;flex-direction:column;gap:8px} .opt{text-align:left;font-weight:400;font-size:16px;padding:11px 14px}
+.opt.right{border:2px solid var(--ink);background:#EDF1F3;font-weight:600} .opt.wrong{border-color:var(--line);color:var(--mute)}
+.fb{font-size:15px;min-height:22px;margin:10px 0 0} .fb.ok{color:var(--ink);font-weight:600} .fb.no{color:var(--ox)}
+.checks{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:16px} .checks input{width:18px;height:18px;accent-color:var(--ox);margin-right:6px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px} .gl{font-size:14px;font-weight:600;color:var(--mute);min-width:100%}
+.tg{font-weight:400;font-size:15px;padding:8px 12px} .tg[aria-pressed=true]{background:var(--ink);color:#fff}
+.nav{display:flex;gap:8px;justify-content:space-between;margin-top:6px}
+.linkbtn{border:none;background:none;text-decoration:underline;color:var(--mute);font-weight:600;padding:6px} .linkbtn:hover{transform:none;box-shadow:none}
+.board{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:14px 18px}
+.board h2{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+#notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.note{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.10);padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.note b{color:var(--ox);font-weight:600}
+.note.new{animation:pop .5s ease} @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.empty{font-size:15px;color:var(--mute)}
+#sheet{padding:0 24px 28px}
+.ptool{max-width:860px;margin:0 auto 12px}
+.packet{max-width:860px;margin:0 auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.10);padding:28px 32px;color:#111;font-size:14px;line-height:1.45}
+.ptop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid #111;padding-bottom:8px;margin-bottom:14px}
+.peb{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 2px;color:#333}
+.packet h2{font-size:26px;line-height:1.1;font-weight:800;margin:0} .pname{font-size:13px;white-space:nowrap}
+.phow{margin:0 0 16px;font-size:13.5px} .phow ol{margin:6px 0 0;padding-left:20px}
+.psec{margin:0 0 22px}
+.packet h3{font-size:17px;margin:0 0 8px;font-weight:800;border-bottom:1px solid #999;padding-bottom:4px;letter-spacing:0;text-transform:none;color:#111}
+.pfig{margin:0 0 10px;text-align:center} .pfig svg{width:100%;max-width:640px;height:auto;filter:grayscale(1) contrast(1.05);border:1px solid #ddd}
+.pboxes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pbox{border:1px solid #777;padding:6px 8px 6px;break-inside:avoid}
+.bh{display:flex;gap:8px;align-items:baseline;font-weight:800}
+.bn{border:1.5px solid #111;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.ln{display:flex;flex-wrap:wrap;gap:0 6px;align-items:flex-end;font-size:12.5px;margin-top:7px}
+.ln label{white-space:nowrap;font-weight:700} .ln.long label{white-space:normal;width:100%}
+.ln input{flex:1;min-width:120px;border:none;border-bottom:1px solid #999;font:13px 'Plus Jakarta Sans',Arial,sans-serif;padding:2px 2px 1px;background:transparent}
+.ln input + input{flex-basis:100%;margin-top:8px}
+.ln input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.pnotes{border:1px solid #777;padding:6px 8px;margin-top:8px;break-inside:avoid} .pnotes label{font-size:12.5px;font-weight:700;display:block}
+.pnotes textarea,.pq textarea{width:100%;border:none;font:13px 'Plus Jakarta Sans',Arial,sans-serif;resize:vertical;min-height:70px;background:transparent}
+.pq{border:1px solid #777;padding:6px 8px;margin-bottom:8px;break-inside:avoid} .pq label{font-size:13px;display:block}
+.pdraw{border:1px solid #777;padding:6px 8px;min-height:300px;margin-top:8px;break-inside:avoid} .pdraw div{font-size:12.5px}
+.pck{display:flex;gap:6px;font-size:12.5px;margin-top:5px} .pck span:first-child{font-size:15px;line-height:1}
+.pfoot{font-size:12px;margin-top:20px}
+@media (max-width:640px){.pboxes{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.note.new{animation:none} .bar span{transition:none}}
+@media print{ header,.tabs,#work-area,.ptool,.skip{display:none!important} #sheet{display:block!important;padding:0} .folder{border:none;padding:0}
+  .packet{box-shadow:none;padding:0;max-width:none} body{background:#fff;color:#000} *{color:#000!important} @page{margin:12mm}
+  .pfig svg{border:none} .pfig svg *{animation:none!important} }
+</style></head><body>
+<a class="skip" href="#panel">Skip to the practice</a>
+<header><div><div class="eb">BIO 005 Human Physiology · L01 Homeostasis and feedback</div><h1>C001 Physiology and levels of function</h1><p class="sub">Walk through the normal mechanism, then each case. Change the variables, and fill in your note sheet before class.</p></div></header>
+<div class="tabs" id="tabs" role="tablist" aria-label="Sections"></div>
+<div class="folder" id="panel" role="tabpanel">
+<main id="work-area">
+ <div class="left"><div class="stagewrap" id="fig" role="img" aria-label="Insulin and glucose uptake from the whole person down to molecules"></div>
+  <section class="board" aria-label="Your notes"><h2>Your notes</h2><div id="notes" aria-live="polite"></div></section></div>
+ <section class="coach" id="coach" aria-label="Guide">
+  <div class="stepno" id="stepNo"></div><div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+  <h2 id="title" tabindex="-1"></h2><p class="say" id="say"></p>
+  <div class="acts" id="acts"></div><div id="work"></div>
+  <div class="nav"><button id="back">← Back</button><button class="linkbtn" id="reset" type="button">Reset</button><button class="primary" id="next" disabled>Next step →</button></div>
+ </section>
+</main>
+<div id="sheet" hidden></div>
+</div>
+<script>
+/* BIO 005 mechanism engine: draws each visual state as an animated SVG. Shared by the student slides and the recording studio. */
+const LEVELS = ["Atoms","Molecules","Cells","Tissues","Organs","Organ systems","Organism","Population","Ecosystem","Biosphere"];
+const EXAMPLES = ["C, H, O, N","glucose, insulin, GLUT4","a muscle fiber","muscle tissue","the pancreas","endocrine system","you","",""," "];
+const LV = {organism:6, cell:2, molecule:1, organelle:"org", tissue:3, organ:4, system:5};
+const MECH = [
+  ["↑ Blood glucose after a meal","organism"],
+  ["Beta cells release insulin","cell"],
+  ["Insulin binds its receptor-enzyme","molecule"],
+  ["GLUT4 vesicles move to the surface","organelle"],
+  ["Exocytosis: GLUT4 into the membrane","molecule"],
+  ["Glucose enters by facilitated diffusion","tissue"],
+  ["Blood glucose back toward baseline","organism"]];
+var esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- small drawing helpers ---------- */
+const FS = z => z<=11 ? 15 : z<=13 ? 16 : z<=15 ? 17 : z;  /* minimum readable sizes */
+function T(x,y,s,o={}){ const sz=FS(o.size||16), w=o.w||400, f=o.fill||"var(--ink)", a=o.anchor||"start";
+  return `<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${f}" text-anchor="${a}"${o.ls?` letter-spacing="${o.ls}"`:""}>${esc(s)}</text>`; }
+function TW(x,y,s,max,o={}){ // wrapped text
+  const words=String(s).split(" "), lines=[]; let cur="";
+  const per = Math.floor(max/(FS(o.size||16)*0.53));
+  words.forEach(w=>{ if((cur+" "+w).trim().length>per){ lines.push(cur.trim()); cur=w; } else cur+=" "+w; }); if(cur.trim()) lines.push(cur.trim());
+  const lh=FS(o.size||16)*1.35; return lines.map((l,i)=>T(x,y+i*lh,l,o)).join(""); }
+const F = (d, inner) => `<g class="fi" style="animation-delay:${d}s">${inner}</g>`;
+function eyebrow(x,y,s){ return T(x,y,s.toUpperCase(),{size:12,w:600,fill:"var(--ox)",ls:"2.4"}); }
+function rule(x,y,w){ return `<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" stroke="var(--gold)" stroke-width="1.5"/>`; }
+function card(x,y,w,h,o={}){ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${o.fill||"var(--paper)"}" stroke="${o.stroke||"var(--line)"}" stroke-width="${o.sw||1}" filter="url(#sh)"/>`; }
+function arrowD(x1,y1,x2,y2,c="var(--mute)"){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.6" marker-end="url(#ah)"/>`; }
+function hex(x,y,r=9,fill="var(--gold)"){ let p=""; for(let i=0;i<6;i++){const a=Math.PI/3*i; p+=`${(x+r*Math.cos(a)).toFixed(1)},${(y+r*Math.sin(a)).toFixed(1)} `;} return `<polygon points="${p}" fill="${fill}" stroke="var(--ink)" stroke-width=".8"/>`; }
+function ins(x,y,s=8){ return `<rect x="${x-s}" y="${y-s}" width="${2*s}" height="${2*s}" rx="2" transform="rotate(45 ${x} ${y})" fill="var(--ox)"/>`; }
+
+const DEFS = `<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker>
+<marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ox)"/></marker>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity=".10"/></filter>
+<filter id="fsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".18"/></filter>
+<radialGradient id="g-head" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#E6E2DA"/><stop offset="1" stop-color="#B9B2A5"/></radialGradient>
+<linearGradient id="g-ecf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8F7F4"/><stop offset="1" stop-color="#EFEDE8"/></linearGradient>
+<linearGradient id="g-cyt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1EEEA"/><stop offset="1" stop-color="#E7E3DC"/></linearGradient>
+<linearGradient id="g-alpha" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E1D1D"/><stop offset=".45" stop-color="#9A4040"/><stop offset="1" stop-color="#5E1D1D"/></linearGradient>
+<linearGradient id="g-beta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A2A2A"/><stop offset=".5" stop-color="#5A5A5A"/><stop offset="1" stop-color="#2A2A2A"/></linearGradient>
+<radialGradient id="g-kin" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F3E3BF"/><stop offset=".6" stop-color="#C9A45E"/><stop offset="1" stop-color="#8E6C2C"/></radialGradient>
+<radialGradient id="g-gold" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F6E6C4"/><stop offset=".6" stop-color="#C79A4C"/><stop offset="1" stop-color="#7E5A22"/></radialGradient>
+<linearGradient id="g-glut" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E6C2C"/><stop offset=".4" stop-color="#E2C17E"/><stop offset="1" stop-color="#8E6C2C"/></linearGradient>
+<radialGradient id="g-ves" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#F3F0EA"/><stop offset="1" stop-color="#DCD6CB"/></radialGradient>
+<radialGradient id="g-glc" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF4DA"/><stop offset="1" stop-color="#D6B26A"/></radialGradient>
+<radialGradient id="g-cell" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F1EDE6"/><stop offset="1" stop-color="#D9D2C6"/></radialGradient>
+<radialGradient id="g-nuc" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#8A6A6A"/><stop offset="1" stop-color="#4A2A2A"/></radialGradient>
+<radialGradient id="g-rbcF" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#A85A52"/><stop offset=".55" stop-color="#8E3B3B"/><stop offset=".85" stop-color="#7A2A2A"/><stop offset="1" stop-color="#5A1A1A"/></radialGradient>
+<radialGradient id="g-heart" cx="42%" cy="40%" r="70%"><stop offset="0" stop-color="#A65B50"/><stop offset=".55" stop-color="#7E3330"/><stop offset="1" stop-color="#4E1A18"/></radialGradient>
+<linearGradient id="g-vein" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4F5862"/><stop offset=".5" stop-color="#7C8691"/><stop offset="1" stop-color="#4F5862"/></linearGradient>
+<linearGradient id="g-art" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6B2626"/><stop offset=".5" stop-color="#A24A42"/><stop offset="1" stop-color="#6B2626"/></linearGradient>
+<radialGradient id="g-rbc" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#8E3B3B"/><stop offset=".55" stop-color="#7A2A2A"/><stop offset="1" stop-color="#5A1A1A"/></radialGradient>
+<linearGradient id="g-vessel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E1DA"/><stop offset=".5" stop-color="#F6F1EC"/><stop offset="1" stop-color="#E2D8CF"/></linearGradient>
+<linearGradient id="g-muscle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B2626"/><stop offset=".45" stop-color="#9A4A44"/><stop offset="1" stop-color="#5A1E1E"/></linearGradient>
+<linearGradient id="g-skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4DED5"/><stop offset=".5" stop-color="#F5F1EB"/><stop offset="1" stop-color="#DDD6CC"/></linearGradient>
+<linearGradient id="g-tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C79A4C"/><stop offset=".5" stop-color="#F0DDB2"/><stop offset="1" stop-color="#B8924A"/></linearGradient>
+<g id="pl"><path d="M-3 9 q-3 10 0 19 q3 10 0 20" fill="none" stroke="#B9B2A5" stroke-width="1.6"/><path d="M3 9 q3 10 0 19 q-3 10 0 20" fill="none" stroke="#B9B2A5" stroke-width="1.6"/><circle r="8" fill="url(#g-head)" stroke="#9E9686" stroke-width=".8"/></g>
+<g id="glucose"><polygon points="0,-11 9.5,-5.5 9.5,5.5 0,11 -9.5,5.5 -9.5,-5.5" fill="url(#g-glc)" stroke="#8E6C2C" stroke-width="1.3"/><circle cx="0" cy="-11" r="2" fill="#7A2A2A"/></g>
+<g id="rbc"><ellipse rx="17" ry="11" fill="url(#g-rbc)" stroke="#4A1515" stroke-width=".8"/><ellipse rx="8" ry="4.5" fill="#5A1A1A" opacity=".45"/></g>
+</defs>`;
+
+/* ---------- ladder ---------- */
+function ladder(active, o={}){
+  const x0=o.x||40, w=o.w||178, h=34, gap=o.gap||52, base=o.base||640, show=o.show??10, bodyOnly=o.bodyOnly!==false;
+  const Y = p => base - p*gap;
+  let s="";
+  for(let i=0;i<10;i++){
+    if(i>=show) break;
+    const y=Y(i + (i>=2? .6:0)), outside = bodyOnly && i>6;
+    const on = Array.isArray(active)? active.includes(i) : active===i;
+    const fill = on? "var(--ox)" : "var(--paper)", tf = on? "#fff" : outside? "var(--mute)" : "var(--ink)";
+    s += F(o.stagger? i*.08:0, `<rect x="${x0}" y="${y-h}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="${on?"var(--ox)":"var(--line)"}" ${outside?'stroke-dasharray="4 3"':""}/>`+
+      T(x0+14,y-12,LEVELS[i],{size:15,w:on?600:400,fill:tf}) + (o.examples? T(x0+w+18,y-12,EXAMPLES[i],{size:13,fill:"var(--mute)"}):""));
+  }
+  if(show>2){ const on = Array.isArray(active)? active.includes("org") : active==="org", y=Y(1)-h-5, hh=22;
+    s += F(o.stagger? .15:0, `<rect x="${x0+22}" y="${y-hh}" width="${w-22}" height="${hh}" rx="3" fill="${on?"var(--ox)":"var(--paper)"}" stroke="${on?"var(--ox)":"var(--mute)"}" stroke-dasharray="${on?"0":"3 3"}"/>`+
+      T(x0+32,y-7,"Organelles",{size:12,w:on?600:400,fill:on?"#fff":"var(--mute)"}) + (o.examples? T(x0+w+18,y-7,"GLUT4 vesicles",{size:12,fill:"var(--mute)"}):"")); }
+  return s;
+}
+
+/* ---------- chain panel ---------- */
+function chain(items, n, o={}){
+  const x=o.x||930, y0=o.y||118, w=o.w||310, h=o.h||46, gap=o.gap||64; let s = o.title? eyebrow(x,y0-26,o.title):"";
+  items.slice(0,n).forEach((it,i)=>{ const y=y0+i*gap, cur = (o.allOn? false : i===n-1), txt = Array.isArray(it)?it[0]:it, strike = o.strike&&o.strike.includes(i);
+    s += F(o.stagger? i*.35 : (cur? .1:0), `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="var(--paper)" stroke="${cur?"var(--ox)":"var(--line)"}" stroke-width="${cur?1.8:1}"/>`+
+      TW(x+12,y+(String(txt).length>36?19:28),txt,w-22,{size:14,w:cur?600:400,fill:strike?"var(--mute)":cur?"var(--ox)":"var(--ink)"})+
+      (strike?`<line x1="${x+10}" y1="${y+h/2}" x2="${x+w-10}" y2="${y+h/2}" stroke="var(--ox)" stroke-width="1.5"/>`:"")+
+      (i<n-1? arrowD(x+w/2,y+h+2,x+w/2,y+gap-3):"")); });
+  return s;
+}
+
+/* ---------- pieces ---------- */
+function gauge(x,y,from,to,o={}){ const H=300,W=54, lv=v=>y+H-v*H;
+  const dur=o.dur||2.2;
+  return `<g>${T(x+W/2,y-16,o.label||"Blood glucose",{size:13,w:600,anchor:"middle",fill:"var(--ink)"})}
+  <rect x="${x}" y="${y}" width="${W}" height="${H}" rx="4" fill="var(--paper)" stroke="var(--line)"/>
+  <rect x="${x}" y="${lv(.6)}" width="${W}" height="${.2*H}" fill="var(--tint)"/>
+  ${T(x+W+8,lv(.5)-4,"normal",{size:11,fill:"var(--mute)"})}${T(x+W+8,lv(.5)+14,"range",{size:11,fill:"var(--mute)"})}
+  <rect x="${x+12}" y="${lv(from)}" width="${W-24}" height="${from*H}" fill="var(--ox)" opacity=".85">
+   <animate attributeName="y" from="${lv(from)}" to="${lv(to)}" dur="${dur}s" begin="${o.begin||.4}s" fill="freeze"/>
+   <animate attributeName="height" from="${from*H}" to="${to*H}" dur="${dur}s" begin="${o.begin||.4}s" fill="freeze"/></rect>
+  ${o.note? F(dur+.5, T(x+W/2,y+H+24,o.note,{size:13,anchor:"middle",fill:"var(--ox)",w:600})):""}</g>`; }
+function membrane(y=330,x1=300,x2=880){ let heads=""; for(let x=x1+6;x<x2;x+=14){ heads+=`<circle cx="${x}" cy="${y}" r="5" fill="var(--paper)" stroke="var(--mute)" stroke-width="1"/><circle cx="${x}" cy="${y+40}" r="5" fill="var(--paper)" stroke="var(--mute)" stroke-width="1"/>`; }
+  return `<rect x="${x1}" y="${y+5}" width="${x2-x1}" height="30" fill="var(--tint)"/>${heads}`+T(x2,y-14,"Outside the cell (ECF)",{size:13,fill:"var(--mute)",anchor:"end"})+T(x2,y+66,"Inside the muscle fiber (cytosol)",{size:13,fill:"var(--mute)",anchor:"end"}); }
+function receptor(x,y,active){ return `<g><rect x="${x-22}" y="${y-58}" width="10" height="58" rx="3" fill="var(--ink)"/><rect x="${x+12}" y="${y-58}" width="10" height="58" rx="3" fill="var(--ink)"/>
+  <rect x="${x-12}" y="${y-30}" width="24" height="8" fill="var(--ink)"/><rect x="${x-6}" y="${y}" width="12" height="44" fill="var(--ink)"/>
+  <rect x="${x-26}" y="${y+46}" width="52" height="30" rx="4" fill="${active?"var(--ox)":"var(--paper)"}" stroke="var(--ink)">${active?`<animate attributeName="opacity" values="1;.55;1" dur="1.6s" repeatCount="indefinite"/>`:""}</rect></g>`; }
+function glut(x,y){ return `<rect x="${x-10}" y="${y}" width="8" height="40" rx="2" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><rect x="${x+2}" y="${y}" width="8" height="40" rx="2" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/>`; }
+function vesicle(x,y,move){ const g = `<circle cx="0" cy="0" r="26" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>`+glut(-2,-26).replace(/height="40"/g,'height="14"')+glut(-2,12).replace(/height="40"/g,'height="14"');
+  return `<g transform="translate(${x} ${y})">${g}${move?`<animateTransform attributeName="transform" type="translate" from="${x} ${y}" to="${x} ${move}" dur="2.4s" begin=".5s" fill="freeze"/>`:""}</g>`; }
+function islet(cx,cy,o={}){ let s=`<circle cx="${cx}" cy="${cy}" r="140" fill="var(--tint)" stroke="var(--line)"/>`+T(cx,cy-150,"Pancreatic islet",{size:13,w:600,anchor:"middle",fill:"var(--mute)"});
+  const pts=[[0,0],[-70,-40],[70,-40],[-75,45],[75,45],[0,-85],[0,88]];
+  pts.forEach(([dx,dy],i)=>{ const x=cx+dx,y=cy+dy; s+=`<circle cx="${x}" cy="${y}" r="30" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>`+T(x,y+6,"β",{size:18,w:600,anchor:"middle"});
+    if(o.dead){ s+=F(.4+i*.15,`<path d="M${x-16} ${y-16}L${x+16} ${y+16}M${x+16} ${y-16}L${x-16} ${y+16}" stroke="var(--ox)" stroke-width="3"/>`); }
+    else if(o.release){ for(let k=0;k<2;k++){ s+=`<g opacity="0">${ins(0,0,6)}<animate attributeName="opacity" values="0;1;1" dur="2.6s" begin="${.3+i*.18+k*1.3}s" repeatCount="indefinite"/><animateMotion dur="2.6s" begin="${.3+i*.18+k*1.3}s" repeatCount="indefinite" path="M${x} ${y} L${x+ (dx*.3)} ${cy+215}"/></g>`; } } });
+  if(o.release) s+=`<rect x="${cx-260}" y="${cy+200}" width="520" height="34" rx="17" fill="none" stroke="var(--ox)" stroke-width="1.2"/>`+T(cx+270,cy+222,"capillary",{size:13,fill:"var(--mute)"});
+  if(o.dead){ for(let i=0;i<4;i++){ const ax=cx-200+i*130, ay=cy+(i%2?-170:170); s+=F(.2+i*.1,`<circle cx="${ax}" cy="${ay}" r="16" fill="var(--paper)" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2"/>`); } s+=F(.6,T(cx,cy+215,"immune cells destroy the beta cells",{size:13,anchor:"middle",fill:"var(--ox)",w:600})); }
+  return s; }
+function plate(x,y){ return `<ellipse cx="${x}" cy="${y}" rx="90" ry="34" fill="var(--paper)" stroke="var(--ink)"/><ellipse cx="${x}" cy="${y-4}" rx="64" ry="20" fill="var(--tint)"/>`+
+  `<circle cx="${x-24}" cy="${y-10}" r="12" fill="var(--gold)"/><circle cx="${x+8}" cy="${y-12}" r="10" fill="var(--ox)" opacity=".7"/><circle cx="${x+30}" cy="${y-6}" r="9" fill="var(--gold)" opacity=".7"/>`; }
+
+/* ---------- line-by-line builds ----------
+   r = which narration line of this visual is playing (0-based). live = video or studio, where earlier pieces
+   stay put and only the piece for this line animates in. Student slides pass r=99, live=false: everything shows. */
+let R = 99, LIVE = false;
+function at(th, inner, d=0){ if (R < th) return ""; if (!LIVE) return F(d, inner); return th === R ? F(d, inner) : inner; }
+const fresh = th => !LIVE || th === R;   // should a moving animation (gauge, motion) run now?
+
+function mechPic(n){
+  let s=""; const cx=590;
+  if(n===1){ s+=at(0,plate(470,420)+T(470,480,"a meal",{size:14,anchor:"middle",fill:"var(--mute)"}))+at(0,arrowD(570,410,660,360),.4)+(fresh(0)?gauge(700,170,.5,.85,{note:"↑ blood glucose"}):gauge(700,170,.85,.85,{note:"↑ blood glucose",dur:.01,begin:0}))+at(1,T(780,560,"measured in the whole person",{size:14,anchor:"middle",fill:"var(--ox)",w:600})); }
+  if(n===2){ s+=at(0,islet(cx,330,{release:true}))+at(1,T(cx,620,"the organ is the pancreas; the work is done by single cells",{size:14,anchor:"middle",fill:"var(--ox)",w:600})); }
+  if(n>=3 && n<=6){ s+=T(300,150,"Skeletal muscle fiber, magnified",{size:14,w:600})+membrane(330);
+    s+=receptor(380,330,n>3 || R>=2);
+    if(n===3){
+      s+=at(0,TW(300,200,"insulin's main targets: skeletal muscle and adipose tissue",560,{size:13,fill:"var(--mute)"}));
+      s+= (R>=1 || !LIVE) ? (fresh(1)? `<g>${ins(380,140,8)}<animateTransform attributeName="transform" type="translate" from="0 0" to="0 150" dur="1.6s" begin=".2s" fill="freeze"/></g>` : ins(380,290,8)) : ins(380,140,8);
+      s+=at(2,T(420,470,"receptor-enzyme (tyrosine kinase)",{size:13,fill:"var(--ox)",w:600})+T(420,488,"the enzyme part switches on",{size:13,fill:"var(--mute)"}),.2);
+      s+=at(3,T(560,560,"one molecule binding another: a molecular event",{size:14,fill:"var(--ox)",w:600}));
+    } else s+=ins(380,290,8);
+    if(n===4){ s+=at(0,T(560,560,"signaling inside the cell",{size:13,fill:"var(--mute)"}));
+      s+= R>=1||!LIVE ? (fresh(1)? vesicle(560,620,450)+vesicle(680,640,455)+vesicle(800,610,452) : vesicle(560,450,0)+vesicle(680,455,0)+vesicle(800,452,0)) : vesicle(560,620,0)+vesicle(680,640,0)+vesicle(800,610,0);
+      s+=at(2,T(560,590,"vesicles (organelles) carrying GLUT4",{size:13,fill:"var(--ox)",w:600})); }
+    if(n>=5){ [560,680,800].forEach((x,i)=>{ s+= n===5 ? at(0,glut(x,335),.4+i*.3) : glut(x,335); });
+      if(n===5){ s+=at(0,T(560,470,"exocytosis: more GLUT4 in the membrane",{size:13,fill:"var(--ox)",w:600}),1.2)+at(1,T(560,500,"no new transporters: the cell moved the ones it had",{size:13,fill:"var(--mute)"})); } }
+    if(n===6){ for(let i=0;i<9;i++){ s+=hex(470+i*45, 230+(i%3)*28, 8); }
+      [560,680,800].forEach((x,j)=>{ for(let k=0;k<2;k++){ s+=`<g opacity="0">${hex(0,0,8)}<animate attributeName="opacity" values="0;1;1;0" dur="2.4s" begin="${.4+j*.4+k*1.2}s" repeatCount="indefinite"/><animateMotion dur="2.4s" begin="${.4+j*.4+k*1.2}s" repeatCount="indefinite" path="M${x} 280 L${x} 420 L${x+20} 470"/></g>`; } });
+      s+=hex(520,470,8)+hex(760,490,8)+T(880,240,"high",{size:13,anchor:"end",fill:"var(--mute)"})+T(880,500,"low",{size:13,anchor:"end",fill:"var(--mute)"});
+      s+=at(0,T(300,560,"facilitated diffusion through GLUT4",{size:14,fill:"var(--ox)",w:600}))+at(1,T(300,584,"down the gradient · no ATP",{size:14,fill:"var(--ox)",w:600}))+at(2,T(300,620,"across the whole muscle: tissue level",{size:14,fill:"var(--mute)"})); }
+  }
+  if(n===7){ s+=at(0,`<rect x="340" y="260" width="250" height="150" rx="60" fill="var(--tint)" stroke="var(--line)"/>`+T(465,340,"muscle took up glucose",{size:13,anchor:"middle",fill:"var(--mute)"})+arrowD(600,335,680,335))+(fresh(0)?gauge(700,170,.85,.5,{note:"back toward normal"}):gauge(700,170,.5,.5,{note:"back toward normal",dur:.01,begin:0}))+
+    at(1,T(465,470,"one meal, five levels",{size:16,anchor:"middle",fill:"var(--ox)",w:600}))+at(2,T(465,500,"physiology is an integrative science",{size:14,anchor:"middle",fill:"var(--mute)"})); }
+  return s; }
+
+/* chain that reveals items on given lines: show = array of line numbers, one per item */
+function wrapN(s,max,size){ const per=Math.floor(max/(FS(size)*0.53)); let n=1,cur=""; String(s).split(" ").forEach(w=>{ if((cur+" "+w).trim().length>per){ n++; cur=w; } else cur+=" "+w; }); return n; }
+function chainR(items, show, o={}){ const x=o.x||930, y0=o.y||118, w=o.w||310, h=o.h||46, gap=o.gap||64, n=items.length, lh=FS(14)*1.35;
+  const hs=items.map(t=>Math.max(h, 18+wrapN(t,w-22,14)*lh)), sum=hs.reduce((a,b)=>a+b,0);
+  let sp=gap-h; if(n>1 && y0+sum+sp*(n-1)>700) sp=Math.max(12,(700-y0-sum)/(n-1));
+  let s=o.title? eyebrow(x,y0-26,o.title):"", y=y0, prevBottom=0;
+  items.forEach((txt,i)=>{ const th=show[i]??0, cur = LIVE && th===R, hh=hs[i], nl=wrapN(txt,w-22,14);
+    s+=at(th, `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="4" fill="var(--paper)" stroke="${cur?"var(--ox)":"var(--line)"}" stroke-width="${cur?1.8:1}"/>`+
+      TW(x+12,y+(hh-nl*lh)/2+lh*.74,txt,w-22,{size:14,w:cur?600:400,fill:cur?"var(--ox)":"var(--ink)"})+(i>0?arrowD(x+w/2,prevBottom+2,x+w/2,y-3):""), th<0? 0 : (i - show.indexOf(th))*.45);
+    prevBottom=y+hh; y+=hh+sp; });
+  return s; }
+
+function draw(v, opts={}){
+  const st = opts.state||{}; R = opts.r ?? 99; LIVE = !!opts.live;
+  let s="";
+  switch(v.s){
+  case "open":
+    s+=at(0,eyebrow(80,150,"BIO 005 · L01 · C001")+T(80,210,"Physiology and levels of function",{size:42,w:600})+rule(80,236,120))+
+      at(2,T(80,300,"Where does it happen?",{size:22,fill:"var(--ox)",w:600})+F(LIVE?.8:1,T(80,340,"How does it happen?",{size:22,fill:"var(--ox)",w:600})))+
+      (R>=3||!LIVE ? (fresh(3)? ladder(-1,{x:860,base:660,gap:53,stagger:true}) : ladder(-1,{x:860,base:660,gap:53})) : "");
+    break;
+  case "ladder": {
+    const n=v.n; let act=-1;
+    if(n===2) act = R>=1 ? [0,1,"org"] : [0,1];
+    if(n===3) act = 2;
+    if(n===7) act = [2,3,4,5,6];
+    s+=eyebrow(80,96,"Levels of organization · Silverthorn Fig. 1.1");
+    const lad = o => ladder(act,{x:110,base:670,gap:53,examples:true,...o});
+    if(n===0){ s+=at(0,TW(700,180,"Physiology: the normal functioning of a living organism and its parts, including all its chemical and physical processes.",470,{size:18}));
+      s+= (R>=1||!LIVE) ? (fresh(1)? lad({stagger:true}) : lad({})) : "";
+      s+=at(1,T(700,300,"10 levels, atoms to biosphere.",{size:16}),.6)+at(2,T(700,328,"This course: the first seven.",{size:16,fill:"var(--ox)",w:600})); }
+    else s+=lad({});
+    if(n===2) s+=at(0,T(700,250,"Atoms join into molecules.",{size:18,fill:"var(--ox)",w:600}))+at(1,TW(700,284,"Inside cells, molecules build organelles.",470,{size:18,fill:"var(--ox)",w:600}));
+    if(n===3) s+=at(0,TW(700,250,"The cell is the smallest unit that can carry out all the processes of life.",470,{size:18,fill:"var(--ox)",w:600}));
+    if(n===7) s+=at(0,TW(700,250,"Cells → tissues → organs → organ systems → organism",470,{size:18,fill:"var(--ox)",w:600}))+at(1,TW(700,330,"Each level is built from the one below it.",470,{size:18,fill:"var(--ink)",w:600}));
+    break; }
+  case "emergent": {
+    s+=eyebrow(80,96,"Emergent properties");
+    s+=at(0,T(640,170,"At each level, something new appears.",{size:20,anchor:"middle",w:600}));
+    s+=at(1,`<g transform="translate(280 380)"><circle r="22" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>${[0,60,120,200,260,320].map(a=>`<line x1="${22*Math.cos(a*Math.PI/180)}" y1="${22*Math.sin(a*Math.PI/180)}" x2="${55*Math.cos(a*Math.PI/180)}" y2="${55*Math.sin(a*Math.PI/180)}" stroke="var(--ink)" stroke-width="1.4"/>`).join("")}<line x1="22" y1="0" x2="140" y2="0" stroke="var(--ink)" stroke-width="1.4"/></g>`+T(300,500,"One neuron can't think.",{size:16,anchor:"middle"}));
+    let net=""; const P=[]; for(let i=0;i<34;i++){ P.push([700+((i*97)%360), 240+((i*53)%260)]); }
+    P.forEach((p,i)=>{ const q=P[(i*7+3)%P.length], r2=P[(i*5+11)%P.length]; net+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--line)"/><line x1="${p[0]}" y1="${p[1]}" x2="${r2[0]}" y2="${r2[1]}" stroke="var(--line)"/>`; });
+    P.forEach((p,i)=>{ net+=`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="var(--paper)" stroke="var(--ink)"><animate attributeName="fill" values="var(--paper);var(--ox);var(--paper)" dur="2s" begin="${(i%9)*.22+.8}s" repeatCount="indefinite"/></circle>`; });
+    s+=at(1,net+T(880,560,"Billions of them, wired together, can.",{size:16,anchor:"middle"}),1.6)+at(2,T(640,630,"Emergent property: a property of the whole that no single part has.",{size:17,anchor:"middle",fill:"var(--ox)",w:600}));
+    break; }
+  case "fm": {
+    const n=v.n; s+=eyebrow(80,96,"Two ways to explain anything the body does");
+    const left = card(80,150,520,420,{stroke:n===1?"var(--ox)":"var(--line)",sw:n===1?1.8:1});
+    if(n===1){ s+=at(0,left)+at(1,T(110,200,"Teleological approach",{size:22,w:600,fill:"var(--ox)"})+T(110,230,"Why? What purpose does it serve?",{size:16,fill:"var(--mute)"}))+at(2,T(110,320,"Sweating cools the body.",{size:20,w:600})); }
+    else { s+=left+T(110,200,"Teleological approach",{size:22,w:600,fill:"var(--ox)"})+T(110,230,"Why? What purpose does it serve?",{size:16,fill:"var(--mute)"})+T(110,320,"Sweating cools the body.",{size:20,w:600});
+      s+=at(0,card(680,150,520,420,{stroke:"var(--ox)",sw:1.8})+T(710,200,"Mechanistic approach",{size:22,w:600,fill:"var(--ox)"})+T(710,230,"How? What are the cause-and-effect steps?",{size:16,fill:"var(--mute)"}));
+      ["Sympathetic neurons signal sweat glands","Sweat glands secrete sweat","Sweat evaporates from the skin","Heat leaves the body"].forEach((t,i)=>{ s+=at(1,T(710,300+i*62,t,{size:17,w:i===3?600:400})+(i<3?arrowD(730,310+i*62,730,342+i*62):""),.2+i*.9); });
+      s+=at(2,T(640,630,"In this course: answer with the mechanism.",{size:18,anchor:"middle",fill:"var(--ox)",w:600})); }
+    break; }
+  case "mech": {
+    const n=v.n, lvl = LV[MECH[n-1][1]];
+    const show = MECH.map((_,i)=> i<n-1 ? -1 : 0).slice(0,n);
+    s+=eyebrow(40,72,"Level")+ladder(lvl,{x:40,base:700,gap:50,w:170,show:7})+mechPic(n)+chainR(MECH.slice(0,n).map(m=>m[0]),show,{title:"After a meal"});
+    break; }
+  case "check": {
+    s+=eyebrow(80,96,"Quick check")+T(80,170,"Is a GLUT4 transporter a molecule or an organelle?",{size:28,w:600});
+    s+=card(80,230,500,300)+T(110,290,"GLUT4 transporter",{size:20,w:600})+glut(330,330).replace(/height="40"/g,'height="90"')+T(110,480,"a protein",{size:16,fill:"var(--mute)"});
+    s+=card(700,230,500,300)+T(730,290,"The vesicle that carries it",{size:20,w:600})+vesicle(950,400,0)+T(730,480,"a membrane-bound sac",{size:16,fill:"var(--mute)"});
+    if(opts.reveal!==false) s+=F(opts.reveal===true? 0 : 2.4, T(330,580,"molecule",{size:22,w:600,anchor:"middle",fill:"var(--ox)"})+T(950,580,"organelle",{size:22,w:600,anchor:"middle",fill:"var(--ox)"}));
+    break; }
+  case "predict": { const PREDICT_ = Array.isArray(PREDICT) ? PREDICT[v.p||0] : PREDICT;
+    s+=eyebrow(80,90,"Predict · pause and choose");
+    s+=v.n===1 ? TW(80,140,PREDICT_.q,1100,{size:22,w:600}) : at(1,TW(80,140,PREDICT_.q,1100,{size:22,w:600}));
+    const AT = PREDICT_.at || {B:1,A:3,C:4,D:5}, OA = PREDICT_.optsAt ?? 2;
+    PREDICT_.opts.forEach((o,i)=>{ const y=222+i*108, good=o[2], show=v.n===1, pick=st.pick===o[0];
+      const stroke = show? (good?"var(--ox)":"var(--line)") : pick? "var(--gold)":"var(--line)";
+      const box = card(80,y,1120,98,{stroke,sw:(show&&good)||pick?2:1})+T(110,y+36,o[0]+".",{size:18,w:600,fill:"var(--ox)"})+T(150,y+36,o[1],{size:18,w:show&&good?600:400,fill:show&&!good&&R>=AT[o[0]]?"var(--mute)":"var(--ink)"});
+      s+= show ? box : at(OA,box,.4+i*.6);
+      if(show) s+=at(AT[o[0]], TW(150,y+62,(good?"Correct. ":"")+o[3],1020,{size:13,fill:good?"var(--ox)":"var(--mute)"})); });
+    break; }
+  case "study":
+    s+=eyebrow(80,96,"Study move")+at(0,T(80,170,"For every symptom, write two labels.",{size:30,w:600}))+
+      at(1,card(80,240,520,260)+T(110,300,"1. Where the patient feels it",{size:22,w:600,fill:"var(--ox)"})+T(110,350,"thirst, frequent urination",{size:17})+T(110,380,"→ organism level",{size:17,fill:"var(--mute)"}))+
+      at(1,card(680,240,520,260)+T(710,300,"2. Where it starts",{size:22,w:600,fill:"var(--ox)"})+T(710,350,"lost beta cells, no insulin signal",{size:17})+T(710,380,"→ cell and molecule levels",{size:17,fill:"var(--mute)"}),1.4);
+    break;
+  case "case": s+=drawCase(v.k); break;
+  case "explain":
+    s+=eyebrow(80,96,"Explain it")+at(0,T(80,170,"Pause and explain it out loud.",{size:30,w:600}))+
+      at(1,card(80,230,1120,240)+TW(120,300,LSN.explain.prompt,1040,{size:26,w:600}))+at(2,T(120,410,LSN.explain.tip,{size:20,fill:"var(--ox)",w:600}));
+    break;
+  case "model": {
+    const M=LSN.model.items;
+    s+=eyebrow(80,72,"Model answer");
+    M.forEach((m,i)=>{ const gap=Math.min(76, 600/M.length), y=96+i*gap; s+=at(0,`<rect x="240" y="${y}" width="640" height="52" rx="4" fill="var(--paper)" stroke="var(--line)"/>`+T(262,y+32,m[0],{size:17})+
+      (m[1]?`<rect x="900" y="${y+10}" width="200" height="32" rx="3" fill="var(--tint)"/>`+T(1000,y+31,m[1],{size:13,anchor:"middle",fill:"var(--ox)",w:600}):"")+(i<M.length-1?arrowD(560,y+54,560,y+gap-2):""), .3+i*1.1); });
+    s+=at(1,T(640,712,LSN.model.check,{size:14,anchor:"middle",fill:"var(--mute)"}));
+    break; }
+  case "draw": {
+    const D=LSN.draw;
+    s+=eyebrow(80,96,"Draw it for your packet")+
+      at(1,card(80,140,540,460)+T(110,190,"Drawing 1",{size:20,w:600,fill:"var(--ox)"})+TW(110,232,D.p1,480,{size:18}))+
+      at(2,card(660,140,540,460)+T(690,190,"Drawing 2",{size:20,w:600,fill:"var(--ox)"})+TW(690,232,D.p2,480,{size:18})+
+      (D.bullets||[]).map((t,i)=>T(710,330+i*40,"• "+t,{size:17})).join(""))+
+      at(3,T(640,660,D.next,{size:16,anchor:"middle",fill:"var(--mute)"}));
+    break; }
+  case "try": s+=drawTry(st.cond||"normal", st.run); break;
+  case "study2": {
+    const S=LSN.study.steps, n=S.length, gap=24, w=Math.min(200,(1120-(n-1)*gap)/n); s+=eyebrow(80,96,"Study move")+at(0,T(80,170,LSN.study.head,{size:28,w:600}));
+    S.forEach((t,i)=>{ const x=80+i*(w+gap); s+=at(1,`<rect x="${x}" y="260" width="${w}" height="70" rx="4" fill="var(--paper)" stroke="var(--line)"/>`+TW(x+w/2,(t.length*8.5>w-16)?290:302,t,w-12,{size:15,anchor:"middle",w:600})+(i<n-1?arrowD(x+w+2,295,x+w+gap-2,295):""),.3+i*.4); });
+    s+=at(1,T(80,400,LSN.study.note,{size:18,fill:"var(--ox)",w:600}),.6+n*.4);
+    break; }
+  case "cchain": { const C=LSN.chains[v.key]; s+=eyebrow(40,72,C.title);
+    if(C.pic && window.PICS && PICS[C.pic]) s+=PICS[C.pic](st);
+    (C.notes||[]).forEach(n=>{ s+=at(n[0], TW(n[2]||80, n[3], n[1], n[4]||780, {size:n[5]||15, w:n[6]||400, fill:n[7]?"var(--ox)":"var(--ink)"}), n[8]||0); });
+    if(C.items) s+=chainR(C.items, C.show, {x:930, y:C.y||110, gap:C.gap||88, title:C.ctitle});
+    break; }
+  case "texts": { const C=LSN.texts[v.key]; if(C.eyebrow) s+=eyebrow(80,96,C.eyebrow);
+    if(C.pic && window.PICS && PICS[C.pic]) s+=PICS[C.pic](st);
+    C.items.forEach(n=>{ s+=at(n[0], TW(n[2], n[3], n[1], n[4]||1100, {size:n[5]||18, w:n[6]||400, fill:n[7]?"var(--ox)":(n[7]===0?"var(--mute)":"var(--ink)"), anchor:n[9]||"start"}), n[8]||0); });
+    break; }
+  default: if (typeof drawExt === "function") s+=drawExt(v, st);
+  }
+  return `<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(opts.label||"")}">${DEFS}${s}</svg>`;
+}
+
+function drawCase(k){
+  let s=""; const C = (items, show, gap=88, y=110) => chainR(items, show, {x:930, y, gap});
+  const gz = (from,to,o,th) => fresh(th) ? gauge(780,190,from,to,o) : gauge(780,190,to,to,{...o,dur:.01,begin:0});
+  if(k===1){ s+=eyebrow(40,72,"Case 1 · Type 1 diabetes")+at(0,islet(520,330,{dead:true}))+(R>=2||!LIVE? gz(.85,.85,{note:"stays high"},2):"")+
+    C(["Immune attack destroys beta cells","↓ Insulin release","↓ Insulin signaling in muscle","↓ GLUT4 recruitment after a meal","↓ Muscle glucose uptake","↑ Blood glucose"],[0,1,1,2,2,2]); }
+  if(k===2){ s+=eyebrow(40,72,"Case 2 · Why she urinates often");
+    s+=`<rect x="80" y="260" width="760" height="120" rx="60" fill="var(--tint)" stroke="var(--line)"/>`+T(80,176,"Proximal tubule",{size:14,w:600,fill:"var(--mute)"})+T(850,330,"→ urine",{size:15,fill:"var(--mute)"});
+    for(let i=0;i<8;i++){ const x=140+i*80; s+=`<rect x="${x}" y="250" width="22" height="16" rx="3" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/>`+at(1,hex(x+11,282,7),.1*i); }
+    s+=at(1,T(140,236,"carriers carry filtered glucose back to the blood",{size:14,fill:"var(--mute)"}))+at(2,T(140,212,"every carrier busy = transport maximum",{size:14,fill:"var(--ox)",w:600}));
+    if(R>=3||!LIVE) for(let i=0;i<6;i++){ s+=`<g opacity="0">${hex(0,0,8)}<animate attributeName="opacity" values="0;1;1;0" dur="4s" begin="${.4+i*.6}s" repeatCount="indefinite"/><animateMotion dur="4s" begin="${.4+i*.6}s" repeatCount="indefinite" path="M110 ${320+(i%2)*28} L860 ${320+(i%2)*28}"/></g>`; }
+    if(R>=4||!LIVE) for(let i=0;i<6;i++){ s+=`<g opacity="0"><path d="M0 -9 C5 -2 7 2 0 7 C-7 2 -5 -2 0 -9Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/><animate attributeName="opacity" values="0;1;1;0" dur="4s" begin="${.7+i*.6}s" repeatCount="indefinite"/><animateMotion dur="4s" begin="${.7+i*.6}s" repeatCount="indefinite" path="M110 ${334+(i%2)*20} L860 ${334+(i%2)*20}"/></g>`; }
+    s+=at(3,T(80,430,"glucose stays in the tubule → glucosuria",{size:15,w:600}))+at(4,T(80,458,"water stays with it → osmotic diuresis",{size:15,w:600}))+at(5,T(80,486,"large urine volume → polyuria",{size:15,w:600}));
+    s+=C(["↑ Blood glucose","↑ Glucose filtered","Tubule carriers saturate (transport maximum)","Glucose stays in tubule: glucosuria","Water stays with it: osmotic diuresis","↑ Urine volume: polyuria"],[0,1,2,3,4,5]); }
+  if(k===3){ s+=eyebrow(40,72,"Case 2 · Why she is always thirsty");
+    s+=at(0,`<circle cx="400" cy="320" r="150" fill="var(--tint)" stroke="var(--line)"/>`+T(400,150,"Brain",{size:14,w:600,anchor:"middle",fill:"var(--mute)"})+
+      `<circle cx="420" cy="380" r="16" fill="var(--ox)"><animate attributeName="r" values="14;20;14" dur="1.4s" repeatCount="indefinite"/></circle>`+T(420,430,"hypothalamic osmoreceptors",{size:13,anchor:"middle",fill:"var(--ox)",w:600}),1.6)+
+      at(0,`<path d="M640 300 L720 300 L708 470 L652 470 Z" fill="var(--paper)" stroke="var(--ink)"/><rect x="655" y="380" width="50" height="86" fill="var(--tint)"/>`+T(680,510,"thirst: polydipsia",{size:15,anchor:"middle",fill:"var(--ox)",w:600})+arrowD(570,330,630,350),3.4)+
+      at(1,T(400,600,"Transport maximum again: C031 and the renal unit",{size:14,anchor:"middle",fill:"var(--mute)"}));
+    s+=C(["Large urine volume","Water loss","↑ Plasma osmolarity","Hypothalamic osmoreceptors detect it","Thirst: polydipsia"],[0,0,0,0,0],100,120); }
+  if(k===4){ s+=eyebrow(40,72,"Case 3 · Insulin replacement");
+    s+=at(0,`<g transform="translate(120 170)"><rect x="0" y="0" width="150" height="34" rx="4" fill="var(--paper)" stroke="var(--ink)"/><rect x="10" y="6" width="90" height="22" fill="var(--ox)" opacity=".6"/><rect x="150" y="12" width="60" height="10" fill="var(--ink)"/><rect x="-30" y="8" width="30" height="18" fill="var(--ink)"/></g>`+T(120,240,"injected insulin",{size:14,fill:"var(--ox)",w:600}));
+    s+=at(1,`<g transform="translate(-80 40) scale(.9)">${membrane(330,300,800)}${receptor(380,330,true)}${ins(380,290,8)}</g>`)+at(2,`<g transform="translate(-80 40) scale(.9)">${glut(560,335)}${glut(680,335)}</g>`);
+    s+=(R>=2||!LIVE? gz(.85,.5,{note:"blood glucose comes down",begin:.8},2):"")+at(3,T(330,620,"works at the molecule level · felt at the organism level",{size:14,fill:"var(--ox)",w:600}));
+    s+=C(["Injected insulin reaches muscle","Insulin activates its receptor","Signaling inside the cell increases","More GLUT4 reaches the membrane","↑ Glucose uptake","↓ Blood glucose"],[0,1,1,2,2,2]); }
+  return s;
+}
+
+function drawTry(cond, run){
+  const C = {
+    normal:{ items:["↑ Blood glucose after a meal","Beta cells release insulin","Insulin binds its receptor-enzyme","GLUT4 vesicles move to the surface","GLUT4 into the membrane","↑ Glucose uptake","Blood glucose back toward normal"], strike:[], to:.5, note:"back to normal"},
+    none:{ items:["↑ Blood glucose after a meal","Beta cells destroyed: no insulin","No insulin binds the receptor","GLUT4 vesicles stay inside","Few GLUT4 in the membrane","Little glucose uptake","Blood glucose stays high"], strike:[2,3,4,5], to:.88, note:"stays high"},
+    injected:{ items:["↑ Blood glucose after a meal","No insulin from beta cells","Injected insulin binds the receptor","GLUT4 vesicles move to the surface","GLUT4 into the membrane","↑ Glucose uptake","Blood glucose back toward normal"], strike:[], to:.5, note:"back to normal"} }[cond];
+  let s=eyebrow(40,72,"Try it · change the insulin")+T(40,104,{normal:"Normal insulin",none:"No insulin (type 1 diabetes)",injected:"Insulin injected"}[cond],{size:20,w:600});
+  s+=`<g transform="translate(-160 -20) scale(.95)">${membrane(360,360,800)}${receptor(420,360,cond!=="none")}${cond!=="none"?ins(420,320,8):""}`;
+  if(cond==="none"){ s+=vesicle(560,600,0)+vesicle(680,610,0)+hex(500,280,8)+hex(560,300,8)+hex(620,280,8)+hex(680,300,8)+hex(740,280,8); }
+  else { s+=glut(560,365)+glut(680,365); [560,680].forEach((x,j)=>{ s+=`<g opacity="0">${hex(0,0,8)}<animate attributeName="opacity" values="0;1;1;0" dur="2.4s" begin="${.4+j*.6}s" repeatCount="indefinite"/><animateMotion dur="2.4s" begin="${.4+j*.6}s" repeatCount="indefinite" path="M${x} 300 L${x} 450 L${x+20} 500"/></g>`; }); }
+  s+=`</g>`;
+  if(cond==="injected") s+=`<g transform="translate(140 150)"><rect x="0" y="0" width="120" height="28" rx="4" fill="var(--paper)" stroke="var(--ink)"/><rect x="8" y="5" width="70" height="18" fill="var(--ox)" opacity=".6"/><rect x="120" y="10" width="44" height="8" fill="var(--ink)"/></g>`;
+  s+=gauge(700,190,.85,C.to,{note:C.note,begin:run?.6:.6});
+  s+=chain(C.items,7,{strike:C.strike,allOn:true,stagger:true,x:930,y:100,gap:84,h:50});
+  return s;
+}
+
+/* how long the pieces for one line take to finish animating (seconds) */
+function buildTime(svg){ let t=0, m; const a=/animation-delay:([\d.]+)s/g; while((m=a.exec(svg))) t=Math.max(t,+m[1]+.6);
+  const b=/<animate(?:Transform)?[^>]*?dur="([\d.]+)s"[^>]*?begin="([\d.]+)s"[^>]*?fill="freeze"/g; while((m=b.exec(svg))) t=Math.max(t,+m[1]+ +m[2]);
+  return t; }
+/* ===== fig.js: journal-figure style parts shared by every L01 lesson =====
+   Loaded after engine.js, so same-name functions here replace the flat versions. */
+
+function fade(d, inner){ return F(d, inner); }
+function lead(x1,y1,x2,y2){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8A8A8A" stroke-width="1"/><circle cx="${x2}" cy="${y2}" r="2.5" fill="#8A8A8A"/>`; }
+function lab(x,y,t,o={}){ return T(x,y,t,{size:o.size||17,w:o.w||400,fill:o.fill||"var(--ink)",anchor:o.a||"start"}); }
+function glc(x,y){ return `<use href="#glucose" x="${x}" y="${y}"/>`; }
+
+/* bilayer: outer heads at y, inner heads at y+96; gaps = [[x1,x2],...] left open for proteins */
+function bilayer(x1,x2,y,gaps=[]){ let s="";
+  for(let x=x1;x<=x2;x+=17){ if(gaps.some(g=>x>g[0]-6&&x<g[1]+6)) continue;
+    s+=`<use href="#pl" x="${x}" y="${y}"/><use href="#pl" transform="translate(${x} ${y+96}) scale(1,-1)"/>`; }
+  return s; }
+/* a full membrane panel: ECF above, cytosol below */
+function memPanel(x1,x2,y,top,bot,gaps){ return `<rect x="${x1}" y="${top}" width="${x2-x1}" height="${y-top}" fill="url(#g-ecf)"/><rect x="${x1}" y="${y+96}" width="${x2-x1}" height="${bot-y-96}" fill="url(#g-cyt)"/>`+bilayer(x1+8,x2-8,y,gaps); }
+
+/* insulin receptor (receptor tyrosine kinase): 2 alpha outside, 2 beta spanning, kinase domains inside */
+function insR(x,y,o={}){
+  let s=`<g filter="url(#fsh)">
+   <path d="M${x-38} ${y-6} C${x-44} ${y-70} ${x-30} ${y-104} ${x-8} ${y-96} C${x-2} ${y-70} ${x-12} ${y-40} ${x-10} ${y-6} Z" fill="url(#g-alpha)" stroke="#4A1515"/>
+   <path d="M${x+38} ${y-6} C${x+44} ${y-70} ${x+30} ${y-104} ${x+8} ${y-96} C${x+2} ${y-70} ${x+12} ${y-40} ${x+10} ${y-6} Z" fill="url(#g-alpha)" stroke="#4A1515"/>
+   <rect x="${x-34}" y="${y-8}" width="16" height="112" rx="6" fill="url(#g-beta)"/><rect x="${x+18}" y="${y-8}" width="16" height="112" rx="6" fill="url(#g-beta)"/>
+   <ellipse cx="${x-30}" cy="${y+126}" rx="24" ry="20" fill="url(#g-kin)" stroke="#7E5A22"/><ellipse cx="${x+30}" cy="${y+126}" rx="24" ry="20" fill="url(#g-kin)" stroke="#7E5A22"/></g>`;
+  if(o.on){ const P=(dx)=>`<circle cx="${x+dx}" cy="${y+150}" r="10" fill="#7A2A2A" stroke="#fff" stroke-width="1.5"/><text x="${x+dx}" y="${y+154}" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">P</text>`;
+    s+= o.onNow ? F(.5, `<ellipse cx="${x-30}" cy="${y+126}" rx="28" ry="24" fill="none" stroke="#E0B866" stroke-width="3" opacity=".8"/><ellipse cx="${x+30}" cy="${y+126}" rx="28" ry="24" fill="none" stroke="#E0B866" stroke-width="3" opacity=".8"/>`+P(-48)+P(48)) : P(-48)+P(48); }
+  return s; }
+function insulin(x,y,fromY){ const c=`<circle r="15" fill="url(#g-gold)" stroke="#7E5A22"/>`;
+  if(fromY===undefined) return `<g filter="url(#fsh)" transform="translate(${x} ${y})">${c}</g>`;
+  return `<g filter="url(#fsh)" transform="translate(${x} ${fromY})"><animateTransform attributeName="transform" type="translate" from="${x} ${fromY}" to="${x} ${y}" dur="1.8s" begin=".2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 0 .2 1"/>${c}</g>`; }
+
+/* GLUT4: two shaded barrels with a pore between. (x, cy) = center. */
+function glut4(x,cy,sc=1){ return `<g transform="translate(${x} ${cy}) scale(${sc})" filter="url(#fsh)"><rect x="-17" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/><rect x="2" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/></g>`; }
+/* vesicle carrying GLUT4 */
+function vesF(r=40){ return `<circle r="${r}" fill="url(#g-ves)" stroke="#B9B2A5" stroke-width="9" stroke-dasharray="2 4"/><circle r="${r}" fill="none" stroke="#9E9686"/><circle r="${r-9}" fill="none" stroke="#9E9686"/>`+
+  `<g transform="translate(${-r*.62} ${-r*.55}) scale(.5)"><rect x="-17" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/><rect x="2" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/></g>`+
+  `<g transform="translate(${r*.62} ${-r*.55}) scale(.5)"><rect x="-17" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/><rect x="2" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/></g>`; }
+function vesAt(x,y,toY,o={}){ const g=`<g filter="url(#fsh)">${vesF(o.r||40)}</g>`;
+  if(toY===undefined||toY===null) return `<g transform="translate(${x} ${y})">${g}</g>`;
+  return `<g transform="translate(${x} ${y})"><animateTransform attributeName="transform" type="translate" from="${x} ${y}" to="${x} ${toY}" dur="${o.dur||2.4}s" begin="${o.begin||.3}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"/>${g}</g>`; }
+/* engine compatibility: old call signatures now draw the new art */
+function glut(x,y){ return glut4(x,y+34,.9); }
+function vesicle(x,y,move){ return move ? vesAt(x,y,move,{r:34}) : vesAt(x,y,null,{r:34}); }
+
+/* glucose moving through each GLUT4 (down its gradient) */
+function glcFlow(xs,yTop,yBot,o={}){ let s=""; xs.forEach((g,k)=>{ for(let r=0;r<2;r++){ const b=(o.begin||.4)+k*.5+r*1.6;
+  s+=`<g opacity="0"><use href="#glucose"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.2s" begin="${b}s" repeatCount="indefinite"/><animateMotion dur="3.2s" begin="${b}s" repeatCount="indefinite" path="M${g} ${yTop} L${g} ${(yTop+yBot)/2} L${g+(r?40:-40)} ${yBot}"/></g>`; } }); return s; }
+
+/* vial-style gauge (replaces the flat gauge everywhere) */
+function gauge(x,y,from,to,o={}){ const H=300,W=54, lv=v=>y+H-v*H, dur=o.dur||2.2, b=o.begin||.4;
+  return `<g>${T(x+W/2,y-18,o.label||"Blood glucose",{size:15,w:600,anchor:"middle"})}
+  <rect x="${x}" y="${y}" width="${W}" height="${H}" rx="27" fill="url(#g-vessel)" stroke="#BDB4A6" filter="url(#fsh)"/>
+  <rect x="${x+2}" y="${lv(.6)}" width="${W-4}" height="${.2*H}" fill="#EFE3C8"/>
+  <line x1="${x}" y1="${lv(.5)}" x2="${x+W}" y2="${lv(.5)}" stroke="var(--gold)" stroke-width="2"/>
+  ${T(x+W+8,lv(.5)-4,"normal",{size:11,fill:"var(--mute)"})}${T(x+W+8,lv(.5)+14,"range",{size:11,fill:"var(--mute)"})}
+  <rect x="${x+13}" y="${lv(from)}" width="${W-26}" height="${from*H-14}" rx="12" fill="url(#g-muscle)">
+   <animate attributeName="y" from="${lv(from)}" to="${lv(to)}" dur="${dur}s" begin="${b}s" fill="freeze"/>
+   <animate attributeName="height" from="${from*H-14}" to="${to*H-14}" dur="${dur}s" begin="${b}s" fill="freeze"/></rect>
+  ${o.note? F(dur+.5, T(x+W/2,y+H+26,o.note,{size:15,anchor:"middle",fill:"var(--ox)",w:600})):""}</g>`; }
+function gaugeL(x,y,from,to,o,th){ return fresh(th) ? gauge(x,y,from,to,o) : gauge(x,y,to,to,{...o,dur:.01,begin:0}); }
+
+/* a meal on a plate */
+function plate(x,y){ return `<g filter="url(#fsh)"><ellipse cx="${x}" cy="${y}" rx="92" ry="34" fill="url(#g-vessel)" stroke="#BDB4A6"/><ellipse cx="${x}" cy="${y-3}" rx="66" ry="21" fill="#fff" stroke="#E2DBD0"/></g>`+
+  `<ellipse cx="${x-24}" cy="${y-12}" rx="26" ry="13" fill="url(#g-gold)"/><ellipse cx="${x+18}" cy="${y-14}" rx="20" ry="11" fill="url(#g-muscle)"/><ellipse cx="${x+34}" cy="${y-4}" rx="13" ry="7" fill="#C9A45E"/>`; }
+
+/* simple standing person (mannequin style) */
+function person(cx,y0,sc=1,o={}){ const f=o.fill||"url(#g-skin)", st="#8A8278";
+  return `<g transform="translate(${cx} ${y0}) scale(${sc})" filter="url(#fsh)">
+  <circle cx="0" cy="30" r="28" fill="${f}" stroke="${st}"/>
+  <path d="M-46 76 Q0 60 46 76 L52 210 Q0 222 -52 210 Z" fill="${f}" stroke="${st}"/>
+  <rect x="-70" y="78" width="20" height="132" rx="10" transform="rotate(6 -60 78)" fill="${f}" stroke="${st}"/>
+  <rect x="50" y="78" width="20" height="132" rx="10" transform="rotate(-6 60 78)" fill="${f}" stroke="${st}"/>
+  <rect x="-44" y="206" width="38" height="170" rx="16" fill="${f}" stroke="${st}"/><rect x="6" y="206" width="38" height="170" rx="16" fill="${f}" stroke="${st}"/>
+  </g>`; }
+
+/* pancreatic islet: acinar tissue around an islet of beta cells, a capillary below */
+function cellF(x,y,r,o={}){ const dead=o.dead;
+  return `<g opacity="${dead?.45:1}"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#g-cell)" stroke="#A89F90"/><circle cx="${x-r*.15}" cy="${y-r*.1}" r="${r*.38}" fill="url(#g-nuc)"/>`+
+    (o.gran? [[.45,.35],[-.5,.4],[.35,-.45],[-.2,.6]].map(([a,b])=>`<circle cx="${x+a*r}" cy="${y+b*r}" r="3" fill="#C9A45E"/>`).join(""):"")+
+    (dead? `<path d="M${x-r*.7} ${y-r*.7} l${r*1.4} ${r*1.4} m0 ${-r*1.4} l${-r*1.4} ${r*1.4}" stroke="var(--ox)" stroke-width="3"/>`:"")+`</g>`; }
+var ISLET_CELLS=[[0,0],[-52,-30],[52,-30],[-52,30],[52,30],[0,-62],[0,62],[-100,0],[100,0],[-88,-58],[88,-58],[-88,58],[88,58]];
+function islet(cx,cy,o={}){
+  let s=`<g filter="url(#fsh)">`;
+  for(let i=0;i<18;i++){ const a=i/18*Math.PI*2, R=200, x=cx+Math.cos(a)*R, y=cy+Math.sin(a)*R*.78; s+=`<ellipse cx="${x}" cy="${y}" rx="38" ry="30" fill="#F4EFE8" stroke="#CFC6B8"/>`; }
+  s+=`</g><ellipse cx="${cx}" cy="${cy}" rx="150" ry="116" fill="#EFE6D6" stroke="#C9A45E" stroke-width="2"/>`;
+  ISLET_CELLS.forEach(([dx,dy])=>{ s+=cellF(cx+dx,cy+dy,26,{gran:!o.dead,dead:o.dead}); });
+  if(o.release) for(let i=0;i<8;i++){ const sx=cx+[-52,52,0,-88,88,-52,52,0][i], sy=cy+[30,30,62,58,58,-30,-30,0][i];
+    s+=`<g opacity="0"><circle r="5" fill="url(#g-gold)" stroke="#7E5A22"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3.4s" begin="${.4+i*.35}s" repeatCount="indefinite"/><animateMotion dur="3.4s" begin="${.4+i*.35}s" repeatCount="indefinite" path="M${sx} ${sy} L${sx} ${cy+168} L${sx+260} ${cy+168}"/></g>`; }
+  return s; }
+function capillary(x1,x2,y,h=34,o={}){ let s=`<rect x="${x1}" y="${y-h/2}" width="${x2-x1}" height="${h}" rx="${h/2}" fill="url(#g-vessel)" stroke="#B9877A" stroke-width="1.5"/>`;
+  if(o.rbc!==false) for(let i=0;i<5;i++){ const b=i*1.2; s+=`<g opacity="0"><use href="#rbc"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="6s" begin="${b}s" repeatCount="indefinite"/><animateMotion dur="6s" begin="${b}s" repeatCount="indefinite" path="M${x1+20} ${y} L${x2-20} ${y}"/></g>`; }
+  return s; }
+
+/* skeletal muscle: a bundle of striated fibers */
+function muscleBundle(x,y,w,h,n=5){ let s=`<g filter="url(#fsh)">`; const fh=h/n;
+  for(let i=0;i<n;i++){ const yy=y+i*fh; s+=`<rect x="${x}" y="${yy+2}" width="${w}" height="${fh-4}" rx="${(fh-4)/2}" fill="url(#g-muscle)" stroke="#4A1515" stroke-width=".8"/>`;
+    for(let xx=x+14;xx<x+w-10;xx+=9) s+=`<line x1="${xx}" y1="${yy+5}" x2="${xx}" y2="${yy+fh-5}" stroke="#3E1212" stroke-opacity=".35" stroke-width="1.4"/>`; }
+  return s+`</g>`; }
+
+/* a syringe */
+function syringe(x,y,sc=1){ return `<g transform="translate(${x} ${y}) scale(${sc})" filter="url(#fsh)"><rect x="0" y="0" width="150" height="34" rx="6" fill="url(#g-vessel)" stroke="#8A8278"/><rect x="8" y="6" width="96" height="22" rx="3" fill="url(#g-gold)" opacity=".85"/>`+
+  `<rect x="-46" y="12" width="46" height="10" fill="#9E9686"/><rect x="-58" y="4" width="12" height="26" rx="2" fill="#8A8278"/><rect x="150" y="13" width="18" height="8" fill="#8A8278"/><line x1="168" y1="17" x2="236" y2="17" stroke="#6E6E6E" stroke-width="2.5"/>`+
+  [30,55,80].map(t=>`<line x1="${t}" y1="0" x2="${t}" y2="10" stroke="#8A8278"/>`).join("")+`</g>`; }
+
+/* a single neuron (soma, tapering dendrites, myelinated axon) */
+function neuron(cx,cy,sc=1,o={}){ let s=`<g transform="translate(${cx} ${cy}) scale(${sc})">`;
+  [[-150,-60],[-110,-120],[-40,-130],[-160,20],[-120,90],[-60,120]].forEach(([dx,dy])=>{ s+=`<path d="M0 0 Q${dx*.5} ${dy*.3} ${dx} ${dy}" fill="none" stroke="#7A6E62" stroke-width="5" stroke-linecap="round"/><path d="M${dx*.7} ${dy*.7} l${dy*.12} ${-dx*.12}" stroke="#7A6E62" stroke-width="2.5" stroke-linecap="round"/>`; });
+  s+=`<line x1="20" y1="0" x2="300" y2="0" stroke="#7A6E62" stroke-width="5"/>`;
+  [60,130,200].forEach(x=>{ s+=`<rect x="${x}" y="-11" width="56" height="22" rx="11" fill="url(#g-gold)" stroke="#8E6C2C"/>`; });
+  s+=`<path d="M300 0 l26 -18 M300 0 l30 0 M300 0 l26 18" stroke="#7A6E62" stroke-width="3" stroke-linecap="round"/>`;
+  s+=`<circle r="34" fill="url(#g-cell)" stroke="#8A8278" filter="url(#fsh)"/><circle cx="-4" cy="-3" r="13" fill="url(#g-nuc)"/>`;
+  return s+`</g>`; }
+
+function glassThermo(x,y,setp,actual,lo,hi){ const H=300, lv=v=>y+H-(v-lo)/(hi-lo)*H;
+  return `<g filter="url(#fsh)"><rect x="${x}" y="${y}" width="40" height="${H}" rx="20" fill="url(#g-vessel)" stroke="#9E9686"/><circle cx="${x+20}" cy="${y+H-4}" r="17" fill="url(#g-rbcF)" stroke="#4A1515"/></g>`+
+    `<rect x="${x+13}" y="${lv(actual)}" width="14" height="${y+H-6-lv(actual)}" rx="7" fill="url(#g-muscle)"/>`+
+    [36,37,38,39,40,41,42].filter(t=>t>lo&&t<hi).map(t=>`<line x1="${x+30}" y1="${lv(t)}" x2="${x+40}" y2="${lv(t)}" stroke="#9E9686"/>`).join(""); }
+/* C001 in the journal-figure style. Replaces mechPic, drawCase and drawTry from engine.js. */
+var MY1=300, RX1=330, G1=[590,700,810];
+
+function memScene(n){ // steps 3 to 6: magnified skeletal muscle membrane
+  const inMem = n>=5;
+  let s=memPanel(232,908,MY1,128,700, [[RX1-40,RX1+40]].concat(inMem? G1.map(g=>[g-22,g+22]) : []));
+  s+=lab(240,118,"Skeletal muscle fiber, magnified",{w:600,size:16})+lab(900,150,"Outside the cell (ECF)",{a:"end",fill:"var(--mute)",size:15})+lab(900,690,"Inside the fiber (cytosol)",{a:"end",fill:"var(--mute)",size:15});
+  [[560,215],[620,252],[690,196],[740,256],[795,190],[848,236],[880,205],[505,252]].forEach(([x,y])=>{ s+=glc(x,y); });
+  // receptor + insulin
+  const bound = n>3 || R>=1 || !LIVE, nowBind = n===3 && fresh(1);
+  s+=insR(RX1,MY1,{on: n>3 || (n===3 && (R>=2||!LIVE)), onNow: n===3 && fresh(2)});
+  if(bound) s+= nowBind ? insulin(RX1,MY1-64,MY1-200) : insulin(RX1,MY1-64);
+  else s+=insulin(RX1,MY1-200);
+  s+=lab(244,MY1-150,"insulin",{w:600})+lead(290,MY1-156,RX1-14,bound?MY1-70:MY1-206);
+  s+=lab(RX1+60,MY1+182,"insulin receptor",{w:600,size:16})+lab(RX1+60,MY1+202,"(receptor tyrosine kinase)",{size:15,fill:"var(--mute)"})+lead(RX1+58,MY1+176,RX1+34,MY1+60);
+  if(n===3){
+    s+=at(0,TW(400,150,"main targets: skeletal muscle and adipose tissue",250,{size:15,fill:"var(--mute)"}));
+    s+=at(2,lab(RX1+60,MY1+232,"the enzyme part switches on",{size:16,fill:"var(--ox)",w:600}),.4);
+    s+=at(3,lab(240,668,"one molecule binding another: a molecular event",{fill:"var(--ox)",w:600}));
+  }
+  // vesicles at rest (3), moving (4), fused (5,6)
+  const VY=MY1+290;
+  if(n===3) G1.forEach((g,k)=>{ s+=vesAt(g,VY+(k%2)*20); });
+  if(n===4){ s+=at(0,`<path d="M${RX1+62} ${MY1+138} Q ${RX1+130} ${MY1+118} ${G1[0]-52} ${MY1+146}" fill="none" stroke="var(--ox)" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#aho)"><animate attributeName="stroke-dashoffset" from="120" to="0" dur="1.6s" begin=".2s" fill="freeze"/></path>`+lab(240,MY1+290,"signaling inside the cell",{size:16,fill:"var(--ox)",w:600}));
+    G1.forEach((g,k)=>{ s+= (R>=1||!LIVE) ? (fresh(1)? vesAt(g,VY+(k%2)*20,MY1+150,{begin:.3+k*.4}) : vesAt(g,MY1+150)) : vesAt(g,VY+(k%2)*20); });
+    s+=at(2,lab(G1[0]-40,MY1+250,"vesicles carrying GLUT4 = organelles",{fill:"var(--ox)",w:600}),.3); }
+  if(inMem){ G1.forEach((g,k)=>{ s+= n===5&&fresh(0) ? F(.3+k*.45, glut4(g,MY1+48,1.45)) : glut4(g,MY1+48,1.45); });
+    s+=lab(G1[1]-10,MY1+186,"GLUT4 in the membrane",{w:600})+lead(G1[1]-12,MY1+180,G1[1],MY1+100); }
+  if(n===5){ s+=at(0,lab(240,600,"exocytosis: vesicles fuse with the membrane",{fill:"var(--ox)",w:600}),1.4)+at(1,lab(240,630,"no new transporters: the cell moved the ones it had",{size:16,fill:"var(--mute)"})); }
+  if(n===6){ s+=glcFlow(G1,MY1-80,MY1+210)+lab(900,MY1-14,"high",{a:"end",fill:"var(--mute)",size:16})+lab(900,MY1+230,"low",{a:"end",fill:"var(--mute)",size:16});
+    s+=at(0,lab(240,560,"facilitated diffusion through GLUT4",{fill:"var(--ox)",w:600}))+at(1,lab(240,588,"down the gradient, no ATP",{fill:"var(--ox)",w:600}));
+    s+=at(2,muscleBundle(600,560,240,90,4)+lab(240,630,"whole muscle: tissue level",{size:16,fill:"var(--mute)"})); }
+  return s; }
+
+function mechPic(n){
+  let s="";
+  if(n===1){
+    s+=at(0,plate(330,560)+lab(330,620,"a meal",{a:"middle",fill:"var(--mute)",size:16})+person(500,170,.95)+arrowD(410,540,470,330));
+    s+=gaugeL(720,190,.5,.85,{note:"↑ blood glucose"},0);
+    s+=at(1,lab(560,676,"measured in the whole person",{a:"middle",fill:"var(--ox)",w:600}));
+  }
+  if(n===2){
+    s+=at(0,islet(560,330,{release:true})+capillary(300,880,498,30)+lab(560,190,"Pancreatic islet",{a:"middle",w:600})+
+      lab(260,150,"exocrine tissue",{size:15,fill:"var(--mute)"})+lead(310,156,330,190)+lab(880,560,"capillary",{a:"end",size:15,fill:"var(--mute)"})+
+      lab(760,330,"beta cells",{size:16,w:600})+lead(756,324,700,300)+lab(760,352,"gold dots: insulin",{size:15,fill:"var(--mute)"}));
+    s+=at(1,lab(560,620,"The organ is the pancreas; the work is done by single cells.",{a:"middle",fill:"var(--ox)",w:600}));
+  }
+  if(n>=3 && n<=6) s+=memScene(n);
+  if(n===7){
+    s+=at(0,muscleBundle(270,240,300,150,5)+lab(420,220,"skeletal muscle took up glucose",{a:"middle",size:16,fill:"var(--mute)"})+glcFlow([330,420,510],200,330,{begin:.2})+arrowD(590,315,680,315));
+    s+=gaugeL(720,190,.85,.5,{note:"back toward normal"},0);
+    s+=at(1,lab(420,470,"one meal, five levels",{a:"middle",size:20,fill:"var(--ox)",w:600}))+at(2,lab(420,504,"physiology is an integrative science",{a:"middle",fill:"var(--mute)"}));
+  }
+  return s; }
+
+function drawCase(k){
+  let s=""; const C=(items,show,gap=88,y=110)=>chainR(items,show,{x:930,y,gap});
+  if(k===1){ s+=eyebrow(40,72,"Case 1 · Type 1 diabetes");
+    s+=at(0,islet(440,350,{dead:true})+lab(440,206,"Pancreatic islet",{a:"middle",w:600}));
+    // immune cells (lymphocytes) attacking
+    [[250,250],[640,240],[230,470],[650,470],[440,560]].forEach(([x,y],i)=>{ s+=at(0,`<g filter="url(#fsh)"><circle cx="${x}" cy="${y}" r="20" fill="url(#g-cell)" stroke="var(--ox)" stroke-width="2"/><circle cx="${x}" cy="${y}" r="13" fill="url(#g-nuc)"/></g>`,.2+i*.2); });
+    s+=at(0,lab(440,620,"immune cells destroy the beta cells",{a:"middle",fill:"var(--ox)",w:600}),1.2);
+    s+=(R>=2||!LIVE)? gaugeL(760,190,.85,.85,{note:"stays high"},2) : "";
+    s+=C(["Immune attack destroys beta cells","↓ Insulin release","↓ Insulin signaling in muscle","↓ GLUT4 recruitment after a meal","↓ Muscle glucose uptake","↑ Blood glucose"],[0,1,1,2,2,2]); }
+  if(k===2){ s+=eyebrow(40,72,"Case 2 · Why she urinates often");
+    // peritubular capillary on top, proximal tubule cells, lumen, cells below
+    s+=at(0, capillary(60,880,150,40)+lab(60,118,"peritubular capillary (blood)",{size:15,fill:"var(--mute)"})+
+      `<g filter="url(#fsh)">${Array.from({length:12},(_,i)=>`<rect x="${70+i*67}" y="182" width="64" height="78" rx="6" fill="url(#g-cell)" stroke="#A89F90"/><circle cx="${102+i*67}" cy="214" r="11" fill="url(#g-nuc)"/>`).join("")}
+       <rect x="60" y="262" width="820" height="96" fill="#FBF8F2" stroke="#D9D2C6"/>
+       ${Array.from({length:12},(_,i)=>`<rect x="${70+i*67}" y="360" width="64" height="70" rx="6" fill="url(#g-cell)" stroke="#A89F90"/><circle cx="${102+i*67}" cy="396" r="11" fill="url(#g-nuc)"/>`).join("")}</g>`+
+      Array.from({length:12},(_,i)=>`<path d="M${72+i*67} 261 ${Array.from({length:7},(_,j)=>`l4 6 l4 -6`).join(" ")}" fill="none" stroke="#B9B2A5"/><path d="M${72+i*67} 359 ${Array.from({length:7},(_,j)=>`l4 -6 l4 6`).join(" ")}" fill="none" stroke="#B9B2A5"/>`).join("")+lab(150,236,"brush border faces the lumen",{size:13,fill:"var(--mute)"}).replace(/.*/,"")+
+      lab(70,352,"tubule lumen (filtrate)",{size:15,fill:"var(--mute)"})+lab(60,460,"Proximal tubule",{w:600,size:16})+lab(880,316,"→ urine",{a:"end",size:16,fill:"var(--mute)"}));
+    const carriers=[150,284,418,552,686,820];
+    carriers.forEach((x,i)=>{ const busy = R>=2||!LIVE; s+=`<rect x="${x-8}" y="250" width="16" height="16" rx="4" fill="${busy?"var(--ox)":"url(#g-gold)"}" stroke="#6F531F"/>`; });
+    s+=at(1,lab(300,488,"carriers (SGLT) bring filtered glucose back to the blood",{size:15,fill:"var(--mute)"}));
+    if(R>=1||!LIVE) carriers.forEach((x,i)=>{ s+=`<g opacity="0"><use href="#glucose"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="3s" begin="${.3+i*.35}s" repeatCount="indefinite"/><animateMotion dur="3s" begin="${.3+i*.35}s" repeatCount="indefinite" path="M${x-60} 310 L${x} 290 L${x} 220 L${x} 150"/></g>`; });
+    s+=at(2,lab(300,516,"every carrier busy = transport maximum",{fill:"var(--ox)",w:600}));
+    if(R>=3||!LIVE) for(let i=0;i<5;i++) s+=`<g opacity="0"><use href="#glucose"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="5s" begin="${.5+i*.9}s" repeatCount="indefinite"/><animateMotion dur="5s" begin="${.5+i*.9}s" repeatCount="indefinite" path="M70 ${300+(i%2)*28} L870 ${300+(i%2)*28}"/></g>`;
+    if(R>=4||!LIVE) for(let i=0;i<5;i++) s+=`<g opacity="0"><path d="M0 -9 C6 -1 8 3 0 9 C-8 3 -6 -1 0 -9Z" fill="#FFFFFF" stroke="#8A8278"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="5s" begin="${.9+i*.9}s" repeatCount="indefinite"/><animateMotion dur="5s" begin="${.9+i*.9}s" repeatCount="indefinite" path="M70 ${314+(i%2)*22} L870 ${314+(i%2)*22}"/></g>`;
+    s+=at(3,lab(60,560,"glucose stays in the tubule → glucosuria",{w:600}))+at(4,lab(60,590,"water stays with it → osmotic diuresis",{w:600}))+at(5,lab(60,620,"large urine volume → polyuria",{w:600}));
+    s+=C(["↑ Blood glucose","↑ Glucose filtered","Tubule carriers saturate (transport maximum)","Glucose stays in tubule: glucosuria","Water stays with it: osmotic diuresis","↑ Urine volume: polyuria"],[0,1,2,3,4,5]); }
+  if(k===3){ s+=eyebrow(40,72,"Case 2 · Why she is always thirsty");
+    // brain, sagittal, with hypothalamus
+    s+=at(0,`<g filter="url(#fsh)"><path d="M150 330 C140 210 260 150 380 160 C520 150 600 220 590 330 C585 380 540 400 500 400 L300 400 C220 410 155 390 150 330 Z" fill="url(#g-cell)" stroke="#8A8278" stroke-width="1.5"/>
+      <path d="M470 400 C520 405 560 430 545 465 C530 495 470 490 455 455 Z" fill="#E9E1D6" stroke="#8A8278"/><path d="M400 395 C405 440 410 480 420 540 L450 540 C440 480 440 440 440 395 Z" fill="#E9E1D6" stroke="#8A8278"/></g>`+
+      [[200,250],[260,200],[340,190],[430,200],[510,240],[550,300],[230,320],[320,270],[420,280]].map(([x,y])=>`<path d="M${x} ${y} q20 -18 40 0" fill="none" stroke="#B9B2A5" stroke-width="2"/>`).join("")+
+      `<ellipse cx="345" cy="390" rx="28" ry="17" fill="var(--ox)" opacity=".85"/>`+lab(60,470,"hypothalamus",{w:600})+lead(170,464,326,396)+lab(60,498,"osmoreceptors sense",{size:15,fill:"var(--mute)"})+lab(60,518,"plasma osmolarity",{size:15,fill:"var(--mute)"}));
+    // osmoreceptor cell shrinking as water leaves
+    s+=at(0,`<g filter="url(#fsh)"><circle cx="740" cy="300" r="62" fill="url(#g-cell)" stroke="#8A8278"><animate attributeName="r" from="62" to="46" dur="2.4s" begin=".8s" fill="freeze"/></circle><circle cx="736" cy="296" r="18" fill="url(#g-nuc)"/></g>`+
+      [0,1,2,3].map(i=>`<g opacity="0"><path d="M0 -8 C5 -1 7 3 0 8 C-7 3 -5 -1 0 -8Z" fill="#fff" stroke="#8A8278"/><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="${.8+i*.5}s" repeatCount="indefinite"/><animateMotion dur="2.4s" begin="${.8+i*.5}s" repeatCount="indefinite" path="M${740+Math.cos(i*1.6)*40} ${300+Math.sin(i*1.6)*40} L${740+Math.cos(i*1.6)*110} ${300+Math.sin(i*1.6)*110}"/></g>`).join("")+
+      lab(740,410,"osmoreceptor shrinks as water leaves it",{a:"middle",size:15,fill:"var(--mute)"})+lab(740,440,"→ thirst (polydipsia)",{a:"middle",fill:"var(--ox)",w:600}));
+    s+=at(1,lab(440,640,"Transport maximum again: C031 and the renal unit",{a:"middle",size:16,fill:"var(--mute)"}));
+    s+=C(["Large urine volume","Water loss","↑ Plasma osmolarity","Hypothalamic osmoreceptors detect it","Thirst: polydipsia"],[0,0,0,0,0],100,120); }
+  if(k===4){ s+=eyebrow(40,72,"Case 3 · Insulin replacement");
+    s+=at(0,syringe(110,120,.9)+lab(100,186,"injected insulin",{fill:"var(--ox)",w:600}));
+    const y=330; s+=at(1,memPanel(60,640,y,260,520,[[150,230],[360,404],[500,544]])+insR(190,y,{on:true,onNow:fresh(1)})+insulin(190,y-64));
+    s+=at(2,glut4(382,y+48,1.45)+glut4(522,y+48,1.45)+glcFlow([382,522],y-60,y+190)+lab(300,560,"GLUT4 in the membrane, glucose enters",{size:16,fill:"var(--mute)"}),.4);
+    s+=(R>=2||!LIVE)? gaugeL(740,190,.85,.5,{note:"blood glucose comes down"},2) : gauge(740,190,.85,.85,{dur:.01,begin:0});
+    s+=at(3,lab(440,650,"works at the molecule level, felt at the organism level",{a:"middle",fill:"var(--ox)",w:600}));
+    s+=C(["Injected insulin reaches muscle","Insulin activates its receptor","Signaling inside the cell increases","More GLUT4 reaches the membrane","↑ Glucose uptake","↓ Blood glucose"],[0,1,1,2,2,2]); }
+  return s; }
+
+function drawTry(cond, run){
+  const C = {
+    normal:{ items:["↑ Blood glucose after a meal","Beta cells release insulin","Insulin binds its receptor","GLUT4 vesicles move to the surface","GLUT4 into the membrane","↑ Glucose uptake","Blood glucose back toward normal"], strike:[], to:.5, note:"back to normal"},
+    none:{ items:["↑ Blood glucose after a meal","Beta cells destroyed: no insulin","No insulin binds the receptor","GLUT4 vesicles stay inside","Few GLUT4 in the membrane","Little glucose uptake","Blood glucose stays high"], strike:[2,3,4,5], to:.85, note:"stays high"},
+    injected:{ items:["↑ Blood glucose after a meal","No insulin from beta cells","Injected insulin binds the receptor","GLUT4 vesicles move to the surface","GLUT4 into the membrane","↑ Glucose uptake","Blood glucose back toward normal"], strike:[1], to:.5, note:"back to normal"}}[cond];
+  let s=eyebrow(40,72,"Try it · change the insulin")+T(40,104,{normal:"Normal insulin",none:"No insulin (type 1 diabetes)",injected:"Insulin injected"}[cond],{size:20,w:600});
+  const y=300, on=cond!=="none";
+  s+=memPanel(40,640,y,150,640, on? [[110,190],[360,404],[500,544]] : [[110,190]]);
+  s+=insR(150,y,{on}); if(on) s+=insulin(150,y-64);
+  [[300,190],[420,230],[540,180],[600,240],[470,170]].forEach(([x,yy])=>{ s+=glc(x,yy); });
+  if(on){ s+=glut4(382,y+48,1.45)+glut4(522,y+48,1.45)+glcFlow([382,522],y-60,y+200); }
+  else { s+=vesAt(380,y+250)+vesAt(520,y+270)+lab(330,620,"GLUT4 stays inside in vesicles",{size:16,fill:"var(--mute)"}); }
+  if(cond==="injected") s+=syringe(420,110,.6);
+  s+=gauge(720,190,.85,C.to,{note:C.note,begin:.6});
+  s+=chain(C.items,7,{strike:C.strike,allOn:true,stagger:true,x:930,y:100,gap:84,h:50});
+  return s; }
+
+function drawExt(v, st){ let s="";
+  switch(v.s){
+  case "emergentF":
+    s+=eyebrow(80,96,"Emergent properties")+at(0,lab(640,170,"At each level, something new appears.",{a:"middle",size:22,w:600}));
+    s+=at(1,neuron(200,380,.75)+lab(320,520,"One neuron can't think.",{a:"middle",size:17}));
+    if(R>=1||!LIVE){ let net=""; const P=[]; for(let i=0;i<16;i++) P.push([690+((i*137)%430), 235+((i*89)%255)]);
+      P.forEach((p,i)=>{ const q=P[(i*5+3)%16]; net+=`<path d="M${p[0]} ${p[1]} Q${(p[0]+q[0])/2+20} ${(p[1]+q[1])/2-20} ${q[0]} ${q[1]}" fill="none" stroke="#B9B2A5" stroke-width="2"/>`; });
+      P.forEach((p,i)=>{ net+=`<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="url(#g-cell)" stroke="#8A8278"/><circle cx="${p[0]}" cy="${p[1]}" r="12" fill="var(--ox)" opacity="0"><animate attributeName="opacity" values="0;.85;0" dur="2.2s" begin="${(i%8)*.25+.8}s" repeatCount="indefinite"/></circle>`; });
+      s+=at(1,net+lab(910,540,"Billions of them, wired together, can.",{a:"middle",size:17}),1.2); }
+    s+=at(2,lab(640,630,"Emergent property: a property of the whole that no single part has.",{a:"middle",fill:"var(--ox)",w:600,size:18}));
+    break;
+  }
+  return s; }
+
+const LSN = {"explain": {"prompt": "A patient with type 1 diabetes says she is always thirsty.", "tip": "Start at the cell. Finish at the whole person."}, "model": {"items": [["Beta cells destroyed", "cell"], ["\u2193 Insulin", "molecule"], ["\u2193 GLUT4 inserted in muscle membrane", "organelle + molecule"], ["\u2193 Glucose uptake by muscle", "tissue"], ["\u2191 Blood glucose", "organism"], ["Filtered glucose exceeds transport maximum \u2192 glucosuria", "organ"], ["Osmotic diuresis \u2192 \u2191 urine volume", "organ"], ["Water loss \u2192 \u2191 plasma osmolarity \u2192 thirst", "system + organism"]], "check": "Did you name where she feels it and where it starts?"}, "draw": {"p1": "Draw one insulin receptor in a magnified piece of muscle membrane. Zoom out step by step to the whole person. Label every level.", "p2": "Draw the ladder as a column of rungs. Place these five events on the right rung:", "bullets": ["insulin binding its receptor", "a GLUT4 vesicle moving", "a muscle taking up glucose", "kidneys spilling glucose into urine", "a person feeling thirsty"], "next": "Next: C002 Structure and function relationship"}, "check": {"v": {"s": "check"}, "q": "is GLUT4 a molecule or an organelle?", "buttons": [["m", "Molecule"], ["o", "Organelle"]], "correct": "m", "right": "GLUT4 is a protein, so it is a molecule. The vesicle that carries it is the organelle.", "wrong": "GLUT4 itself is a protein, a molecule. The vesicle carrying it is the organelle."}, "try": {"groups": [{"key": "cond", "label": "Insulin", "opts": [["normal", "Normal insulin"], ["none", "No insulin (type 1)"], ["injected", "Insulin injected"]]}]}}; const PREDICT = {"q": "A patient's beta cells are destroyed, so no insulin is released. At which level does the patient notice the problem, and at which level is the cause?", "opts": [["A", "Both at the organism level", false, "This names where the patient feels it but never reaches the cause."], ["B", "Noticed at the organism level, caused at the cell and molecule levels", true, "Thirst and frequent urination are whole-person symptoms. The cause is lost beta cells and no insulin binding its receptor: cell and molecule events."], ["C", "Noticed at the molecule level, caused at the organism level", false, "Backwards. A patient can't feel a missing receptor signal."], ["D", "Noticed at the tissue level, caused at the organ level", false, "Half true, since the pancreas is an organ. But the cause lives in its cells and the missing signal, and patients don't notice anything at the tissue level."]]};
+document.body.insertAdjacentHTML("afterbegin", '<svg aria-hidden="true" width="0" height="0" style="position:absolute">'+DEFS+'</svg>');
+
+const CASES = [{"tab": "Normal mechanism", "init": {"cond": "normal"}, "steps": [{"title": "After a meal, level by level", "walk": {"s": "mech"}, "texts": ["Organism: after a meal, glucose moves into the blood and blood glucose rises. You measure this in the whole person.", "Cell: beta cells in the pancreatic islets sense the rise and release insulin into the blood.", "Molecule: insulin binds its receptor on the skeletal muscle fiber. The receptor is a receptor-enzyme, and its enzyme part switches on.", "Organelle: signaling inside the cell moves vesicles that carry GLUT4 toward the cell surface.", "Molecule: the vesicles fuse with the membrane by exocytosis, so more GLUT4 sits in the membrane. No new transporters were made.", "Tissue: glucose moves into the muscle through GLUT4 by facilitated diffusion, down its gradient, with no ATP.", "Organism: blood glucose comes back toward normal. One meal ran through five levels."], "notes": [["Organism", "blood glucose rises after a meal"], ["Cell", "beta cells release insulin"], ["Molecule", "insulin binds its receptor (a receptor-enzyme)"], ["Organelle", "vesicles carry GLUT4 to the surface"], ["Exocytosis", "puts more GLUT4 into the membrane"], ["Facilitated diffusion", "glucose enters down its gradient, no ATP"], ["Integrative science", "one meal, five levels"]], "q": "GLUT4 itself is a protein. Which level is it?", "opts": [["Organelle", false, "The vesicle that carries GLUT4 is the organelle. GLUT4 itself is a protein."], ["Molecule", true, "Right. GLUT4 is a protein, so it's a molecule. The vesicle carrying it is the organelle."], ["Tissue", false, "A tissue is a group of cells. GLUT4 is one protein."]]}]}, {"tab": "Type 1 diabetes", "init": {"cond": "normal"}, "steps": [{"title": "Destroy the beta cells", "say": "In type 1 diabetes, the immune system destroys the beta cells. Press the button and watch the steps and the blood glucose.", "act": [["Destroy the beta cells", {"cond": "none"}]], "need": {"cond": "none"}, "note": ["Type 1 diabetes", "no insulin, so GLUT4 stays inside and blood glucose stays high"], "q": "Where does the patient notice the problem?", "opts": [["At the molecule level", false, "A patient can't feel a missing receptor signal."], ["At the organelle level", false, "Nobody can feel a vesicle that didn't move."], ["At the organism level", true, "Right. Thirst and frequent urination are whole-person symptoms."]]}, {"title": "Find the cause", "say": "Now look for where the problem starts.", "need": {"cond": "none"}, "q": "Where does the problem start?", "opts": [["Lost beta cells and no insulin signal (cell and molecule levels)", true, "Right. The cause is at the cell and molecule levels, even though she feels it as a whole person."], ["In the kidneys", false, "The kidneys spill glucose because blood glucose is high. They aren't the cause."], ["In the whole person", false, "That's where she feels it, not where it starts."]]}]}, {"tab": "Insulin injection", "init": {"cond": "none"}, "steps": [{"title": "Replace the missing signal", "say": "Give an insulin injection.", "act": [["Inject insulin", {"cond": "injected"}]], "need": {"cond": "injected"}, "note": ["Insulin injection", "works at the molecule level, felt at the organism level"], "q": "At what level does the injected insulin work?", "opts": [["The organ level", false, "The pancreas isn't repaired. The drug replaces the missing signal."], ["The molecule level", true, "Right. It binds the receptor, a molecular event. She feels better at the organism level."], ["The organism level", false, "That's where she feels better, not where the drug acts."]]}, {"title": "Why glucose comes down", "say": "Follow the steps on the right.", "need": {"cond": "injected"}, "q": "Why does blood glucose come down after the injection?", "opts": [["The insulin makes new GLUT4 transporters", false, "Insulin moves transporters the cell already has. It doesn't make new ones."], ["The kidneys filter out the extra glucose", false, "That's glucosuria, a sign of high glucose, not the fix."], ["More GLUT4 reaches the muscle membrane, so muscle takes up glucose", true, "Right. The same steps run again once the signal is back."]]}]}, {"tab": "Why she urinates often", "init": {"cond": "normal"}, "steps": [{"title": "Follow the glucose to the kidneys", "say": "The kidneys filter glucose, then carriers in the proximal tubule bring it back to the blood.", "show": {"s": "case", "k": 2}, "note": ["Transport maximum", "every carrier busy: extra glucose stays in the urine (glucosuria)"], "q": "Why does glucose end up in the urine?", "opts": [["The carriers are saturated, so the transport maximum is exceeded", true, "Right. Past the transport maximum, extra filtered glucose stays in the tubule."], ["The kidneys stop filtering", false, "Filtering continues. The problem is getting it back out."], ["Insulin makes the kidneys release glucose", false, "Insulin is missing here, and it doesn't act on these carriers."]]}, {"title": "Why so much urine", "say": "Glucose left in the tubule changes what water does.", "show": {"s": "case", "k": 2}, "note": ["Osmotic diuresis", "glucose holds water in the tubule, so urine volume rises (polyuria)"], "q": "Why does she make so much urine?", "opts": [["She drinks more water first", false, "Thirst comes after the water loss, not before."], ["Glucose holds water in the tubule (osmotic diuresis)", true, "Right. Water stays with the glucose, so urine volume rises. That's polyuria."], ["The bladder shrinks", false, "The bladder isn't involved. The extra water comes from the tubule."]]}]}, {"tab": "Why she is thirsty", "init": {"cond": "normal"}, "steps": [{"title": "Water loss and thirst", "say": "Losing that much water changes the blood.", "show": {"s": "case", "k": 3}, "note": ["Polydipsia", "water loss raises plasma osmolarity; hypothalamic osmoreceptors trigger thirst"], "q": "What makes her thirsty?", "opts": [["Low blood glucose", false, "Her blood glucose is high."], ["Hunger signals from the stomach", false, "This is about water, not food."], ["Higher plasma osmolarity, detected by osmoreceptors in the hypothalamus", true, "Right. Water loss concentrates the blood, and the hypothalamus triggers thirst."]]}]}], TRY = "try", HIDE_BELOW = null, EXPLORE = [{"key": "cond", "label": "Insulin", "opts": [["normal", "Normal insulin"], ["none", "No insulin (type 1 diabetes)"], ["injected", "Insulin injected"]]}], SHEET = ["Define physiology in your own words.", "List the levels of organization from atom to organism.", "What is the difference between a teleological answer and a mechanistic answer? Give one example of each.", "After a meal, name the level for each event: insulin binds its receptor, a GLUT4 vesicle moves, muscle takes up glucose.", "A patient with type 1 diabetes is always thirsty. Where does she feel it, and where does it start?"], COMP = "C001", DRAW = [{"t": "Drawing 1", "p": "Insulin after a meal, level by level. A person, one muscle cell, an insulin receptor, a GLUT4 vesicle and glucose moving in. Label the level of each.", "check": ["Did you show the meal raising blood glucose (organism)?", "Did you show **beta cells** in the pancreatic islets releasing **insulin**?", "Did you show insulin binding its **receptor** on the muscle cell membrane (molecule)?", "Did you show a **GLUT4 vesicle** (organelle) moving to the membrane and fusing by **exocytosis**?", "Did you show glucose entering through GLUT4 by **facilitated diffusion**, with no ATP spent?"]}, {"t": "Drawing 2", "p": "Type 1 diabetes from cause to symptoms. Start with the beta cells and end with thirst.", "check": ["Did you show the immune system destroying the **beta cells**?", "Did you show **no insulin**, so GLUT4 stays inside the cell?", "Did you show blood glucose staying **high**?", "Did you show filtered glucose passing the kidney's **transport maximum** and spilling into urine?", "Did you show glucose pulling water into the urine (**osmotic diuresis**)?", "Did you show water loss leading to **thirst** (polydipsia)?"]}];
+const TABS = CASES.map(c=>c.tab).concat(["Change the variables","Note sheet"]);
+let ti = 0, si = 0, wn = 1, answered = false, st = {...(CASES[0].init||{})}, notes = [], done = new Set();
+const $ = id => document.getElementById(id);
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(COMP+":"+k)); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(COMP+":"+k, JSON.stringify(v)); }catch(e){} } };
+notes = store.get("notes") || []; (store.get("done")||[]).forEach(x=>done.add(x));
+function walkFX(svg){
+  const rects=[...svg.querySelectorAll('rect[x="930"][width="310"]')]; const r=rects[rects.length-1];
+  const lines=[...svg.querySelectorAll('line[marker-end="url(#ah)"]')].filter(l=>l.getAttribute('x1')==="1085" && l.getAttribute('x2')==="1085");
+  let add="";
+  if (r){ const x=+r.getAttribute('x'), y=+r.getAttribute('y'), h=+r.getAttribute('height'); r.setAttribute('stroke','#7A2A2A'); r.setAttribute('stroke-width','2');
+    add+=`<rect x="${x-5}" y="${y-5}" width="320" height="${h+10}" rx="8" fill="none" stroke="#B8924A" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;.9;0" dur="1.6s" begin=".4s" repeatCount="2"/></rect>`; }
+  if (lines.length){ const l=lines[lines.length-1], d=`M${l.getAttribute('x1')} ${l.getAttribute('y1')} V${l.getAttribute('y2')}`;
+    add+=`<path d="${d}" fill="none" stroke="#7A2A2A" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" from="100" to="0" dur=".7s" fill="freeze"/></path><circle r="6" fill="#7A2A2A" stroke="#fff" stroke-width="2"><animateMotion dur="1.2s" begin=".3s" repeatCount="indefinite" path="${d}"/></circle>`; }
+  if (add) svg.insertAdjacentHTML("beforeend", add); }
+
+const S_ = () => CASES[ti].steps[si];
+function figure(){
+  if (ti >= CASES.length){ if (ti===CASES.length) $("fig").innerHTML = (typeof customFig==="function" && customFig(null, st, true, true)) || draw({s:TRY},{state:st}); return; }
+  const S = S_();
+  const c = (typeof customFig==="function") ? customFig(S, st, answered, false) : null;
+  if (c){ $("fig").innerHTML = c; return; }
+  if (S.walk){ $("fig").innerHTML = draw({...S.walk, n: wn}, {}); walkFX($("fig").querySelector("svg")); return; }
+  if (S.show){ $("fig").innerHTML = draw(S.show, {}); return; }
+  let s = draw({s: TRY}, {state: st});
+  if (!answered && HIDE_BELOW) s = s.replace(/<text x="[\d.]+" y="([\d.]+)"[^>]*>[^<]*<\/text>/g, (m,y)=> (+y>=HIDE_BELOW ? "" : m));
+  $("fig").innerHTML = s;
+}
+function met(){ const S=S_(); if (S.walk) return wn>=S.texts.length; const n=S.need||{}; return Object.keys(n).every(k=>st[k]===n[k]); }
+function addNote(n){ if (!n || notes.some(x=>x[0]===n[0])) return; notes.push(n); store.set("notes",notes); drawNotes(n[0]); }
+function drawNotes(fresh){ $("notes").innerHTML = notes.length ? notes.map(n=>`<div class="note${n[0]===fresh?' new':''}"><b>${n[0]}</b><span>${n[1]}</span></div>`).join("") : '<p class="empty">Your notes appear here as you go.</p>'; }
+function tabs(){
+  $("tabs").innerHTML = TABS.map((t,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===ti}" aria-controls="panel" tabindex="${i===ti?0:-1}" class="tab${i===ti?' on':''}">${done.has(i)?'<span class="ck" aria-label="done">✓</span> ':''}${t}</button>`).join("");
+  $("tabs").querySelectorAll(".tab").forEach((b,i)=>{ b.onclick=()=>openTab(i); b.onkeydown=e=>{ if(e.key==="ArrowRight"){ openTab((i+1)%TABS.length); $("tab"+((i+1)%TABS.length)).focus(); } if(e.key==="ArrowLeft"){ const j=(i-1+TABS.length)%TABS.length; openTab(j); $("tab"+j).focus(); } }; }); }
+function openTab(i){ ti=i; si=0; wn=1; answered=false; st = i<CASES.length ? {...(CASES[i].init||{})} : (i===CASES.length ? {...(CASES[0].init||{})} : st);
+  const sheet = i===TABS.length-1; $("work-area").hidden = sheet; $("sheet").hidden = !sheet;
+  tabs(); if (sheet) drawSheet(); else { figure(); render(); } }
+function render(){
+  if (ti===CASES.length) return renderExplore();
+  const C = CASES[ti], S = S_();
+  $("stepNo").textContent = `${C.tab} · step ${si+1} of ${C.steps.length}`;
+  $("barFill").style.width = (100*(si + (S.walk ? (wn-1)/S.texts.length : (answered?1:0)))/C.steps.length) + "%";
+  $("title").textContent = S.title;
+  if (S.walk){ $("say").innerHTML = `<b>Part ${wn} of ${S.texts.length}.</b> ${S.texts[wn-1]}`; for (let i=0;i<wn;i++) addNote(S.notes[i]); } else $("say").textContent = S.say||"";
+  $("acts").innerHTML = S.walk ? (wn<S.texts.length ? `<button class="primary" id="wnext">Next part →</button>` : "") + (wn>1 ? ` <button id="wprev">← Previous part</button>` : "")
+                               : (S.act||[]).map((a,i)=>`<button class="primary" data-a="${i}">${a[0]}</button>`).join("");
+  if (S.walk){ const a=$("wnext"), b=$("wprev"); if(a) a.onclick=()=>{ wn++; figure(); render(); const x=$("wnext")||$("q"); if(x) x.focus(); }; if(b) b.onclick=()=>{ wn--; figure(); render(); }; }
+  else $("acts").querySelectorAll("button").forEach(b=>b.onclick=()=>{ Object.assign(st, S.act[+b.dataset.a][1]); figure(); render(); setTimeout(()=>{ const q=$("q"); if(q) q.focus(); },50); });
+  let html = "";
+  if (S.q && met()) html += `<div class="ask"><span class="askl">Your answer</span><p class="q" id="q" tabindex="-1">${S.q}</p><div class="opts" role="group" aria-label="Answer choices">` + S.opts.map((o,i)=>`<button class="opt" data-o="${i}">${o[0]}</button>`).join("") + `</div><p class="fb" id="fb" aria-live="polite"></p></div>`;
+  if (S.check) html += `<ul class="checks">` + S.check.map((c,i)=>`<li><label><input type="checkbox" data-c="${i}"> ${c}</label></li>`).join("") + `</ul>`;
+  $("work").innerHTML = html;
+  $("work").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ const o=S.opts[+b.dataset.o];
+    $("work").querySelectorAll(".opt").forEach(x=>x.classList.remove("right","wrong")); b.classList.add(o[1]?"right":"wrong");
+    $("fb").textContent = o[2]; $("fb").className = "fb " + (o[1]?"ok":"no");
+    if (o[1]){ answered = true; addNote(S.note); if (!S.walk) figure(); $("barFill").style.width=(100*(si+1)/C.steps.length)+"%"; $("next").disabled=false; $("next").focus(); } });
+  if (S.check) $("work").querySelectorAll("input").forEach(c=>c.onchange=()=>{ const all=[...$("work").querySelectorAll("input")].every(x=>x.checked); $("next").disabled=!all; });
+  const last = si===C.steps.length-1;
+  $("next").disabled = !answered && !(S.info); $("next").textContent = last ? (ti<CASES.length-1 ? "Next case →" : "Change the variables →") : "Next step →"; $("back").disabled = si===0;
+  $("reset").hidden = false;
+}
+function renderExplore(){
+  $("stepNo").textContent = "Your turn"; $("barFill").style.width = "100%"; $("title").textContent = "Change anything";
+  $("say").textContent = "Mix and match the settings. Watch the figure, then explain to yourself what happened and why.";
+  $("acts").innerHTML = ""; $("back").disabled = true; $("next").textContent = "Note sheet →"; $("next").disabled = false; $("reset").hidden = false;
+  $("work").innerHTML = EXPLORE.map(g=>`<div class="grp" role="group" aria-label="${g.label}"><span class="gl">${g.label}</span>${g.opts.map(o=>`<button class="tg" data-k="${g.key}" data-v="${o[0]}" aria-pressed="${(st[g.key]||g.opts[0][0])===o[0]}">${o[1]}</button>`).join("")}</div>`).join("");
+  $("work").querySelectorAll(".tg").forEach(b=>b.onclick=()=>{ st[b.dataset.k]=b.dataset.v; figure(); renderExplore(); });
+}
+function md(t){ return t.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"); }
+function finalFig(c){ // the figure each case ends on, for the packet
+  const steps=c.steps, S=steps[steps.length-1]; let state={...(c.init||{})};
+  steps.forEach(x=>{ if(x.need) Object.assign(state,x.need); else if(x.act&&x.act.length===1) Object.assign(state,x.act[0][1]); });
+  if (S.walk) return (typeof customFig==="function" && S.walk.s==="cool") ? draw({s:"cool", n:S.texts.length},{}) : draw({...S.walk, n:S.texts.length},{});
+  if (S.show) return draw(S.show,{});
+  const cf = (typeof customFig==="function") ? customFig(S, state, true, false) : null;
+  let s = cf || draw({s:TRY},{state});
+  if (HIDE_BELOW) s = s.replace(/<text x="[\d.]+" y="([\d.]+)"[^>]*>[^<]*<\/text>/g,(m,y)=>(+y>=HIDE_BELOW?"":m));
+  return s; }
+function drawSheet(){
+  const saved = store.get("pk") || {}; let n=0, k=0;
+  const inp = (lab, tall) => { const id="p"+(k++), v=(saved[id]||"").replace(/"/g,"&quot;");
+    const long = lab.length>26;
+    return `<div class="ln${long?" long":""}"><label for="${id}">${lab}</label><input id="${id}" value="${v}">${tall?`<input id="${id}b" aria-label="${lab} (continued)" value="${(saved[id+"b"]||"").replace(/"/g,"&quot;")}">`:""}</div>`; };
+  const secs = CASES.map((c,ci)=>{
+    let boxes="";
+    c.steps.forEach(S=>{
+      if (S.walk){ S.notes.forEach(nt=>{ n++; boxes+=`<div class="pbox"><div class="bh"><span class="bn">${n}</span><span>${nt[0]}</span></div>${inp("What happens here?")}${inp("Why does it matter?",true)}</div>`; });
+        if (S.q){ n++; boxes+=`<div class="pbox"><div class="bh"><span class="bn">${n}</span><span>Check yourself</span></div>${inp(S.q)}${inp("Why?",true)}</div>`; } }
+      else { n++; boxes+=`<div class="pbox"><div class="bh"><span class="bn">${n}</span><span>${S.title}</span></div>${S.act?inp("What did you change?"):""}${S.q?inp(S.q):inp("What happened?")}${inp("Why?",true)}</div>`; } });
+    const nid="pn"+ci;
+    return `<section class="psec"><h3>${ci===0?"The normal mechanism":"Case "+ci} · ${c.tab}</h3><figure class="pfig">${finalFig(c)}</figure><div class="pboxes">${boxes}</div>
+      <div class="pnotes"><label for="${nid}">My notes</label><textarea id="${nid}" rows="3">${(saved[nid]||"").replace(/</g,"&lt;")}</textarea></div></section>`; }).join("");
+  const put = SHEET.map((q,i)=>{ const id="pq"+i; return `<div class="pq"><label for="${id}"><b>${i+1}.</b> ${q}</label><textarea id="${id}" rows="3">${(saved[id]||"").replace(/</g,"&lt;")}</textarea></div>`; }).join("");
+  const draws = DRAW.map(d=>`<div class="pdraw"><b>${d.t}</b><div>${d.p}</div></div>`).join("");
+  const checks = DRAW.map(d=>`<div class="pbox"><b>${d.t}</b>${d.check.map(c=>`<div class="pck"><span aria-hidden="true">☐</span><span>${md(c)}</span></div>`).join("")}</div>`).join("");
+  $("sheet").innerHTML = `<div class="ptool"><button class="primary" id="printBtn" type="button">Print this packet</button></div>
+   <div class="packet"><div class="ptop"><div><p class="peb">BIO 005 · Guided practice note packet · ${COMP}</p><h2>${document.title.split(" · ")[0].replace(/^C\d+\s/,"")}</h2></div><div class="pname">Name ____________________</div></div>
+   <div class="phow"><b>How to use this packet.</b><ol><li>Print it, or type in it here. What you type saves on this device.</li><li>Each section matches a tab of the guided practice. The numbers follow the steps in order.</li><li>Fill each line in your own words, then draw from memory at the end. Finish it before class.</li></ol></div>
+   ${secs}
+   <section class="psec"><h3>Put it together</h3><div class="pqs">${put}</div></section>
+   <section class="psec"><h3>Draw it from memory</h3><p class="phow">Close the guided practice. Two drawings, two minutes each, then check them in a second color.</p>${draws}
+     <h3 style="margin-top:14px">Check your drawings</h3><p class="phow">Tick each box only if it is in your drawing <b>and</b> in the right place.</p><div class="pboxes">${checks}</div></section>
+   <p class="pfoot">Dr. Sharilyn Rennie · BIO 005 Human Physiology · Spring 2027 · Competency ${COMP}</p></div>`;
+  $("sheet").querySelectorAll("input,textarea").forEach(t=>t.oninput=()=>{ const s=store.get("pk")||{}; s[t.id]=t.value; store.set("pk",s); });
+  $("printBtn").onclick=()=>window.print();
+}
+$("next").onclick = () => {
+  if (ti===CASES.length){ openTab(TABS.length-1); return; }
+  const C = CASES[ti];
+  if (si < C.steps.length-1){ si++; answered=false; wn=1; render(); figure(); $("title").focus(); }
+  else { done.add(ti); store.set("done",[...done]); openTab(ti+1); $("title").focus(); } };
+$("back").onclick = () => { if (si>0){ si--; answered=true; const S=S_(); wn=S.walk? S.texts.length : 1; render(); figure(); } };
+$("reset").onclick = () => { st = {...((CASES[ti]||CASES[0]).init||{})}; if (ti<CASES.length){ si=0; wn=1; answered=false; } figure(); render(); };
+drawNotes(); openTab(0);
+
+</script><script>(function(){var id=(new URLSearchParams(location.search)).get('id')||document.title;function s(){var h=document.documentElement.scrollHeight;parent.postMessage({type:'setHeight',id:id,height:h},'*')}window.addEventListener('load',s);window.addEventListener('resize',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body)})();</script></body></html>

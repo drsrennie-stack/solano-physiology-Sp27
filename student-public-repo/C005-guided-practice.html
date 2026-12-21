@@ -1,0 +1,829 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C005 Negative and positive feedback · guided practice</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--ink:#2A2A2D;--ox:#7B2D26;--ox-h:#5F221D;--gold:#B8924A;--mute:#6E6E74;--line:#DCDCDF;--tint:#F2F2F3;--paper:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#FAFAFA;color:var(--ink);font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:17px;line-height:1.5;font-style:normal}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:9}.skip:focus{left:8px}
+header{padding:18px 28px 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.eb{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ox)}
+h1{font-size:22px;font-weight:600;line-height:1.25;margin-top:2px}
+.sub{font-size:15px;color:var(--mute)}
+.stagewrap{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
+.stagewrap svg{display:block;width:100%;height:auto;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+.stagewrap.dark{--ink:#ECECEE;--ox:#E08C78;--gold:#D6B477;--mute:#A6A6AC;--line:#45454B;--tint:#2C2C31;--paper:#1E1E22}
+.fi{opacity:0;animation:fi .55s ease forwards}@keyframes fi{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fi{animation:none;opacity:1}}
+button,select{font:600 14px 'Plus Jakarta Sans',Arial,sans-serif;border-radius:3px;padding:9px 16px;cursor:pointer;border:1px solid var(--ink);background:#fff;color:var(--ink);transition:transform 200ms ease,box-shadow 200ms ease}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.10)}
+button.primary{background:var(--ox);border-color:var(--ox);color:#fff}button.primary:hover{background:var(--ox-h)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tog{font-size:15px;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+
+[hidden]{display:none!important}
+.tabs{display:flex;gap:4px;padding:0 24px;flex-wrap:wrap;align-items:flex-end}
+.tab{border:1px solid #CDBFA6;border-bottom:none;background:#EFE6D6;color:#3E3326;font-weight:600;font-size:14px;padding:9px 16px 8px;border-radius:6px 6px 0 0;box-shadow:none}
+.tab:hover{transform:none;box-shadow:none;background:#F5EEE2}
+.tab.on{background:#fff;border-color:var(--line);color:var(--ox);position:relative;top:1px}
+.ck{color:var(--ox)}
+.folder{border-top:1px solid var(--line);padding-top:16px}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:20px;padding:0 24px 28px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.coach{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:18px 20px;position:sticky;top:12px;display:flex;flex-direction:column;gap:12px}
+.stepno{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.bar{height:6px;background:#ECE9E4;overflow:hidden} .bar span{display:block;height:100%;width:0;background:var(--ox);transition:width .5s ease}
+.coach h2{font-size:22px;font-weight:600;outline:none} .say{font-size:17px;line-height:1.55} .say b{color:var(--ox);font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.ask{border:2px solid var(--ink);border-radius:6px;padding:14px 16px 12px;margin-top:6px;background:#fff}
+.askl{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ox);font-weight:600;margin-bottom:4px}
+.q{font-size:18px;font-weight:600;outline:none;margin:0 0 10px}
+.opts{display:flex;flex-direction:column;gap:8px} .opt{text-align:left;font-weight:400;font-size:16px;padding:11px 14px}
+.opt.right{border:2px solid var(--ink);background:#EDF1F3;font-weight:600} .opt.wrong{border-color:var(--line);color:var(--mute)}
+.fb{font-size:15px;min-height:22px;margin:10px 0 0} .fb.ok{color:var(--ink);font-weight:600} .fb.no{color:var(--ox)}
+.checks{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:16px} .checks input{width:18px;height:18px;accent-color:var(--ox);margin-right:6px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px} .gl{font-size:14px;font-weight:600;color:var(--mute);min-width:100%}
+.tg{font-weight:400;font-size:15px;padding:8px 12px} .tg[aria-pressed=true]{background:var(--ink);color:#fff}
+.nav{display:flex;gap:8px;justify-content:space-between;margin-top:6px}
+.linkbtn{border:none;background:none;text-decoration:underline;color:var(--mute);font-weight:600;padding:6px} .linkbtn:hover{transform:none;box-shadow:none}
+.board{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:14px 18px}
+.board h2{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+#notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.note{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.10);padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.note b{color:var(--ox);font-weight:600}
+.note.new{animation:pop .5s ease} @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.empty{font-size:15px;color:var(--mute)}
+#sheet{padding:0 24px 28px}
+.ptool{max-width:860px;margin:0 auto 12px}
+.packet{max-width:860px;margin:0 auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.10);padding:28px 32px;color:#111;font-size:14px;line-height:1.45}
+.ptop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid #111;padding-bottom:8px;margin-bottom:14px}
+.peb{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 2px;color:#333}
+.packet h2{font-size:26px;line-height:1.1;font-weight:800;margin:0} .pname{font-size:13px;white-space:nowrap}
+.phow{margin:0 0 16px;font-size:13.5px} .phow ol{margin:6px 0 0;padding-left:20px}
+.psec{margin:0 0 22px}
+.packet h3{font-size:17px;margin:0 0 8px;font-weight:800;border-bottom:1px solid #999;padding-bottom:4px;letter-spacing:0;text-transform:none;color:#111}
+.pfig{margin:0 0 10px;text-align:center} .pfig svg{width:100%;max-width:640px;height:auto;filter:grayscale(1) contrast(1.05);border:1px solid #ddd}
+.pboxes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pbox{border:1px solid #777;padding:6px 8px 6px;break-inside:avoid}
+.bh{display:flex;gap:8px;align-items:baseline;font-weight:800}
+.bn{border:1.5px solid #111;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.ln{display:flex;flex-wrap:wrap;gap:0 6px;align-items:flex-end;font-size:12.5px;margin-top:7px}
+.ln label{white-space:nowrap;font-weight:700} .ln.long label{white-space:normal;width:100%}
+.ln input{flex:1;min-width:120px;border:none;border-bottom:1px solid #999;font:13px 'Plus Jakarta Sans',Arial,sans-serif;padding:2px 2px 1px;background:transparent}
+.ln input + input{flex-basis:100%;margin-top:8px}
+.ln input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.pnotes{border:1px solid #777;padding:6px 8px;margin-top:8px;break-inside:avoid} .pnotes label{font-size:12.5px;font-weight:700;display:block}
+.pnotes textarea,.pq textarea{width:100%;border:none;font:13px 'Plus Jakarta Sans',Arial,sans-serif;resize:vertical;min-height:70px;background:transparent}
+.pq{border:1px solid #777;padding:6px 8px;margin-bottom:8px;break-inside:avoid} .pq label{font-size:13px;display:block}
+.pdraw{border:1px solid #777;padding:6px 8px;min-height:300px;margin-top:8px;break-inside:avoid} .pdraw div{font-size:12.5px}
+.pck{display:flex;gap:6px;font-size:12.5px;margin-top:5px} .pck span:first-child{font-size:15px;line-height:1}
+.pfoot{font-size:12px;margin-top:20px}
+@media (max-width:640px){.pboxes{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.note.new{animation:none} .bar span{transition:none}}
+@media print{ header,.tabs,#work-area,.ptool,.skip{display:none!important} #sheet{display:block!important;padding:0} .folder{border:none;padding:0}
+  .packet{box-shadow:none;padding:0;max-width:none} body{background:#fff;color:#000} *{color:#000!important} @page{margin:12mm}
+  .pfig svg{border:none} .pfig svg *{animation:none!important} }
+</style></head><body>
+<a class="skip" href="#panel">Skip to the practice</a>
+<header><div><div class="eb">BIO 005 Human Physiology · L01 Homeostasis and feedback</div><h1>C005 Negative and positive feedback</h1><p class="sub">Walk through the normal mechanism, then each case. Change the variables, and fill in your note sheet before class.</p></div></header>
+<div class="tabs" id="tabs" role="tablist" aria-label="Sections"></div>
+<div class="folder" id="panel" role="tabpanel">
+<main id="work-area">
+ <div class="left"><div class="stagewrap" id="fig" role="img" aria-label="Negative and positive feedback mechanisms"></div>
+  <section class="board" aria-label="Your notes"><h2>Your notes</h2><div id="notes" aria-live="polite"></div></section></div>
+ <section class="coach" id="coach" aria-label="Guide">
+  <div class="stepno" id="stepNo"></div><div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+  <h2 id="title" tabindex="-1"></h2><p class="say" id="say"></p>
+  <div class="acts" id="acts"></div><div id="work"></div>
+  <div class="nav"><button id="back">← Back</button><button class="linkbtn" id="reset" type="button">Reset</button><button class="primary" id="next" disabled>Next step →</button></div>
+ </section>
+</main>
+<div id="sheet" hidden></div>
+</div>
+<script>
+/* BIO 005 mechanism engine: draws each visual state as an animated SVG. Shared by the student slides and the recording studio. */
+const LEVELS = ["Atoms","Molecules","Cells","Tissues","Organs","Organ systems","Organism","Population","Ecosystem","Biosphere"];
+const EXAMPLES = ["C, H, O, N","glucose, insulin, GLUT4","a muscle fiber","muscle tissue","the pancreas","endocrine system","you","",""," "];
+const LV = {organism:6, cell:2, molecule:1, organelle:"org", tissue:3, organ:4, system:5};
+const MECH = [
+  ["↑ Blood glucose after a meal","organism"],
+  ["Beta cells release insulin","cell"],
+  ["Insulin binds its receptor-enzyme","molecule"],
+  ["GLUT4 vesicles move to the surface","organelle"],
+  ["Exocytosis: GLUT4 into the membrane","molecule"],
+  ["Glucose enters by facilitated diffusion","tissue"],
+  ["Blood glucose back toward baseline","organism"]];
+var esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- small drawing helpers ---------- */
+const FS = z => z<=11 ? 15 : z<=13 ? 16 : z<=15 ? 17 : z;  /* minimum readable sizes */
+function T(x,y,s,o={}){ const sz=FS(o.size||16), w=o.w||400, f=o.fill||"var(--ink)", a=o.anchor||"start";
+  return `<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${f}" text-anchor="${a}"${o.ls?` letter-spacing="${o.ls}"`:""}>${esc(s)}</text>`; }
+function TW(x,y,s,max,o={}){ // wrapped text
+  const words=String(s).split(" "), lines=[]; let cur="";
+  const per = Math.floor(max/(FS(o.size||16)*0.53));
+  words.forEach(w=>{ if((cur+" "+w).trim().length>per){ lines.push(cur.trim()); cur=w; } else cur+=" "+w; }); if(cur.trim()) lines.push(cur.trim());
+  const lh=FS(o.size||16)*1.35; return lines.map((l,i)=>T(x,y+i*lh,l,o)).join(""); }
+const F = (d, inner) => `<g class="fi" style="animation-delay:${d}s">${inner}</g>`;
+function eyebrow(x,y,s){ return T(x,y,s.toUpperCase(),{size:12,w:600,fill:"var(--ox)",ls:"2.4"}); }
+function rule(x,y,w){ return `<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" stroke="var(--gold)" stroke-width="1.5"/>`; }
+function card(x,y,w,h,o={}){ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${o.fill||"var(--paper)"}" stroke="${o.stroke||"var(--line)"}" stroke-width="${o.sw||1}" filter="url(#sh)"/>`; }
+function arrowD(x1,y1,x2,y2,c="var(--mute)"){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.6" marker-end="url(#ah)"/>`; }
+function hex(x,y,r=9,fill="var(--gold)"){ let p=""; for(let i=0;i<6;i++){const a=Math.PI/3*i; p+=`${(x+r*Math.cos(a)).toFixed(1)},${(y+r*Math.sin(a)).toFixed(1)} `;} return `<polygon points="${p}" fill="${fill}" stroke="var(--ink)" stroke-width=".8"/>`; }
+function ins(x,y,s=8){ return `<rect x="${x-s}" y="${y-s}" width="${2*s}" height="${2*s}" rx="2" transform="rotate(45 ${x} ${y})" fill="var(--ox)"/>`; }
+
+const DEFS = `<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker>
+<marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ox)"/></marker>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity=".10"/></filter>
+<filter id="fsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".18"/></filter>
+<radialGradient id="g-head" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#E6E2DA"/><stop offset="1" stop-color="#B9B2A5"/></radialGradient>
+<linearGradient id="g-ecf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8F7F4"/><stop offset="1" stop-color="#EFEDE8"/></linearGradient>
+<linearGradient id="g-cyt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1EEEA"/><stop offset="1" stop-color="#E7E3DC"/></linearGradient>
+<linearGradient id="g-alpha" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E1D1D"/><stop offset=".45" stop-color="#9A4040"/><stop offset="1" stop-color="#5E1D1D"/></linearGradient>
+<linearGradient id="g-beta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A2A2A"/><stop offset=".5" stop-color="#5A5A5A"/><stop offset="1" stop-color="#2A2A2A"/></linearGradient>
+<radialGradient id="g-kin" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F3E3BF"/><stop offset=".6" stop-color="#C9A45E"/><stop offset="1" stop-color="#8E6C2C"/></radialGradient>
+<radialGradient id="g-gold" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F6E6C4"/><stop offset=".6" stop-color="#C79A4C"/><stop offset="1" stop-color="#7E5A22"/></radialGradient>
+<linearGradient id="g-glut" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E6C2C"/><stop offset=".4" stop-color="#E2C17E"/><stop offset="1" stop-color="#8E6C2C"/></linearGradient>
+<radialGradient id="g-ves" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#F3F0EA"/><stop offset="1" stop-color="#DCD6CB"/></radialGradient>
+<radialGradient id="g-glc" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF4DA"/><stop offset="1" stop-color="#D6B26A"/></radialGradient>
+<radialGradient id="g-cell" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F1EDE6"/><stop offset="1" stop-color="#D9D2C6"/></radialGradient>
+<radialGradient id="g-nuc" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#8A6A6A"/><stop offset="1" stop-color="#4A2A2A"/></radialGradient>
+<radialGradient id="g-rbcF" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#A85A52"/><stop offset=".55" stop-color="#8E3B3B"/><stop offset=".85" stop-color="#7A2A2A"/><stop offset="1" stop-color="#5A1A1A"/></radialGradient>
+<radialGradient id="g-heart" cx="42%" cy="40%" r="70%"><stop offset="0" stop-color="#A65B50"/><stop offset=".55" stop-color="#7E3330"/><stop offset="1" stop-color="#4E1A18"/></radialGradient>
+<linearGradient id="g-vein" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4F5862"/><stop offset=".5" stop-color="#7C8691"/><stop offset="1" stop-color="#4F5862"/></linearGradient>
+<linearGradient id="g-art" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6B2626"/><stop offset=".5" stop-color="#A24A42"/><stop offset="1" stop-color="#6B2626"/></linearGradient>
+<radialGradient id="g-rbc" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#8E3B3B"/><stop offset=".55" stop-color="#7A2A2A"/><stop offset="1" stop-color="#5A1A1A"/></radialGradient>
+<linearGradient id="g-vessel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E1DA"/><stop offset=".5" stop-color="#F6F1EC"/><stop offset="1" stop-color="#E2D8CF"/></linearGradient>
+<linearGradient id="g-muscle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B2626"/><stop offset=".45" stop-color="#9A4A44"/><stop offset="1" stop-color="#5A1E1E"/></linearGradient>
+<linearGradient id="g-skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4DED5"/><stop offset=".5" stop-color="#F5F1EB"/><stop offset="1" stop-color="#DDD6CC"/></linearGradient>
+<linearGradient id="g-tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C79A4C"/><stop offset=".5" stop-color="#F0DDB2"/><stop offset="1" stop-color="#B8924A"/></linearGradient>
+<g id="pl"><path d="M-3 9 q-3 10 0 19 q3 10 0 20" fill="none" stroke="#B9B2A5" stroke-width="1.6"/><path d="M3 9 q3 10 0 19 q-3 10 0 20" fill="none" stroke="#B9B2A5" stroke-width="1.6"/><circle r="8" fill="url(#g-head)" stroke="#9E9686" stroke-width=".8"/></g>
+<g id="glucose"><polygon points="0,-11 9.5,-5.5 9.5,5.5 0,11 -9.5,5.5 -9.5,-5.5" fill="url(#g-glc)" stroke="#8E6C2C" stroke-width="1.3"/><circle cx="0" cy="-11" r="2" fill="#7A2A2A"/></g>
+<g id="rbc"><ellipse rx="17" ry="11" fill="url(#g-rbc)" stroke="#4A1515" stroke-width=".8"/><ellipse rx="8" ry="4.5" fill="#5A1A1A" opacity=".45"/></g>
+</defs>`;
+
+/* ---------- ladder ---------- */
+function ladder(active, o={}){
+  const x0=o.x||40, w=o.w||178, h=34, gap=o.gap||52, base=o.base||640, show=o.show??10, bodyOnly=o.bodyOnly!==false;
+  const Y = p => base - p*gap;
+  let s="";
+  for(let i=0;i<10;i++){
+    if(i>=show) break;
+    const y=Y(i + (i>=2? .6:0)), outside = bodyOnly && i>6;
+    const on = Array.isArray(active)? active.includes(i) : active===i;
+    const fill = on? "var(--ox)" : "var(--paper)", tf = on? "#fff" : outside? "var(--mute)" : "var(--ink)";
+    s += F(o.stagger? i*.08:0, `<rect x="${x0}" y="${y-h}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="${on?"var(--ox)":"var(--line)"}" ${outside?'stroke-dasharray="4 3"':""}/>`+
+      T(x0+14,y-12,LEVELS[i],{size:15,w:on?600:400,fill:tf}) + (o.examples? T(x0+w+18,y-12,EXAMPLES[i],{size:13,fill:"var(--mute)"}):""));
+  }
+  if(show>2){ const on = Array.isArray(active)? active.includes("org") : active==="org", y=Y(1)-h-5, hh=22;
+    s += F(o.stagger? .15:0, `<rect x="${x0+22}" y="${y-hh}" width="${w-22}" height="${hh}" rx="3" fill="${on?"var(--ox)":"var(--paper)"}" stroke="${on?"var(--ox)":"var(--mute)"}" stroke-dasharray="${on?"0":"3 3"}"/>`+
+      T(x0+32,y-7,"Organelles",{size:12,w:on?600:400,fill:on?"#fff":"var(--mute)"}) + (o.examples? T(x0+w+18,y-7,"GLUT4 vesicles",{size:12,fill:"var(--mute)"}):"")); }
+  return s;
+}
+
+/* ---------- chain panel ---------- */
+function chain(items, n, o={}){
+  const x=o.x||930, y0=o.y||118, w=o.w||310, h=o.h||46, gap=o.gap||64; let s = o.title? eyebrow(x,y0-26,o.title):"";
+  items.slice(0,n).forEach((it,i)=>{ const y=y0+i*gap, cur = (o.allOn? false : i===n-1), txt = Array.isArray(it)?it[0]:it, strike = o.strike&&o.strike.includes(i);
+    s += F(o.stagger? i*.35 : (cur? .1:0), `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="var(--paper)" stroke="${cur?"var(--ox)":"var(--line)"}" stroke-width="${cur?1.8:1}"/>`+
+      TW(x+12,y+(String(txt).length>36?19:28),txt,w-22,{size:14,w:cur?600:400,fill:strike?"var(--mute)":cur?"var(--ox)":"var(--ink)"})+
+      (strike?`<line x1="${x+10}" y1="${y+h/2}" x2="${x+w-10}" y2="${y+h/2}" stroke="var(--ox)" stroke-width="1.5"/>`:"")+
+      (i<n-1? arrowD(x+w/2,y+h+2,x+w/2,y+gap-3):"")); });
+  return s;
+}
+
+/* ---------- pieces ---------- */
+function gauge(x,y,from,to,o={}){ const H=300,W=54, lv=v=>y+H-v*H;
+  const dur=o.dur||2.2;
+  return `<g>${T(x+W/2,y-16,o.label||"Blood glucose",{size:13,w:600,anchor:"middle",fill:"var(--ink)"})}
+  <rect x="${x}" y="${y}" width="${W}" height="${H}" rx="4" fill="var(--paper)" stroke="var(--line)"/>
+  <rect x="${x}" y="${lv(.6)}" width="${W}" height="${.2*H}" fill="var(--tint)"/>
+  ${T(x+W+8,lv(.5)-4,"normal",{size:11,fill:"var(--mute)"})}${T(x+W+8,lv(.5)+14,"range",{size:11,fill:"var(--mute)"})}
+  <rect x="${x+12}" y="${lv(from)}" width="${W-24}" height="${from*H}" fill="var(--ox)" opacity=".85">
+   <animate attributeName="y" from="${lv(from)}" to="${lv(to)}" dur="${dur}s" begin="${o.begin||.4}s" fill="freeze"/>
+   <animate attributeName="height" from="${from*H}" to="${to*H}" dur="${dur}s" begin="${o.begin||.4}s" fill="freeze"/></rect>
+  ${o.note? F(dur+.5, T(x+W/2,y+H+24,o.note,{size:13,anchor:"middle",fill:"var(--ox)",w:600})):""}</g>`; }
+function membrane(y=330,x1=300,x2=880){ let heads=""; for(let x=x1+6;x<x2;x+=14){ heads+=`<circle cx="${x}" cy="${y}" r="5" fill="var(--paper)" stroke="var(--mute)" stroke-width="1"/><circle cx="${x}" cy="${y+40}" r="5" fill="var(--paper)" stroke="var(--mute)" stroke-width="1"/>`; }
+  return `<rect x="${x1}" y="${y+5}" width="${x2-x1}" height="30" fill="var(--tint)"/>${heads}`+T(x2,y-14,"Outside the cell (ECF)",{size:13,fill:"var(--mute)",anchor:"end"})+T(x2,y+66,"Inside the muscle fiber (cytosol)",{size:13,fill:"var(--mute)",anchor:"end"}); }
+function receptor(x,y,active){ return `<g><rect x="${x-22}" y="${y-58}" width="10" height="58" rx="3" fill="var(--ink)"/><rect x="${x+12}" y="${y-58}" width="10" height="58" rx="3" fill="var(--ink)"/>
+  <rect x="${x-12}" y="${y-30}" width="24" height="8" fill="var(--ink)"/><rect x="${x-6}" y="${y}" width="12" height="44" fill="var(--ink)"/>
+  <rect x="${x-26}" y="${y+46}" width="52" height="30" rx="4" fill="${active?"var(--ox)":"var(--paper)"}" stroke="var(--ink)">${active?`<animate attributeName="opacity" values="1;.55;1" dur="1.6s" repeatCount="indefinite"/>`:""}</rect></g>`; }
+function glut(x,y){ return `<rect x="${x-10}" y="${y}" width="8" height="40" rx="2" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/><rect x="${x+2}" y="${y}" width="8" height="40" rx="2" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/>`; }
+function vesicle(x,y,move){ const g = `<circle cx="0" cy="0" r="26" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>`+glut(-2,-26).replace(/height="40"/g,'height="14"')+glut(-2,12).replace(/height="40"/g,'height="14"');
+  return `<g transform="translate(${x} ${y})">${g}${move?`<animateTransform attributeName="transform" type="translate" from="${x} ${y}" to="${x} ${move}" dur="2.4s" begin=".5s" fill="freeze"/>`:""}</g>`; }
+function islet(cx,cy,o={}){ let s=`<circle cx="${cx}" cy="${cy}" r="140" fill="var(--tint)" stroke="var(--line)"/>`+T(cx,cy-150,"Pancreatic islet",{size:13,w:600,anchor:"middle",fill:"var(--mute)"});
+  const pts=[[0,0],[-70,-40],[70,-40],[-75,45],[75,45],[0,-85],[0,88]];
+  pts.forEach(([dx,dy],i)=>{ const x=cx+dx,y=cy+dy; s+=`<circle cx="${x}" cy="${y}" r="30" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>`+T(x,y+6,"β",{size:18,w:600,anchor:"middle"});
+    if(o.dead){ s+=F(.4+i*.15,`<path d="M${x-16} ${y-16}L${x+16} ${y+16}M${x+16} ${y-16}L${x-16} ${y+16}" stroke="var(--ox)" stroke-width="3"/>`); }
+    else if(o.release){ for(let k=0;k<2;k++){ s+=`<g opacity="0">${ins(0,0,6)}<animate attributeName="opacity" values="0;1;1" dur="2.6s" begin="${.3+i*.18+k*1.3}s" repeatCount="indefinite"/><animateMotion dur="2.6s" begin="${.3+i*.18+k*1.3}s" repeatCount="indefinite" path="M${x} ${y} L${x+ (dx*.3)} ${cy+215}"/></g>`; } } });
+  if(o.release) s+=`<rect x="${cx-260}" y="${cy+200}" width="520" height="34" rx="17" fill="none" stroke="var(--ox)" stroke-width="1.2"/>`+T(cx+270,cy+222,"capillary",{size:13,fill:"var(--mute)"});
+  if(o.dead){ for(let i=0;i<4;i++){ const ax=cx-200+i*130, ay=cy+(i%2?-170:170); s+=F(.2+i*.1,`<circle cx="${ax}" cy="${ay}" r="16" fill="var(--paper)" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2"/>`); } s+=F(.6,T(cx,cy+215,"immune cells destroy the beta cells",{size:13,anchor:"middle",fill:"var(--ox)",w:600})); }
+  return s; }
+function plate(x,y){ return `<ellipse cx="${x}" cy="${y}" rx="90" ry="34" fill="var(--paper)" stroke="var(--ink)"/><ellipse cx="${x}" cy="${y-4}" rx="64" ry="20" fill="var(--tint)"/>`+
+  `<circle cx="${x-24}" cy="${y-10}" r="12" fill="var(--gold)"/><circle cx="${x+8}" cy="${y-12}" r="10" fill="var(--ox)" opacity=".7"/><circle cx="${x+30}" cy="${y-6}" r="9" fill="var(--gold)" opacity=".7"/>`; }
+
+/* ---------- line-by-line builds ----------
+   r = which narration line of this visual is playing (0-based). live = video or studio, where earlier pieces
+   stay put and only the piece for this line animates in. Student slides pass r=99, live=false: everything shows. */
+let R = 99, LIVE = false;
+function at(th, inner, d=0){ if (R < th) return ""; if (!LIVE) return F(d, inner); return th === R ? F(d, inner) : inner; }
+const fresh = th => !LIVE || th === R;   // should a moving animation (gauge, motion) run now?
+
+function mechPic(n){
+  let s=""; const cx=590;
+  if(n===1){ s+=at(0,plate(470,420)+T(470,480,"a meal",{size:14,anchor:"middle",fill:"var(--mute)"}))+at(0,arrowD(570,410,660,360),.4)+(fresh(0)?gauge(700,170,.5,.85,{note:"↑ blood glucose"}):gauge(700,170,.85,.85,{note:"↑ blood glucose",dur:.01,begin:0}))+at(1,T(780,560,"measured in the whole person",{size:14,anchor:"middle",fill:"var(--ox)",w:600})); }
+  if(n===2){ s+=at(0,islet(cx,330,{release:true}))+at(1,T(cx,620,"the organ is the pancreas; the work is done by single cells",{size:14,anchor:"middle",fill:"var(--ox)",w:600})); }
+  if(n>=3 && n<=6){ s+=T(300,150,"Skeletal muscle fiber, magnified",{size:14,w:600})+membrane(330);
+    s+=receptor(380,330,n>3 || R>=2);
+    if(n===3){
+      s+=at(0,TW(300,200,"insulin's main targets: skeletal muscle and adipose tissue",560,{size:13,fill:"var(--mute)"}));
+      s+= (R>=1 || !LIVE) ? (fresh(1)? `<g>${ins(380,140,8)}<animateTransform attributeName="transform" type="translate" from="0 0" to="0 150" dur="1.6s" begin=".2s" fill="freeze"/></g>` : ins(380,290,8)) : ins(380,140,8);
+      s+=at(2,T(420,470,"receptor-enzyme (tyrosine kinase)",{size:13,fill:"var(--ox)",w:600})+T(420,488,"the enzyme part switches on",{size:13,fill:"var(--mute)"}),.2);
+      s+=at(3,T(560,560,"one molecule binding another: a molecular event",{size:14,fill:"var(--ox)",w:600}));
+    } else s+=ins(380,290,8);
+    if(n===4){ s+=at(0,T(560,560,"signaling inside the cell",{size:13,fill:"var(--mute)"}));
+      s+= R>=1||!LIVE ? (fresh(1)? vesicle(560,620,450)+vesicle(680,640,455)+vesicle(800,610,452) : vesicle(560,450,0)+vesicle(680,455,0)+vesicle(800,452,0)) : vesicle(560,620,0)+vesicle(680,640,0)+vesicle(800,610,0);
+      s+=at(2,T(560,590,"vesicles (organelles) carrying GLUT4",{size:13,fill:"var(--ox)",w:600})); }
+    if(n>=5){ [560,680,800].forEach((x,i)=>{ s+= n===5 ? at(0,glut(x,335),.4+i*.3) : glut(x,335); });
+      if(n===5){ s+=at(0,T(560,470,"exocytosis: more GLUT4 in the membrane",{size:13,fill:"var(--ox)",w:600}),1.2)+at(1,T(560,500,"no new transporters: the cell moved the ones it had",{size:13,fill:"var(--mute)"})); } }
+    if(n===6){ for(let i=0;i<9;i++){ s+=hex(470+i*45, 230+(i%3)*28, 8); }
+      [560,680,800].forEach((x,j)=>{ for(let k=0;k<2;k++){ s+=`<g opacity="0">${hex(0,0,8)}<animate attributeName="opacity" values="0;1;1;0" dur="2.4s" begin="${.4+j*.4+k*1.2}s" repeatCount="indefinite"/><animateMotion dur="2.4s" begin="${.4+j*.4+k*1.2}s" repeatCount="indefinite" path="M${x} 280 L${x} 420 L${x+20} 470"/></g>`; } });
+      s+=hex(520,470,8)+hex(760,490,8)+T(880,240,"high",{size:13,anchor:"end",fill:"var(--mute)"})+T(880,500,"low",{size:13,anchor:"end",fill:"var(--mute)"});
+      s+=at(0,T(300,560,"facilitated diffusion through GLUT4",{size:14,fill:"var(--ox)",w:600}))+at(1,T(300,584,"down the gradient · no ATP",{size:14,fill:"var(--ox)",w:600}))+at(2,T(300,620,"across the whole muscle: tissue level",{size:14,fill:"var(--mute)"})); }
+  }
+  if(n===7){ s+=at(0,`<rect x="340" y="260" width="250" height="150" rx="60" fill="var(--tint)" stroke="var(--line)"/>`+T(465,340,"muscle took up glucose",{size:13,anchor:"middle",fill:"var(--mute)"})+arrowD(600,335,680,335))+(fresh(0)?gauge(700,170,.85,.5,{note:"back toward normal"}):gauge(700,170,.5,.5,{note:"back toward normal",dur:.01,begin:0}))+
+    at(1,T(465,470,"one meal, five levels",{size:16,anchor:"middle",fill:"var(--ox)",w:600}))+at(2,T(465,500,"physiology is an integrative science",{size:14,anchor:"middle",fill:"var(--mute)"})); }
+  return s; }
+
+/* chain that reveals items on given lines: show = array of line numbers, one per item */
+function wrapN(s,max,size){ const per=Math.floor(max/(FS(size)*0.53)); let n=1,cur=""; String(s).split(" ").forEach(w=>{ if((cur+" "+w).trim().length>per){ n++; cur=w; } else cur+=" "+w; }); return n; }
+function chainR(items, show, o={}){ const x=o.x||930, y0=o.y||118, w=o.w||310, h=o.h||46, gap=o.gap||64, n=items.length, lh=FS(14)*1.35;
+  const hs=items.map(t=>Math.max(h, 18+wrapN(t,w-22,14)*lh)), sum=hs.reduce((a,b)=>a+b,0);
+  let sp=gap-h; if(n>1 && y0+sum+sp*(n-1)>700) sp=Math.max(12,(700-y0-sum)/(n-1));
+  let s=o.title? eyebrow(x,y0-26,o.title):"", y=y0, prevBottom=0;
+  items.forEach((txt,i)=>{ const th=show[i]??0, cur = LIVE && th===R, hh=hs[i], nl=wrapN(txt,w-22,14);
+    s+=at(th, `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="4" fill="var(--paper)" stroke="${cur?"var(--ox)":"var(--line)"}" stroke-width="${cur?1.8:1}"/>`+
+      TW(x+12,y+(hh-nl*lh)/2+lh*.74,txt,w-22,{size:14,w:cur?600:400,fill:cur?"var(--ox)":"var(--ink)"})+(i>0?arrowD(x+w/2,prevBottom+2,x+w/2,y-3):""), th<0? 0 : (i - show.indexOf(th))*.45);
+    prevBottom=y+hh; y+=hh+sp; });
+  return s; }
+
+function draw(v, opts={}){
+  const st = opts.state||{}; R = opts.r ?? 99; LIVE = !!opts.live;
+  let s="";
+  switch(v.s){
+  case "open":
+    s+=at(0,eyebrow(80,150,"BIO 005 · L01 · C001")+T(80,210,"Physiology and levels of function",{size:42,w:600})+rule(80,236,120))+
+      at(2,T(80,300,"Where does it happen?",{size:22,fill:"var(--ox)",w:600})+F(LIVE?.8:1,T(80,340,"How does it happen?",{size:22,fill:"var(--ox)",w:600})))+
+      (R>=3||!LIVE ? (fresh(3)? ladder(-1,{x:860,base:660,gap:53,stagger:true}) : ladder(-1,{x:860,base:660,gap:53})) : "");
+    break;
+  case "ladder": {
+    const n=v.n; let act=-1;
+    if(n===2) act = R>=1 ? [0,1,"org"] : [0,1];
+    if(n===3) act = 2;
+    if(n===7) act = [2,3,4,5,6];
+    s+=eyebrow(80,96,"Levels of organization · Silverthorn Fig. 1.1");
+    const lad = o => ladder(act,{x:110,base:670,gap:53,examples:true,...o});
+    if(n===0){ s+=at(0,TW(700,180,"Physiology: the normal functioning of a living organism and its parts, including all its chemical and physical processes.",470,{size:18}));
+      s+= (R>=1||!LIVE) ? (fresh(1)? lad({stagger:true}) : lad({})) : "";
+      s+=at(1,T(700,300,"10 levels, atoms to biosphere.",{size:16}),.6)+at(2,T(700,328,"This course: the first seven.",{size:16,fill:"var(--ox)",w:600})); }
+    else s+=lad({});
+    if(n===2) s+=at(0,T(700,250,"Atoms join into molecules.",{size:18,fill:"var(--ox)",w:600}))+at(1,TW(700,284,"Inside cells, molecules build organelles.",470,{size:18,fill:"var(--ox)",w:600}));
+    if(n===3) s+=at(0,TW(700,250,"The cell is the smallest unit that can carry out all the processes of life.",470,{size:18,fill:"var(--ox)",w:600}));
+    if(n===7) s+=at(0,TW(700,250,"Cells → tissues → organs → organ systems → organism",470,{size:18,fill:"var(--ox)",w:600}))+at(1,TW(700,330,"Each level is built from the one below it.",470,{size:18,fill:"var(--ink)",w:600}));
+    break; }
+  case "emergent": {
+    s+=eyebrow(80,96,"Emergent properties");
+    s+=at(0,T(640,170,"At each level, something new appears.",{size:20,anchor:"middle",w:600}));
+    s+=at(1,`<g transform="translate(280 380)"><circle r="22" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"/>${[0,60,120,200,260,320].map(a=>`<line x1="${22*Math.cos(a*Math.PI/180)}" y1="${22*Math.sin(a*Math.PI/180)}" x2="${55*Math.cos(a*Math.PI/180)}" y2="${55*Math.sin(a*Math.PI/180)}" stroke="var(--ink)" stroke-width="1.4"/>`).join("")}<line x1="22" y1="0" x2="140" y2="0" stroke="var(--ink)" stroke-width="1.4"/></g>`+T(300,500,"One neuron can't think.",{size:16,anchor:"middle"}));
+    let net=""; const P=[]; for(let i=0;i<34;i++){ P.push([700+((i*97)%360), 240+((i*53)%260)]); }
+    P.forEach((p,i)=>{ const q=P[(i*7+3)%P.length], r2=P[(i*5+11)%P.length]; net+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--line)"/><line x1="${p[0]}" y1="${p[1]}" x2="${r2[0]}" y2="${r2[1]}" stroke="var(--line)"/>`; });
+    P.forEach((p,i)=>{ net+=`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="var(--paper)" stroke="var(--ink)"><animate attributeName="fill" values="var(--paper);var(--ox);var(--paper)" dur="2s" begin="${(i%9)*.22+.8}s" repeatCount="indefinite"/></circle>`; });
+    s+=at(1,net+T(880,560,"Billions of them, wired together, can.",{size:16,anchor:"middle"}),1.6)+at(2,T(640,630,"Emergent property: a property of the whole that no single part has.",{size:17,anchor:"middle",fill:"var(--ox)",w:600}));
+    break; }
+  case "fm": {
+    const n=v.n; s+=eyebrow(80,96,"Two ways to explain anything the body does");
+    const left = card(80,150,520,420,{stroke:n===1?"var(--ox)":"var(--line)",sw:n===1?1.8:1});
+    if(n===1){ s+=at(0,left)+at(1,T(110,200,"Teleological approach",{size:22,w:600,fill:"var(--ox)"})+T(110,230,"Why? What purpose does it serve?",{size:16,fill:"var(--mute)"}))+at(2,T(110,320,"Sweating cools the body.",{size:20,w:600})); }
+    else { s+=left+T(110,200,"Teleological approach",{size:22,w:600,fill:"var(--ox)"})+T(110,230,"Why? What purpose does it serve?",{size:16,fill:"var(--mute)"})+T(110,320,"Sweating cools the body.",{size:20,w:600});
+      s+=at(0,card(680,150,520,420,{stroke:"var(--ox)",sw:1.8})+T(710,200,"Mechanistic approach",{size:22,w:600,fill:"var(--ox)"})+T(710,230,"How? What are the cause-and-effect steps?",{size:16,fill:"var(--mute)"}));
+      ["Sympathetic neurons signal sweat glands","Sweat glands secrete sweat","Sweat evaporates from the skin","Heat leaves the body"].forEach((t,i)=>{ s+=at(1,T(710,300+i*62,t,{size:17,w:i===3?600:400})+(i<3?arrowD(730,310+i*62,730,342+i*62):""),.2+i*.9); });
+      s+=at(2,T(640,630,"In this course: answer with the mechanism.",{size:18,anchor:"middle",fill:"var(--ox)",w:600})); }
+    break; }
+  case "mech": {
+    const n=v.n, lvl = LV[MECH[n-1][1]];
+    const show = MECH.map((_,i)=> i<n-1 ? -1 : 0).slice(0,n);
+    s+=eyebrow(40,72,"Level")+ladder(lvl,{x:40,base:700,gap:50,w:170,show:7})+mechPic(n)+chainR(MECH.slice(0,n).map(m=>m[0]),show,{title:"After a meal"});
+    break; }
+  case "check": {
+    s+=eyebrow(80,96,"Quick check")+T(80,170,"Is a GLUT4 transporter a molecule or an organelle?",{size:28,w:600});
+    s+=card(80,230,500,300)+T(110,290,"GLUT4 transporter",{size:20,w:600})+glut(330,330).replace(/height="40"/g,'height="90"')+T(110,480,"a protein",{size:16,fill:"var(--mute)"});
+    s+=card(700,230,500,300)+T(730,290,"The vesicle that carries it",{size:20,w:600})+vesicle(950,400,0)+T(730,480,"a membrane-bound sac",{size:16,fill:"var(--mute)"});
+    if(opts.reveal!==false) s+=F(opts.reveal===true? 0 : 2.4, T(330,580,"molecule",{size:22,w:600,anchor:"middle",fill:"var(--ox)"})+T(950,580,"organelle",{size:22,w:600,anchor:"middle",fill:"var(--ox)"}));
+    break; }
+  case "predict": { const PREDICT_ = Array.isArray(PREDICT) ? PREDICT[v.p||0] : PREDICT;
+    s+=eyebrow(80,90,"Predict · pause and choose");
+    s+=v.n===1 ? TW(80,140,PREDICT_.q,1100,{size:22,w:600}) : at(1,TW(80,140,PREDICT_.q,1100,{size:22,w:600}));
+    const AT = PREDICT_.at || {B:1,A:3,C:4,D:5}, OA = PREDICT_.optsAt ?? 2;
+    PREDICT_.opts.forEach((o,i)=>{ const y=222+i*108, good=o[2], show=v.n===1, pick=st.pick===o[0];
+      const stroke = show? (good?"var(--ox)":"var(--line)") : pick? "var(--gold)":"var(--line)";
+      const box = card(80,y,1120,98,{stroke,sw:(show&&good)||pick?2:1})+T(110,y+36,o[0]+".",{size:18,w:600,fill:"var(--ox)"})+T(150,y+36,o[1],{size:18,w:show&&good?600:400,fill:show&&!good&&R>=AT[o[0]]?"var(--mute)":"var(--ink)"});
+      s+= show ? box : at(OA,box,.4+i*.6);
+      if(show) s+=at(AT[o[0]], TW(150,y+62,(good?"Correct. ":"")+o[3],1020,{size:13,fill:good?"var(--ox)":"var(--mute)"})); });
+    break; }
+  case "study":
+    s+=eyebrow(80,96,"Study move")+at(0,T(80,170,"For every symptom, write two labels.",{size:30,w:600}))+
+      at(1,card(80,240,520,260)+T(110,300,"1. Where the patient feels it",{size:22,w:600,fill:"var(--ox)"})+T(110,350,"thirst, frequent urination",{size:17})+T(110,380,"→ organism level",{size:17,fill:"var(--mute)"}))+
+      at(1,card(680,240,520,260)+T(710,300,"2. Where it starts",{size:22,w:600,fill:"var(--ox)"})+T(710,350,"lost beta cells, no insulin signal",{size:17})+T(710,380,"→ cell and molecule levels",{size:17,fill:"var(--mute)"}),1.4);
+    break;
+  case "case": s+=drawCase(v.k); break;
+  case "explain":
+    s+=eyebrow(80,96,"Explain it")+at(0,T(80,170,"Pause and explain it out loud.",{size:30,w:600}))+
+      at(1,card(80,230,1120,240)+TW(120,300,LSN.explain.prompt,1040,{size:26,w:600}))+at(2,T(120,410,LSN.explain.tip,{size:20,fill:"var(--ox)",w:600}));
+    break;
+  case "model": {
+    const M=LSN.model.items;
+    s+=eyebrow(80,72,"Model answer");
+    M.forEach((m,i)=>{ const gap=Math.min(76, 600/M.length), y=96+i*gap; s+=at(0,`<rect x="240" y="${y}" width="640" height="52" rx="4" fill="var(--paper)" stroke="var(--line)"/>`+T(262,y+32,m[0],{size:17})+
+      (m[1]?`<rect x="900" y="${y+10}" width="200" height="32" rx="3" fill="var(--tint)"/>`+T(1000,y+31,m[1],{size:13,anchor:"middle",fill:"var(--ox)",w:600}):"")+(i<M.length-1?arrowD(560,y+54,560,y+gap-2):""), .3+i*1.1); });
+    s+=at(1,T(640,712,LSN.model.check,{size:14,anchor:"middle",fill:"var(--mute)"}));
+    break; }
+  case "draw": {
+    const D=LSN.draw;
+    s+=eyebrow(80,96,"Draw it for your packet")+
+      at(1,card(80,140,540,460)+T(110,190,"Drawing 1",{size:20,w:600,fill:"var(--ox)"})+TW(110,232,D.p1,480,{size:18}))+
+      at(2,card(660,140,540,460)+T(690,190,"Drawing 2",{size:20,w:600,fill:"var(--ox)"})+TW(690,232,D.p2,480,{size:18})+
+      (D.bullets||[]).map((t,i)=>T(710,330+i*40,"• "+t,{size:17})).join(""))+
+      at(3,T(640,660,D.next,{size:16,anchor:"middle",fill:"var(--mute)"}));
+    break; }
+  case "try": s+=drawTry(st.cond||"normal", st.run); break;
+  case "study2": {
+    const S=LSN.study.steps, n=S.length, gap=24, w=Math.min(200,(1120-(n-1)*gap)/n); s+=eyebrow(80,96,"Study move")+at(0,T(80,170,LSN.study.head,{size:28,w:600}));
+    S.forEach((t,i)=>{ const x=80+i*(w+gap); s+=at(1,`<rect x="${x}" y="260" width="${w}" height="70" rx="4" fill="var(--paper)" stroke="var(--line)"/>`+TW(x+w/2,(t.length*8.5>w-16)?290:302,t,w-12,{size:15,anchor:"middle",w:600})+(i<n-1?arrowD(x+w+2,295,x+w+gap-2,295):""),.3+i*.4); });
+    s+=at(1,T(80,400,LSN.study.note,{size:18,fill:"var(--ox)",w:600}),.6+n*.4);
+    break; }
+  case "cchain": { const C=LSN.chains[v.key]; s+=eyebrow(40,72,C.title);
+    if(C.pic && window.PICS && PICS[C.pic]) s+=PICS[C.pic](st);
+    (C.notes||[]).forEach(n=>{ s+=at(n[0], TW(n[2]||80, n[3], n[1], n[4]||780, {size:n[5]||15, w:n[6]||400, fill:n[7]?"var(--ox)":"var(--ink)"}), n[8]||0); });
+    if(C.items) s+=chainR(C.items, C.show, {x:930, y:C.y||110, gap:C.gap||88, title:C.ctitle});
+    break; }
+  case "texts": { const C=LSN.texts[v.key]; if(C.eyebrow) s+=eyebrow(80,96,C.eyebrow);
+    if(C.pic && window.PICS && PICS[C.pic]) s+=PICS[C.pic](st);
+    C.items.forEach(n=>{ s+=at(n[0], TW(n[2], n[3], n[1], n[4]||1100, {size:n[5]||18, w:n[6]||400, fill:n[7]?"var(--ox)":(n[7]===0?"var(--mute)":"var(--ink)"), anchor:n[9]||"start"}), n[8]||0); });
+    break; }
+  default: if (typeof drawExt === "function") s+=drawExt(v, st);
+  }
+  return `<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(opts.label||"")}">${DEFS}${s}</svg>`;
+}
+
+function drawCase(k){
+  let s=""; const C = (items, show, gap=88, y=110) => chainR(items, show, {x:930, y, gap});
+  const gz = (from,to,o,th) => fresh(th) ? gauge(780,190,from,to,o) : gauge(780,190,to,to,{...o,dur:.01,begin:0});
+  if(k===1){ s+=eyebrow(40,72,"Case 1 · Type 1 diabetes")+at(0,islet(520,330,{dead:true}))+(R>=2||!LIVE? gz(.85,.85,{note:"stays high"},2):"")+
+    C(["Immune attack destroys beta cells","↓ Insulin release","↓ Insulin signaling in muscle","↓ GLUT4 recruitment after a meal","↓ Muscle glucose uptake","↑ Blood glucose"],[0,1,1,2,2,2]); }
+  if(k===2){ s+=eyebrow(40,72,"Case 2 · Why she urinates often");
+    s+=`<rect x="80" y="260" width="760" height="120" rx="60" fill="var(--tint)" stroke="var(--line)"/>`+T(80,176,"Proximal tubule",{size:14,w:600,fill:"var(--mute)"})+T(850,330,"→ urine",{size:15,fill:"var(--mute)"});
+    for(let i=0;i<8;i++){ const x=140+i*80; s+=`<rect x="${x}" y="250" width="22" height="16" rx="3" fill="var(--gold)" stroke="var(--ink)" stroke-width=".8"/>`+at(1,hex(x+11,282,7),.1*i); }
+    s+=at(1,T(140,236,"carriers carry filtered glucose back to the blood",{size:14,fill:"var(--mute)"}))+at(2,T(140,212,"every carrier busy = transport maximum",{size:14,fill:"var(--ox)",w:600}));
+    if(R>=3||!LIVE) for(let i=0;i<6;i++){ s+=`<g opacity="0">${hex(0,0,8)}<animate attributeName="opacity" values="0;1;1;0" dur="4s" begin="${.4+i*.6}s" repeatCount="indefinite"/><animateMotion dur="4s" begin="${.4+i*.6}s" repeatCount="indefinite" path="M110 ${320+(i%2)*28} L860 ${320+(i%2)*28}"/></g>`; }
+    if(R>=4||!LIVE) for(let i=0;i<6;i++){ s+=`<g opacity="0"><path d="M0 -9 C5 -2 7 2 0 7 C-7 2 -5 -2 0 -9Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/><animate attributeName="opacity" values="0;1;1;0" dur="4s" begin="${.7+i*.6}s" repeatCount="indefinite"/><animateMotion dur="4s" begin="${.7+i*.6}s" repeatCount="indefinite" path="M110 ${334+(i%2)*20} L860 ${334+(i%2)*20}"/></g>`; }
+    s+=at(3,T(80,430,"glucose stays in the tubule → glucosuria",{size:15,w:600}))+at(4,T(80,458,"water stays with it → osmotic diuresis",{size:15,w:600}))+at(5,T(80,486,"large urine volume → polyuria",{size:15,w:600}));
+    s+=C(["↑ Blood glucose","↑ Glucose filtered","Tubule carriers saturate (transport maximum)","Glucose stays in tubule: glucosuria","Water stays with it: osmotic diuresis","↑ Urine volume: polyuria"],[0,1,2,3,4,5]); }
+  if(k===3){ s+=eyebrow(40,72,"Case 2 · Why she is always thirsty");
+    s+=at(0,`<circle cx="400" cy="320" r="150" fill="var(--tint)" stroke="var(--line)"/>`+T(400,150,"Brain",{size:14,w:600,anchor:"middle",fill:"var(--mute)"})+
+      `<circle cx="420" cy="380" r="16" fill="var(--ox)"><animate attributeName="r" values="14;20;14" dur="1.4s" repeatCount="indefinite"/></circle>`+T(420,430,"hypothalamic osmoreceptors",{size:13,anchor:"middle",fill:"var(--ox)",w:600}),1.6)+
+      at(0,`<path d="M640 300 L720 300 L708 470 L652 470 Z" fill="var(--paper)" stroke="var(--ink)"/><rect x="655" y="380" width="50" height="86" fill="var(--tint)"/>`+T(680,510,"thirst: polydipsia",{size:15,anchor:"middle",fill:"var(--ox)",w:600})+arrowD(570,330,630,350),3.4)+
+      at(1,T(400,600,"Transport maximum again: C031 and the renal unit",{size:14,anchor:"middle",fill:"var(--mute)"}));
+    s+=C(["Large urine volume","Water loss","↑ Plasma osmolarity","Hypothalamic osmoreceptors detect it","Thirst: polydipsia"],[0,0,0,0,0],100,120); }
+  if(k===4){ s+=eyebrow(40,72,"Case 3 · Insulin replacement");
+    s+=at(0,`<g transform="translate(120 170)"><rect x="0" y="0" width="150" height="34" rx="4" fill="var(--paper)" stroke="var(--ink)"/><rect x="10" y="6" width="90" height="22" fill="var(--ox)" opacity=".6"/><rect x="150" y="12" width="60" height="10" fill="var(--ink)"/><rect x="-30" y="8" width="30" height="18" fill="var(--ink)"/></g>`+T(120,240,"injected insulin",{size:14,fill:"var(--ox)",w:600}));
+    s+=at(1,`<g transform="translate(-80 40) scale(.9)">${membrane(330,300,800)}${receptor(380,330,true)}${ins(380,290,8)}</g>`)+at(2,`<g transform="translate(-80 40) scale(.9)">${glut(560,335)}${glut(680,335)}</g>`);
+    s+=(R>=2||!LIVE? gz(.85,.5,{note:"blood glucose comes down",begin:.8},2):"")+at(3,T(330,620,"works at the molecule level · felt at the organism level",{size:14,fill:"var(--ox)",w:600}));
+    s+=C(["Injected insulin reaches muscle","Insulin activates its receptor","Signaling inside the cell increases","More GLUT4 reaches the membrane","↑ Glucose uptake","↓ Blood glucose"],[0,1,1,2,2,2]); }
+  return s;
+}
+
+function drawTry(cond, run){
+  const C = {
+    normal:{ items:["↑ Blood glucose after a meal","Beta cells release insulin","Insulin binds its receptor-enzyme","GLUT4 vesicles move to the surface","GLUT4 into the membrane","↑ Glucose uptake","Blood glucose back toward normal"], strike:[], to:.5, note:"back to normal"},
+    none:{ items:["↑ Blood glucose after a meal","Beta cells destroyed: no insulin","No insulin binds the receptor","GLUT4 vesicles stay inside","Few GLUT4 in the membrane","Little glucose uptake","Blood glucose stays high"], strike:[2,3,4,5], to:.88, note:"stays high"},
+    injected:{ items:["↑ Blood glucose after a meal","No insulin from beta cells","Injected insulin binds the receptor","GLUT4 vesicles move to the surface","GLUT4 into the membrane","↑ Glucose uptake","Blood glucose back toward normal"], strike:[], to:.5, note:"back to normal"} }[cond];
+  let s=eyebrow(40,72,"Try it · change the insulin")+T(40,104,{normal:"Normal insulin",none:"No insulin (type 1 diabetes)",injected:"Insulin injected"}[cond],{size:20,w:600});
+  s+=`<g transform="translate(-160 -20) scale(.95)">${membrane(360,360,800)}${receptor(420,360,cond!=="none")}${cond!=="none"?ins(420,320,8):""}`;
+  if(cond==="none"){ s+=vesicle(560,600,0)+vesicle(680,610,0)+hex(500,280,8)+hex(560,300,8)+hex(620,280,8)+hex(680,300,8)+hex(740,280,8); }
+  else { s+=glut(560,365)+glut(680,365); [560,680].forEach((x,j)=>{ s+=`<g opacity="0">${hex(0,0,8)}<animate attributeName="opacity" values="0;1;1;0" dur="2.4s" begin="${.4+j*.6}s" repeatCount="indefinite"/><animateMotion dur="2.4s" begin="${.4+j*.6}s" repeatCount="indefinite" path="M${x} 300 L${x} 450 L${x+20} 500"/></g>`; }); }
+  s+=`</g>`;
+  if(cond==="injected") s+=`<g transform="translate(140 150)"><rect x="0" y="0" width="120" height="28" rx="4" fill="var(--paper)" stroke="var(--ink)"/><rect x="8" y="5" width="70" height="18" fill="var(--ox)" opacity=".6"/><rect x="120" y="10" width="44" height="8" fill="var(--ink)"/></g>`;
+  s+=gauge(700,190,.85,C.to,{note:C.note,begin:run?.6:.6});
+  s+=chain(C.items,7,{strike:C.strike,allOn:true,stagger:true,x:930,y:100,gap:84,h:50});
+  return s;
+}
+
+/* how long the pieces for one line take to finish animating (seconds) */
+function buildTime(svg){ let t=0, m; const a=/animation-delay:([\d.]+)s/g; while((m=a.exec(svg))) t=Math.max(t,+m[1]+.6);
+  const b=/<animate(?:Transform)?[^>]*?dur="([\d.]+)s"[^>]*?begin="([\d.]+)s"[^>]*?fill="freeze"/g; while((m=b.exec(svg))) t=Math.max(t,+m[1]+ +m[2]);
+  return t; }
+/* ===== fig.js: journal-figure style parts shared by every L01 lesson =====
+   Loaded after engine.js, so same-name functions here replace the flat versions. */
+
+function fade(d, inner){ return F(d, inner); }
+function lead(x1,y1,x2,y2){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8A8A8A" stroke-width="1"/><circle cx="${x2}" cy="${y2}" r="2.5" fill="#8A8A8A"/>`; }
+function lab(x,y,t,o={}){ return T(x,y,t,{size:o.size||17,w:o.w||400,fill:o.fill||"var(--ink)",anchor:o.a||"start"}); }
+function glc(x,y){ return `<use href="#glucose" x="${x}" y="${y}"/>`; }
+
+/* bilayer: outer heads at y, inner heads at y+96; gaps = [[x1,x2],...] left open for proteins */
+function bilayer(x1,x2,y,gaps=[]){ let s="";
+  for(let x=x1;x<=x2;x+=17){ if(gaps.some(g=>x>g[0]-6&&x<g[1]+6)) continue;
+    s+=`<use href="#pl" x="${x}" y="${y}"/><use href="#pl" transform="translate(${x} ${y+96}) scale(1,-1)"/>`; }
+  return s; }
+/* a full membrane panel: ECF above, cytosol below */
+function memPanel(x1,x2,y,top,bot,gaps){ return `<rect x="${x1}" y="${top}" width="${x2-x1}" height="${y-top}" fill="url(#g-ecf)"/><rect x="${x1}" y="${y+96}" width="${x2-x1}" height="${bot-y-96}" fill="url(#g-cyt)"/>`+bilayer(x1+8,x2-8,y,gaps); }
+
+/* insulin receptor (receptor tyrosine kinase): 2 alpha outside, 2 beta spanning, kinase domains inside */
+function insR(x,y,o={}){
+  let s=`<g filter="url(#fsh)">
+   <path d="M${x-38} ${y-6} C${x-44} ${y-70} ${x-30} ${y-104} ${x-8} ${y-96} C${x-2} ${y-70} ${x-12} ${y-40} ${x-10} ${y-6} Z" fill="url(#g-alpha)" stroke="#4A1515"/>
+   <path d="M${x+38} ${y-6} C${x+44} ${y-70} ${x+30} ${y-104} ${x+8} ${y-96} C${x+2} ${y-70} ${x+12} ${y-40} ${x+10} ${y-6} Z" fill="url(#g-alpha)" stroke="#4A1515"/>
+   <rect x="${x-34}" y="${y-8}" width="16" height="112" rx="6" fill="url(#g-beta)"/><rect x="${x+18}" y="${y-8}" width="16" height="112" rx="6" fill="url(#g-beta)"/>
+   <ellipse cx="${x-30}" cy="${y+126}" rx="24" ry="20" fill="url(#g-kin)" stroke="#7E5A22"/><ellipse cx="${x+30}" cy="${y+126}" rx="24" ry="20" fill="url(#g-kin)" stroke="#7E5A22"/></g>`;
+  if(o.on){ const P=(dx)=>`<circle cx="${x+dx}" cy="${y+150}" r="10" fill="#7A2A2A" stroke="#fff" stroke-width="1.5"/><text x="${x+dx}" y="${y+154}" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">P</text>`;
+    s+= o.onNow ? F(.5, `<ellipse cx="${x-30}" cy="${y+126}" rx="28" ry="24" fill="none" stroke="#E0B866" stroke-width="3" opacity=".8"/><ellipse cx="${x+30}" cy="${y+126}" rx="28" ry="24" fill="none" stroke="#E0B866" stroke-width="3" opacity=".8"/>`+P(-48)+P(48)) : P(-48)+P(48); }
+  return s; }
+function insulin(x,y,fromY){ const c=`<circle r="15" fill="url(#g-gold)" stroke="#7E5A22"/>`;
+  if(fromY===undefined) return `<g filter="url(#fsh)" transform="translate(${x} ${y})">${c}</g>`;
+  return `<g filter="url(#fsh)" transform="translate(${x} ${fromY})"><animateTransform attributeName="transform" type="translate" from="${x} ${fromY}" to="${x} ${y}" dur="1.8s" begin=".2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 0 .2 1"/>${c}</g>`; }
+
+/* GLUT4: two shaded barrels with a pore between. (x, cy) = center. */
+function glut4(x,cy,sc=1){ return `<g transform="translate(${x} ${cy}) scale(${sc})" filter="url(#fsh)"><rect x="-17" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/><rect x="2" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/></g>`; }
+/* vesicle carrying GLUT4 */
+function vesF(r=40){ return `<circle r="${r}" fill="url(#g-ves)" stroke="#B9B2A5" stroke-width="9" stroke-dasharray="2 4"/><circle r="${r}" fill="none" stroke="#9E9686"/><circle r="${r-9}" fill="none" stroke="#9E9686"/>`+
+  `<g transform="translate(${-r*.62} ${-r*.55}) scale(.5)"><rect x="-17" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/><rect x="2" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/></g>`+
+  `<g transform="translate(${r*.62} ${-r*.55}) scale(.5)"><rect x="-17" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/><rect x="2" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/></g>`; }
+function vesAt(x,y,toY,o={}){ const g=`<g filter="url(#fsh)">${vesF(o.r||40)}</g>`;
+  if(toY===undefined||toY===null) return `<g transform="translate(${x} ${y})">${g}</g>`;
+  return `<g transform="translate(${x} ${y})"><animateTransform attributeName="transform" type="translate" from="${x} ${y}" to="${x} ${toY}" dur="${o.dur||2.4}s" begin="${o.begin||.3}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"/>${g}</g>`; }
+/* engine compatibility: old call signatures now draw the new art */
+function glut(x,y){ return glut4(x,y+34,.9); }
+function vesicle(x,y,move){ return move ? vesAt(x,y,move,{r:34}) : vesAt(x,y,null,{r:34}); }
+
+/* glucose moving through each GLUT4 (down its gradient) */
+function glcFlow(xs,yTop,yBot,o={}){ let s=""; xs.forEach((g,k)=>{ for(let r=0;r<2;r++){ const b=(o.begin||.4)+k*.5+r*1.6;
+  s+=`<g opacity="0"><use href="#glucose"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.2s" begin="${b}s" repeatCount="indefinite"/><animateMotion dur="3.2s" begin="${b}s" repeatCount="indefinite" path="M${g} ${yTop} L${g} ${(yTop+yBot)/2} L${g+(r?40:-40)} ${yBot}"/></g>`; } }); return s; }
+
+/* vial-style gauge (replaces the flat gauge everywhere) */
+function gauge(x,y,from,to,o={}){ const H=300,W=54, lv=v=>y+H-v*H, dur=o.dur||2.2, b=o.begin||.4;
+  return `<g>${T(x+W/2,y-18,o.label||"Blood glucose",{size:15,w:600,anchor:"middle"})}
+  <rect x="${x}" y="${y}" width="${W}" height="${H}" rx="27" fill="url(#g-vessel)" stroke="#BDB4A6" filter="url(#fsh)"/>
+  <rect x="${x+2}" y="${lv(.6)}" width="${W-4}" height="${.2*H}" fill="#EFE3C8"/>
+  <line x1="${x}" y1="${lv(.5)}" x2="${x+W}" y2="${lv(.5)}" stroke="var(--gold)" stroke-width="2"/>
+  ${T(x+W+8,lv(.5)-4,"normal",{size:11,fill:"var(--mute)"})}${T(x+W+8,lv(.5)+14,"range",{size:11,fill:"var(--mute)"})}
+  <rect x="${x+13}" y="${lv(from)}" width="${W-26}" height="${from*H-14}" rx="12" fill="url(#g-muscle)">
+   <animate attributeName="y" from="${lv(from)}" to="${lv(to)}" dur="${dur}s" begin="${b}s" fill="freeze"/>
+   <animate attributeName="height" from="${from*H-14}" to="${to*H-14}" dur="${dur}s" begin="${b}s" fill="freeze"/></rect>
+  ${o.note? F(dur+.5, T(x+W/2,y+H+26,o.note,{size:15,anchor:"middle",fill:"var(--ox)",w:600})):""}</g>`; }
+function gaugeL(x,y,from,to,o,th){ return fresh(th) ? gauge(x,y,from,to,o) : gauge(x,y,to,to,{...o,dur:.01,begin:0}); }
+
+/* a meal on a plate */
+function plate(x,y){ return `<g filter="url(#fsh)"><ellipse cx="${x}" cy="${y}" rx="92" ry="34" fill="url(#g-vessel)" stroke="#BDB4A6"/><ellipse cx="${x}" cy="${y-3}" rx="66" ry="21" fill="#fff" stroke="#E2DBD0"/></g>`+
+  `<ellipse cx="${x-24}" cy="${y-12}" rx="26" ry="13" fill="url(#g-gold)"/><ellipse cx="${x+18}" cy="${y-14}" rx="20" ry="11" fill="url(#g-muscle)"/><ellipse cx="${x+34}" cy="${y-4}" rx="13" ry="7" fill="#C9A45E"/>`; }
+
+/* simple standing person (mannequin style) */
+function person(cx,y0,sc=1,o={}){ const f=o.fill||"url(#g-skin)", st="#8A8278";
+  return `<g transform="translate(${cx} ${y0}) scale(${sc})" filter="url(#fsh)">
+  <circle cx="0" cy="30" r="28" fill="${f}" stroke="${st}"/>
+  <path d="M-46 76 Q0 60 46 76 L52 210 Q0 222 -52 210 Z" fill="${f}" stroke="${st}"/>
+  <rect x="-70" y="78" width="20" height="132" rx="10" transform="rotate(6 -60 78)" fill="${f}" stroke="${st}"/>
+  <rect x="50" y="78" width="20" height="132" rx="10" transform="rotate(-6 60 78)" fill="${f}" stroke="${st}"/>
+  <rect x="-44" y="206" width="38" height="170" rx="16" fill="${f}" stroke="${st}"/><rect x="6" y="206" width="38" height="170" rx="16" fill="${f}" stroke="${st}"/>
+  </g>`; }
+
+/* pancreatic islet: acinar tissue around an islet of beta cells, a capillary below */
+function cellF(x,y,r,o={}){ const dead=o.dead;
+  return `<g opacity="${dead?.45:1}"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#g-cell)" stroke="#A89F90"/><circle cx="${x-r*.15}" cy="${y-r*.1}" r="${r*.38}" fill="url(#g-nuc)"/>`+
+    (o.gran? [[.45,.35],[-.5,.4],[.35,-.45],[-.2,.6]].map(([a,b])=>`<circle cx="${x+a*r}" cy="${y+b*r}" r="3" fill="#C9A45E"/>`).join(""):"")+
+    (dead? `<path d="M${x-r*.7} ${y-r*.7} l${r*1.4} ${r*1.4} m0 ${-r*1.4} l${-r*1.4} ${r*1.4}" stroke="var(--ox)" stroke-width="3"/>`:"")+`</g>`; }
+var ISLET_CELLS=[[0,0],[-52,-30],[52,-30],[-52,30],[52,30],[0,-62],[0,62],[-100,0],[100,0],[-88,-58],[88,-58],[-88,58],[88,58]];
+function islet(cx,cy,o={}){
+  let s=`<g filter="url(#fsh)">`;
+  for(let i=0;i<18;i++){ const a=i/18*Math.PI*2, R=200, x=cx+Math.cos(a)*R, y=cy+Math.sin(a)*R*.78; s+=`<ellipse cx="${x}" cy="${y}" rx="38" ry="30" fill="#F4EFE8" stroke="#CFC6B8"/>`; }
+  s+=`</g><ellipse cx="${cx}" cy="${cy}" rx="150" ry="116" fill="#EFE6D6" stroke="#C9A45E" stroke-width="2"/>`;
+  ISLET_CELLS.forEach(([dx,dy])=>{ s+=cellF(cx+dx,cy+dy,26,{gran:!o.dead,dead:o.dead}); });
+  if(o.release) for(let i=0;i<8;i++){ const sx=cx+[-52,52,0,-88,88,-52,52,0][i], sy=cy+[30,30,62,58,58,-30,-30,0][i];
+    s+=`<g opacity="0"><circle r="5" fill="url(#g-gold)" stroke="#7E5A22"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3.4s" begin="${.4+i*.35}s" repeatCount="indefinite"/><animateMotion dur="3.4s" begin="${.4+i*.35}s" repeatCount="indefinite" path="M${sx} ${sy} L${sx} ${cy+168} L${sx+260} ${cy+168}"/></g>`; }
+  return s; }
+function capillary(x1,x2,y,h=34,o={}){ let s=`<rect x="${x1}" y="${y-h/2}" width="${x2-x1}" height="${h}" rx="${h/2}" fill="url(#g-vessel)" stroke="#B9877A" stroke-width="1.5"/>`;
+  if(o.rbc!==false) for(let i=0;i<5;i++){ const b=i*1.2; s+=`<g opacity="0"><use href="#rbc"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="6s" begin="${b}s" repeatCount="indefinite"/><animateMotion dur="6s" begin="${b}s" repeatCount="indefinite" path="M${x1+20} ${y} L${x2-20} ${y}"/></g>`; }
+  return s; }
+
+/* skeletal muscle: a bundle of striated fibers */
+function muscleBundle(x,y,w,h,n=5){ let s=`<g filter="url(#fsh)">`; const fh=h/n;
+  for(let i=0;i<n;i++){ const yy=y+i*fh; s+=`<rect x="${x}" y="${yy+2}" width="${w}" height="${fh-4}" rx="${(fh-4)/2}" fill="url(#g-muscle)" stroke="#4A1515" stroke-width=".8"/>`;
+    for(let xx=x+14;xx<x+w-10;xx+=9) s+=`<line x1="${xx}" y1="${yy+5}" x2="${xx}" y2="${yy+fh-5}" stroke="#3E1212" stroke-opacity=".35" stroke-width="1.4"/>`; }
+  return s+`</g>`; }
+
+/* a syringe */
+function syringe(x,y,sc=1){ return `<g transform="translate(${x} ${y}) scale(${sc})" filter="url(#fsh)"><rect x="0" y="0" width="150" height="34" rx="6" fill="url(#g-vessel)" stroke="#8A8278"/><rect x="8" y="6" width="96" height="22" rx="3" fill="url(#g-gold)" opacity=".85"/>`+
+  `<rect x="-46" y="12" width="46" height="10" fill="#9E9686"/><rect x="-58" y="4" width="12" height="26" rx="2" fill="#8A8278"/><rect x="150" y="13" width="18" height="8" fill="#8A8278"/><line x1="168" y1="17" x2="236" y2="17" stroke="#6E6E6E" stroke-width="2.5"/>`+
+  [30,55,80].map(t=>`<line x1="${t}" y1="0" x2="${t}" y2="10" stroke="#8A8278"/>`).join("")+`</g>`; }
+
+/* a single neuron (soma, tapering dendrites, myelinated axon) */
+function neuron(cx,cy,sc=1,o={}){ let s=`<g transform="translate(${cx} ${cy}) scale(${sc})">`;
+  [[-150,-60],[-110,-120],[-40,-130],[-160,20],[-120,90],[-60,120]].forEach(([dx,dy])=>{ s+=`<path d="M0 0 Q${dx*.5} ${dy*.3} ${dx} ${dy}" fill="none" stroke="#7A6E62" stroke-width="5" stroke-linecap="round"/><path d="M${dx*.7} ${dy*.7} l${dy*.12} ${-dx*.12}" stroke="#7A6E62" stroke-width="2.5" stroke-linecap="round"/>`; });
+  s+=`<line x1="20" y1="0" x2="300" y2="0" stroke="#7A6E62" stroke-width="5"/>`;
+  [60,130,200].forEach(x=>{ s+=`<rect x="${x}" y="-11" width="56" height="22" rx="11" fill="url(#g-gold)" stroke="#8E6C2C"/>`; });
+  s+=`<path d="M300 0 l26 -18 M300 0 l30 0 M300 0 l26 18" stroke="#7A6E62" stroke-width="3" stroke-linecap="round"/>`;
+  s+=`<circle r="34" fill="url(#g-cell)" stroke="#8A8278" filter="url(#fsh)"/><circle cx="-4" cy="-3" r="13" fill="url(#g-nuc)"/>`;
+  return s+`</g>`; }
+
+function glassThermo(x,y,setp,actual,lo,hi){ const H=300, lv=v=>y+H-(v-lo)/(hi-lo)*H;
+  return `<g filter="url(#fsh)"><rect x="${x}" y="${y}" width="40" height="${H}" rx="20" fill="url(#g-vessel)" stroke="#9E9686"/><circle cx="${x+20}" cy="${y+H-4}" r="17" fill="url(#g-rbcF)" stroke="#4A1515"/></g>`+
+    `<rect x="${x+13}" y="${lv(actual)}" width="14" height="${y+H-6-lv(actual)}" rx="7" fill="url(#g-muscle)"/>`+
+    [36,37,38,39,40,41,42].filter(t=>t>lo&&t<hi).map(t=>`<line x1="${x+30}" y1="${lv(t)}" x2="${x+40}" y2="${lv(t)}" stroke="#9E9686"/>`).join(""); }
+/* C005 Negative and positive feedback */
+window.PICS = window.PICS || {};
+const STAND=["Blood pools in the leg veins","↓ Venous return → ↓ stroke volume","Arterial pressure dips","↓ Baroreceptor firing","Brainstem: ↑ sympathetic, ↓ parasympathetic","↑ Heart rate and vascular resistance","Pressure returns toward baseline"];
+const LABOR=["The baby's head stretches the cervix","Stretch signals reach the hypothalamus","Posterior pituitary releases oxytocin","↑ Uterine contraction force","↑ Stretch → more oxytocin (the loop builds)","Delivery removes the stretch: the loop stops"];
+function person(x,y,pool){ return `<circle cx="${x}" cy="${y}" r="22" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="${x-26}" y="${y+28}" width="52" height="110" rx="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>`+
+  `<rect x="${x-24}" y="${y+142}" width="20" height="120" rx="8" fill="${pool?"var(--ox)":"var(--paper)"}" opacity="${pool?.55:1}" stroke="var(--ink)" stroke-width="1.5"/><rect x="${x+4}" y="${y+142}" width="20" height="120" rx="8" fill="${pool?"var(--ox)":"var(--paper)"}" opacity="${pool?.55:1}" stroke="var(--ink)" stroke-width="1.5"/>`+
+  `<path d="M${x} ${y+48} c-6 -8 -16 -4 -12 6 c3 7 12 12 12 12 c0 0 9 -5 12 -12 c4 -10 -6 -14 -12 -6z" fill="var(--ox)"/>`; }
+function bpTrace(n){ // pressure over time: flat, dip at step 3, recovery at 7
+  const x0=470,y0=520,w=420; let pts=`M${x0} ${y0}`;
+  if(n>=3) pts+=` L${x0+120} ${y0} C${x0+150} ${y0} ${x0+160} ${y0+50} ${x0+190} ${y0+50}`;
+  if(n>=7) pts+=` C${x0+240} ${y0+50} ${x0+260} ${y0+4} ${x0+w} ${y0}`; else if(n>=3) pts+=` L${x0+260} ${y0+50}`;
+  return `<line x1="${x0}" y1="${y0}" x2="${x0+w}" y2="${y0}" stroke="var(--line)" stroke-dasharray="4 4"/>`+T(x0,y0-14,"arterial pressure",{size:12,fill:"var(--mute)"})+`<path d="${pts}" fill="none" stroke="var(--ox)" stroke-width="3"/>`; }
+function laborPic(n){ let s=`<path d="M420 300 C380 300 360 400 420 470 C470 520 560 520 610 470 C670 400 650 300 610 300 Z" fill="var(--tint)" stroke="var(--ink)" stroke-width="1.5"/>`+T(515,290,"uterus",{size:13,anchor:"middle",fill:"var(--mute)"})+
+  `<circle cx="515" cy="${n>=6?560:440}" r="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>`+T(560,470+ (n>=6?120:0),n>=6?"delivered":"baby's head",{size:12,fill:"var(--mute)"})+
+  `<rect x="495" y="${n>=6?520:490}" width="40" height="14" fill="${n>=1&&n<6?"var(--ox)":"var(--paper)"}" stroke="var(--ink)"/>`+T(470,640,"cervix",{size:12,fill:"var(--mute)"});
+  s+=`<circle cx="760" cy="200" r="34" fill="var(--paper)" stroke="var(--ink)"/>`+T(760,205,"brain",{size:12,anchor:"middle",fill:"var(--mute)"});
+  if(n>=2 && n<6) s+=`<path d="M540 500 C700 500 760 360 760 238" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#ah)"/>`+T(700,420,"stretch signals",{size:12,fill:"var(--mute)"});
+  if(n>=3 && n<6) s+=`<path d="M726 210 C620 220 600 260 580 300" fill="none" stroke="var(--ox)" stroke-width="2" marker-end="url(#aho)"/>`+T(600,240,"oxytocin",{size:13,fill:"var(--ox)",w:600});
+  const lvl = n<3?0 : n===3?.3 : n===4?.5 : n===5?.9 : .1;
+  s+=`<rect x="860" y="330" width="40" height="200" fill="var(--paper)" stroke="var(--line)"/><rect x="860" y="${530-lvl*200}" width="40" height="${lvl*200}" fill="var(--ox)"/>`+T(880,555,"oxytocin",{size:12,anchor:"middle",fill:"var(--mute)"});
+  if(n>=4 && n<6) s+=`<path d="M440 330 q75 -40 150 0" fill="none" stroke="var(--ox)" stroke-width="3"><animate attributeName="opacity" values="1;.2;1" dur="${n===5?.8:1.6}s" repeatCount="indefinite"/></path>`+T(515,360,"stronger contractions",{size:13,anchor:"middle",fill:"var(--ox)",w:600});
+  return s; }
+PICS.shock = () => `<circle cx="420" cy="360" r="160" fill="none" stroke="var(--ox)" stroke-width="2" stroke-dasharray="8 6"><animateTransform attributeName="transform" type="rotate" from="0 420 360" to="-360 420 360" dur="16s" repeatCount="indefinite"/></circle>`+
+  `<path d="M420 330 c-30 -40 -90 -20 -70 30 c14 34 70 70 70 70 c0 0 56 -36 70 -70 c20 -50 -40 -70 -70 -30z" fill="var(--ox)" opacity=".55"/>`+T(420,560,"a vicious cycle: each turn makes the next worse",{size:15,anchor:"middle",fill:"var(--ox)",w:600})+at(4,T(420,600,"Breaking the cycle is the goal of treatment.",{size:15,anchor:"middle",w:600}));
+PICS.oxy = () => `<g transform="translate(-80 0)">${laborPic(5)}</g>`+at(0,`<g transform="translate(150 180)"><rect x="0" y="0" width="120" height="28" rx="4" fill="var(--paper)" stroke="var(--ink)"/><rect x="8" y="5" width="70" height="18" fill="var(--ox)" opacity=".6"/><rect x="120" y="10" width="44" height="8" fill="var(--ink)"/></g>`+T(150,240,"IV oxytocin (Pitocin)",{size:14,fill:"var(--ox)",w:600}));
+
+function drawExt(v, st){
+  let s="";
+  switch(v.s){
+  case "c5open":
+    s+=at(2,eyebrow(80,96,"BIO 005 · L01 · C005")+T(80,150,"Negative and positive feedback",{size:34,w:600}));
+    s+=at(0,`<circle cx="330" cy="420" r="110" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M440 420 C440 480 400 520 340 530" fill="none" stroke="var(--ox)" stroke-width="3" marker-end="url(#aho)"/>`+T(330,425,"pulls back",{size:16,anchor:"middle",w:600})+T(330,580,"calms things down",{size:15,anchor:"middle",fill:"var(--mute)"}));
+    s+=at(1,`<path d="M900 420 m-20 0 a20 20 0 1 1 40 0 a40 40 0 1 1 -80 0 a60 60 0 1 1 120 0 a80 80 0 1 1 -160 0 a100 100 0 1 1 200 0" fill="none" stroke="var(--ox)" stroke-width="2.5" stroke-dasharray="1400" stroke-dashoffset="1400"><animate attributeName="stroke-dashoffset" from="1400" to="0" dur="2.5s" begin=".2s" fill="freeze"/></path>`+T(900,580,"builds until something stops it",{size:15,anchor:"middle",fill:"var(--mute)"}));
+    break;
+  case "c5setup": {
+    s+=eyebrow(80,96,"Silverthorn Ch. 1 · feedback loops");
+    const gx=640, gy=180, gw=560, gh=300, mid=gy+gh/2;
+    s+=`<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="var(--paper)" stroke="var(--line)"/><line x1="${gx}" y1="${mid}" x2="${gx+gw}" y2="${mid}" stroke="var(--gold)" stroke-width="2"/>`+T(gx+gw+6,mid+4,"setpoint",{size:12});
+    s+=at(0,`<path d="M${gx} ${mid} L${gx+120} ${mid} L${gx+170} ${mid+70} C${gx+230} ${mid+70} ${gx+260} ${mid+6} ${gx+gw} ${mid}" fill="none" stroke="var(--ink)" stroke-width="3"/>`+T(80,200,"Negative feedback",{size:22,w:600})+TW(80,232,"The response opposes the change and moves the variable back. It stabilizes.",480,{size:16}));
+    s+=at(1,`<path d="M${gx} ${mid} L${gx+120} ${mid} C${gx+220} ${mid-30} ${gx+300} ${mid-80} ${gx+gw-20} ${gy+10}" fill="none" stroke="var(--ox)" stroke-width="3"/>`+T(80,320,"Positive feedback",{size:22,w:600,fill:"var(--ox)"})+TW(80,352,"The response reinforces the change and pushes it farther. It amplifies.",480,{size:16}));
+    s+=at(2,T(80,450,"The trap: negative means direction, not decrease.",{size:18,w:600,fill:"var(--ox)"}));
+    s+=at(3,TW(80,484,"A negative feedback response can raise a value, if the rise opposes the change that started the loop.",480,{size:15}));
+    s+=at(4,T(640,560,"Negative feedback loops are homeostatic. Positive feedback loops are not.",{size:17,w:600}));
+    break; }
+  case "stand": {
+    const n=v.n; s+=eyebrow(40,72,"Negative feedback after standing · Silverthorn Ch. 15, baroreceptor reflex");
+    s+=standPic(n)+chainR(STAND.slice(0,n), STAND.slice(0,n).map((_,i)=>i<n-1?-1:0), {});
+    if(n===7){ s+=at(1,T(470,668,"Heart rate went up, but the rise opposed the fall in pressure: negative feedback.",{size:15,w:600,fill:"var(--ox)"}))+at(2,T(470,696,"Its limit: it corrects a change only after the change starts.",{size:14,fill:"var(--mute)"})); }
+    break; }
+  case "labor": {
+    const n=v.n; s+=eyebrow(40,72,"Positive feedback in labor")+laborPic(n)+chainR(LABOR.slice(0,n), LABOR.slice(0,n).map((_,i)=>i<n-1?-1:0), {});
+    if(n===5) s+=at(1,T(300,118,"Each round makes the next one stronger: positive feedback.",{size:16,w:600,fill:"var(--ox)"}));
+    if(n===6){ s+=at(0,T(300,118,"It can't shut itself off. Something outside the loop has to end it.",{size:16,w:600,fill:"var(--ox)"}))+at(2,T(300,144,"Used for events that must finish fast: labor, blood clotting.",{size:14,fill:"var(--mute)"})); }
+    break; }
+  case "model5": {
+    s+=eyebrow(80,72,"Model answer");
+    const cols=[["Negative: opposes the change",["Stand up: ↓ blood pressure","↓ Baroreceptor firing","↑ Sympathetic, ↓ parasympathetic","↑ Heart rate and resistance","Pressure returns toward baseline"],"var(--ink)"],
+                ["Positive: reinforces the change",["Cervical stretch","Oxytocin released","Stronger contractions","More stretch, more oxytocin","Delivery removes the stretch: loop ends"],"var(--ox)"]];
+    cols.forEach((c,ci)=>{ const x=ci?680:100; s+=at(0,T(x,120,c[0],{size:20,w:600,fill:c[2]}),ci*.2);
+      c[1].forEach((t,i)=>{ const y=150+i*96; s+=at(0,`<rect x="${x}" y="${y}" width="500" height="58" rx="4" fill="var(--paper)" stroke="var(--line)"/>`+T(x+20,y+36,t,{size:19})+(i<4?arrowD(x+250,y+60,x+250,y+94):""),.4+ci*.2+i*.9); });
+      if(ci) s+=at(0,`<path d="M${x+505} ${150+3*96+29} C${x+560} ${150+3*96} ${x+560} ${150+2*96+58} ${x+505} ${150+2*96+29}" fill="none" stroke="var(--ox)" stroke-width="2" marker-end="url(#aho)"/>`,4.6); });
+    s+=at(1,T(640,700,"Did you judge each loop by direction, not by whether something went up?",{size:17,anchor:"middle",fill:"var(--mute)"}));
+    break; }
+  case "try5": {
+    const loop=st.loop||"neg", stop=st.stop||"yes";
+    s+=eyebrow(40,72,"Try it · negative or positive?");
+    const gx=120, gy=150, gw=1040, gh=380, mid=gy+gh/2;
+    s+=`<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="var(--paper)" stroke="var(--line)"/><line x1="${gx}" y1="${mid}" x2="${gx+gw}" y2="${mid}" stroke="var(--gold)" stroke-width="2"/>`+T(gx+6,mid-8,"start",{size:12});
+    if(loop==="neg") s+=`<path d="M${gx} ${mid} L${gx+200} ${mid} L${gx+260} ${mid+90} C${gx+360} ${mid+90} ${gx+420} ${mid+8} ${gx+gw} ${mid}" fill="none" stroke="var(--ink)" stroke-width="3"/>`+T(gx,gy+gh+40,"Negative: the response pushes the variable back toward where it started.",{size:16,w:600});
+    else if(stop==="yes") s+=`<path d="M${gx} ${mid} L${gx+200} ${mid} C${gx+350} ${mid-40} ${gx+480} ${mid-150} ${gx+560} ${gy+10} L${gx+600} ${mid} L${gx+gw} ${mid}" fill="none" stroke="var(--ox)" stroke-width="3"/>`+T(gx+590,gy+30,"stopping event",{size:13,fill:"var(--ox)",w:600})+T(gx,gy+gh+40,"Positive: each round amplifies, until a stopping event (delivery) ends the loop.",{size:16,w:600,fill:"var(--ox)"});
+    else s+=`<path d="M${gx} ${mid} L${gx+200} ${mid} C${gx+380} ${mid-40} ${gx+600} ${mid-140} ${gx+gw-10} ${gy+4}" fill="none" stroke="var(--ox)" stroke-width="3"/>`+T(gx,gy+gh+40,"Positive with no stopping event: it keeps building. In disease, this is a vicious cycle.",{size:16,w:600,fill:"var(--ox)"});
+    break; }
+  }
+  return s;
+}
+/* C005 journal-figure overrides */
+function person(x,y,pool){ const f="url(#g-skin)", st="#8A8278";
+  let s=`<g filter="url(#fsh)"><circle cx="${x}" cy="${y}" r="22" fill="${f}" stroke="${st}"/><rect x="${x-7}" y="${y+18}" width="14" height="14" fill="${f}"/>
+   <path d="M${x-28} ${y+34} Q${x} ${y+26} ${x+28} ${y+34} L${x+30} ${y+138} Q${x} ${y+146} ${x-30} ${y+138} Z" fill="${f}" stroke="${st}"/>
+   <rect x="${x-26}" y="${y+140}" width="22" height="124" rx="10" fill="${f}" stroke="${st}"/><rect x="${x+4}" y="${y+140}" width="22" height="124" rx="10" fill="${f}" stroke="${st}"/></g>`;
+  // leg veins: fill with pooled blood after standing
+  [x-15,x+15].forEach(vx=>{ s+=`<rect x="${vx-4}" y="${y+150}" width="8" height="104" rx="4" fill="${pool?"url(#g-rbc)":"#D9C9BE"}" opacity="${pool?.9:.8}">${pool?`<animate attributeName="width" values="8;11;8" dur="2.4s" repeatCount="indefinite"/>`:""}</rect>`; });
+  // heart, aorta and carotid
+  s+=`<path d="M${x+2} ${y+60} C${x+10} ${y+40} ${x+24} ${y+40} ${x+20} ${y+30} C${x+16} ${y+22} ${x+8} ${y+22} ${x+8} ${y+8}" fill="none" stroke="#7A2A2A" stroke-width="3"/>`+
+     heartF(x+1,y+62,.13);
+  return s; }
+function brainSmall(cx,cy){ return `<g filter="url(#fsh)"><path d="M${cx-46} ${cy+6} C${cx-50} ${cy-30} ${cx-10} ${cy-44} ${cx+14} ${cy-38} C${cx+44} ${cy-32} ${cx+52} ${cy-4} ${cx+40} ${cy+14} L${cx-30} ${cy+18} C${cx-40} ${cy+18} ${cx-46} ${cy+14} ${cx-46} ${cy+6}Z" fill="url(#g-cell)" stroke="#8A8278"/></g>`+
+  `<circle cx="${cx-4}" cy="${cy+14}" r="7" fill="var(--ox)" opacity=".85"/><path d="M${cx-4} ${cy+20} v10" stroke="#8A8278" stroke-width="3"/><circle cx="${cx-4}" cy="${cy+36}" r="8" fill="url(#g-gold)" stroke="#7E5A22"/>`; }
+function laborPic(n){
+  let s=`<g filter="url(#fsh)"><path d="M420 300 C380 300 360 400 420 470 C470 520 560 520 610 470 C670 400 650 300 610 300 Z" fill="url(#g-muscle)" opacity=".9" stroke="#4A1515"/>
+   <path d="M432 318 C404 320 392 400 436 456 C476 494 554 494 594 456 C638 400 626 320 598 318 Z" fill="#F4ECE4"/></g>`+T(515,290,"uterus",{size:13,anchor:"middle",fill:"var(--mute)"});
+  const hy = n>=6?566:440;
+  if(n<6) s+=`<ellipse cx="515" cy="372" rx="58" ry="46" fill="url(#g-skin)" stroke="#8A8278"/>`; // fetal body above the head
+  s+=`<g filter="url(#fsh)"><circle cx="515" cy="${hy}" r="34" fill="url(#g-skin)" stroke="#8A8278"/></g>`+(n>=6? T(560,590,"delivered",{size:12,fill:"var(--mute)"}) : T(372,446,"baby's head",{size:12,anchor:"end",fill:"var(--mute)"})+lead(376,442,482,440));
+  s+=`<rect x="493" y="${n>=6?520:488}" width="44" height="16" rx="6" fill="${n>=1&&n<6?"url(#g-rbcF)":"#E9DCCF"}" stroke="#8A8278"/>`+T(470,640,"cervix",{size:12,fill:"var(--mute)"});
+  s+=brainSmall(760,200)+T(820,196,"hypothalamus",{size:12,fill:"var(--mute)"})+T(780,244,"posterior pituitary",{size:12,fill:"var(--mute)"});
+  if(n>=2 && n<6) s+=`<path d="M540 500 C700 500 760 360 756 222" fill="none" stroke="#7A6E62" stroke-width="2" marker-end="url(#ah)"/>`+T(700,420,"stretch signals",{size:12,fill:"var(--mute)"});
+  if(n>=3 && n<6){ s+=`<path d="M748 240 C640 250 600 270 580 300" fill="none" stroke="var(--ox)" stroke-width="2" marker-end="url(#aho)"/>`+T(600,256,"oxytocin",{size:13,fill:"var(--ox)",w:600});
+    for(let i=0;i<4;i++) s+=`<g opacity="0"><circle r="5" fill="url(#g-gold)" stroke="#7E5A22"/><animate attributeName="opacity" values="0;1;1;0" dur="2.4s" begin="${i*.6}s" repeatCount="indefinite"/><animateMotion dur="2.4s" begin="${i*.6}s" repeatCount="indefinite" path="M748 240 C640 250 600 270 580 300"/></g>`; }
+  const lvl = n<3?0 : n===3?.3 : n===4?.5 : n===5?.9 : .1;
+  s+=`<rect x="860" y="330" width="40" height="200" rx="20" fill="url(#g-vessel)" stroke="#BDB4A6" filter="url(#fsh)"/><rect x="866" y="${528-lvl*196}" width="28" height="${lvl*196}" rx="12" fill="url(#g-gold)"/>`+T(880,555,"oxytocin",{size:12,anchor:"middle",fill:"var(--mute)"});
+  if(n>=4 && n<6) s+=`<path d="M424 330 q91 -48 182 0" fill="none" stroke="var(--ox)" stroke-width="4"><animate attributeName="opacity" values="1;.2;1" dur="${n===5?.8:1.6}s" repeatCount="indefinite"/></path>`+T(372,340,"stronger contractions",{size:13,anchor:"end",fill:"var(--ox)",w:600});
+  return s; }
+function heartF(cx,cy,sc=1,o={}){ return `<g transform="translate(${cx} ${cy}) scale(${sc})"><g filter="url(#fsh)">
+  <path d="M-58 -150 L-58 -40 L-30 -40 L-30 -150 Z" fill="url(#g-vein)" stroke="#3A4249"/>
+  <path d="M-14 -40 C-18 -110 0 -140 40 -140 C80 -140 96 -112 96 -70 L96 -20 L72 -20 L72 -70 C72 -100 62 -116 40 -116 C16 -116 10 -96 12 -40 Z" fill="url(#g-art)" stroke="#4A1515"/>
+  <path d="M8 -128 l-4 -40 h18 l2 34 Z M34 -138 l0 -42 h18 l-2 42 Z M62 -130 l10 -40 h18 l-12 44 Z" fill="url(#g-art)" stroke="#4A1515"/>
+  <path d="M22 -36 C24 -70 40 -92 70 -98 L104 -102 L106 -82 L76 -78 C58 -74 48 -58 48 -36 Z" fill="url(#g-vein)" stroke="#3A4249"/>
+  <path d="M-96 -30 C-118 -10 -112 40 -78 54 C-58 62 -40 40 -36 10 C-34 -18 -60 -46 -96 -30 Z" fill="url(#g-heart)" stroke="#3E1212"/>
+  <path d="M-70 20 C-80 70 -20 140 58 168 C92 140 120 70 108 4 C100 -30 64 -40 40 -34 C10 -40 -40 -30 -70 20 Z" fill="url(#g-heart)" stroke="#3E1212" stroke-width="1.5"/>
+  <path d="M84 -40 C104 -46 116 -30 104 -14 C96 -6 84 -14 84 -24 Z" fill="url(#g-heart)" stroke="#3E1212"/>
+  </g>
+  <path d="M40 -34 C36 20 40 90 58 166" fill="none" stroke="#E0B866" stroke-width="4" opacity=".9"/>
+  <path d="M-40 6 C-56 50 -30 100 10 140" fill="none" stroke="#E0B866" stroke-width="3.5" opacity=".9"/>
+  <path d="M40 -34 C70 -26 96 -10 104 10" fill="none" stroke="#E0B866" stroke-width="3" opacity=".9"/>
+  ${o.infarct?`<path d="M60 70 C82 60 102 76 96 104 C88 128 70 140 58 128 C50 110 48 84 60 70Z" fill="#D9CBB8" stroke="#8A6A5A" stroke-dasharray="3 3" opacity=".95"/>`:""}</g>`; }
+PICS.shock = () => `<circle cx="420" cy="360" r="190" fill="none" stroke="var(--ox)" stroke-width="2.5" stroke-dasharray="10 8"><animateTransform attributeName="transform" type="rotate" from="0 420 360" to="-360 420 360" dur="16s" repeatCount="indefinite"/></circle>`+
+  heartF(420,360,1.0,{infarct:true})+T(90,214,"superior vena cava",{size:12,fill:"var(--mute)"})+lead(228,210,366,232)+T(640,200,"aorta",{size:12,fill:"var(--mute)"})+lead(636,196,500,228)+T(640,266,"pulmonary trunk",{size:12,fill:"var(--mute)"})+lead(636,262,512,264)+T(90,336,"right atrium",{size:12,fill:"var(--mute)"})+lead(186,332,330,340)+T(90,424,"coronary arteries",{size:12,fill:"var(--mute)"})+lead(220,420,384,412)+T(640,470,"damaged left ventricle",{size:12,fill:"var(--mute)"})+lead(636,466,512,460)+
+  T(420,600,"a vicious cycle: each turn makes the next worse",{size:15,anchor:"middle",fill:"var(--ox)",w:600})+at(4,T(420,640,"Breaking the cycle is the goal of treatment.",{size:15,anchor:"middle",w:600}));
+function ivBag(x,y){ return `<g filter="url(#fsh)"><path d="M${x} ${y} h70 v80 c0 18 -14 26 -35 26 c-21 0 -35 -8 -35 -26z" fill="url(#g-vessel)" stroke="#8A8278"/><rect x="${x+8}" y="${y+40}" width="54" height="56" rx="8" fill="url(#g-gold)" opacity=".75"/><rect x="${x+28}" y="${y+104}" width="14" height="20" fill="#9E9686"/></g>`+
+  `<path d="M${x+35} ${y+124} C${x+35} ${y+200} ${x+140} ${y+150} ${x+200} ${y+190}" fill="none" stroke="#9E9686" stroke-width="3"/>`+T(x+35,y-10,"IV oxytocin (Pitocin)",{size:14,anchor:"middle",fill:"var(--ox)",w:600}); }
+PICS.oxy = () => `<g transform="translate(-80 0)">${laborPic(5)}</g>`+at(0,ivBag(110,150));
+
+// ---- standing up: lie -> stand, then the baroreceptor reflex (Silverthorn Ch. 15; OpenStax A&P 20.4)
+const NECK=[182,252], ARCH=[186,292], HRT=[171,307];
+function spikes(x,y,w,gap,lab,col){ let s=`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" stroke="#B9B2A6"/>`;
+  for(let px=x+8;px<x+w;px+=gap) s+=`<path d="M${px} ${y} l3 -22 l3 26 l3 -4" fill="none" stroke="${col}" stroke-width="2"/>`;
+  return s+T(x,y+22,lab,{size:13,fill:"var(--mute)"}); }
+function sinusInset(cx,cy){ // carotid bifurcation, sinus bulge with stretch-sensitive nerve endings
+  let s=`<circle cx="${cx}" cy="${cy}" r="92" fill="#fff" stroke="#8A8278" stroke-width="1.5" filter="url(#fsh)"/>`+
+   `<path d="M${cx-14} ${cy+92} L${cx-14} ${cy+10} C${cx-14} ${cy-14} ${cx-40} ${cy-30} ${cx-50} ${cy-74} L${cx-30} ${cy-80} C${cx-22} ${cy-44} ${cx-2} ${cy-26} ${cx+4} ${cy-14} C${cx+12} ${cy-30} ${cx+26} ${cy-56} ${cx+30} ${cy-84} L${cx+50} ${cy-80} C${cx+46} ${cy-46} ${cx+20} ${cy-6} ${cx+18} ${cy+10} L${cx+18} ${cy+92} Z" fill="url(#g-art)" stroke="#4A1515"/>`+
+   `<ellipse cx="${cx-26}" cy="${cy-36}" rx="20" ry="26" fill="url(#g-art)" stroke="#4A1515"/>`;
+  for(let i=0;i<5;i++){ const a=-2.2+i*.45; s+=`<path d="M${cx-60} ${cy-60} Q${cx-40+Math.cos(a)*6} ${cy-40} ${cx-26+Math.cos(a)*16} ${cy-36+Math.sin(a)*20}" fill="none" stroke="#C9A14A" stroke-width="2"/>`; }
+  s+=`<path d="M${cx-60} ${cy-60} C${cx-74} ${cy-70} ${cx-80} ${cy-80} ${cx-86} ${cy-90}" fill="none" stroke="#C9A14A" stroke-width="3"/>`;
+  return s+T(cx,cy+112,"carotid sinus",{size:14,anchor:"middle",w:600})+T(cx+58,cy-44,"stretch",{size:12,fill:"var(--mute)"})+T(cx+58,cy-28,"receptors",{size:12,fill:"var(--mute)"}); }
+function standPic(n){
+  let s="";
+  const body = `<g transform="scale(1.5)">${person(0,-264,n>=1)}</g>`;
+  if(n===1){ // lying down, then rotate up to standing around the feet; then the leg veins fill
+    s+=`<g opacity="1"><rect x="150" y="614" width="470" height="18" rx="6" fill="#E6DED2" stroke="#BDB4A6"/><animate attributeName="opacity" from="1" to="0" begin="1.9s" dur=".5s" fill="freeze"/></g>`;
+    s+=`<g transform="translate(170 610)"><g transform="rotate(90)"><animateTransform attributeName="transform" type="rotate" from="90" to="0" begin=".6s" dur="1.4s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>${body}</g></g>`;
+    s+=`<g opacity="1">${T(400,590,"lying down",{size:15,anchor:"middle",fill:"var(--mute)"})}<animate attributeName="opacity" from="1" to="0" begin=".6s" dur=".4s" fill="freeze"/></g>`;
+    s+=`<g opacity="0">${T(240,520,"blood pools in the leg veins",{size:15,fill:"var(--ox)",w:600})}${lead(238,515,196,520)}<animate attributeName="opacity" from="0" to="1" begin="2.4s" dur=".5s" fill="freeze"/></g>`;
+  } else {
+    s+=`<g transform="translate(170 610)">${body}</g>`;
+    s+=T(240,520,"blood pooled in the leg veins",{size:14,fill:"var(--mute)"})+lead(238,515,196,520);
+  }
+  s+=bpTrace2(n,430,560,440);
+  if(n>=2){ const fast=n>=6; s+=`<circle cx="${HRT[0]}" cy="${HRT[1]}" r="20" fill="none" stroke="var(--ox)" stroke-width="2"><animate attributeName="r" values="16;26;16" dur="${fast?.55:1.1}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0;.9" dur="${fast?.55:1.1}s" repeatCount="indefinite"/></circle>`+
+    T(224,336,fast?"heart rate ↑":"stroke volume ↓",{size:14,fill:"var(--ox)",w:600}); }
+  if(n>=4){ // baroreceptors fire less: inset of the carotid sinus, two spike trains, afferent signal to the medulla
+    s+=`<circle cx="${NECK[0]}" cy="${NECK[1]}" r="6" fill="var(--gold)" stroke="#7E5A22"/><circle cx="${ARCH[0]}" cy="${ARCH[1]}" r="6" fill="var(--gold)" stroke="#7E5A22"/>`+
+       lead(NECK[0]+6,NECK[1]-2,340,250)+T(196,300,"aortic arch",{size:12,fill:"var(--mute)"});
+    s+=sinusInset(430,250);
+    s+=spikes(570,300,230,15,"lying down: steady firing","#8A8278")+spikes(570,352,230,48,"after standing: fewer impulses","var(--ox)");
+    s+=brainSmall(770,196)+T(770,252,"medulla",{size:13,anchor:"middle",w:600});
+    const aff="M500 184 C570 140 660 150 716 196";
+    s+=`<path d="${aff}" fill="none" stroke="#C9A14A" stroke-width="2.5" marker-end="url(#ah)"/>`+T(540,140,"sensory nerves IX and X",{size:12,fill:"var(--mute)"});
+    s+=`<g opacity="0"><circle r="5" fill="#C9A14A" stroke="#7E5A22"/><animate attributeName="opacity" values="0;1;1;0" dur="2.2s" repeatCount="indefinite"/><animateMotion dur="2.2s" repeatCount="indefinite" path="${aff}"/></g>`; }
+  if(n>=5){ const eff="M812 210 C890 300 880 420 740 428 C560 436 330 430 198 322";
+    s+=`<path d="${eff}" fill="none" stroke="var(--ox)" stroke-width="2.5" marker-end="url(#aho)"/>`+T(250,462,"sympathetic ↑   parasympathetic (vagus) ↓",{size:14,fill:"var(--ox)",w:600});
+    for(let i=0;i<3;i++) s+=`<g opacity="0"><circle r="5" fill="var(--ox)" stroke="#fff"/><animate attributeName="opacity" values="0;1;1;0" dur="1.6s" begin="${i*.5}s" repeatCount="indefinite"/><animateMotion dur="1.6s" begin="${i*.5}s" repeatCount="indefinite" path="${eff}"/></g>`; }
+  if(n>=6){ // arteriole narrows
+    s+=`<rect x="700" y="486" width="180" height="40" rx="20" fill="url(#g-vessel)" stroke="#BDB4A6"/><rect x="706" y="494" width="168" height="24" rx="12" fill="url(#g-rbc)"><animate attributeName="height" from="24" to="10" dur="1.4s" fill="freeze"/><animate attributeName="y" from="494" to="501" dur="1.4s" fill="freeze"/></rect>`+T(790,478,"arterioles constrict",{size:13,anchor:"middle",fill:"var(--ox)",w:600}); }
+  return s; }
+function bpTrace2(n,x0,y0,w){ let pts=`M${x0} ${y0}`;
+  if(n>=3) pts+=` L${x0+120} ${y0} C${x0+150} ${y0} ${x0+160} ${y0+50} ${x0+190} ${y0+50}`;
+  if(n>=7) pts+=` C${x0+240} ${y0+50} ${x0+260} ${y0+4} ${x0+w} ${y0}`; else if(n>=3) pts+=` L${x0+260} ${y0+50}`;
+  return `<line x1="${x0}" y1="${y0}" x2="${x0+w}" y2="${y0}" stroke="var(--line)" stroke-dasharray="4 4"/>`+T(x0,y0-12,"arterial pressure",{size:13,fill:"var(--mute)"})+(n>=3?T(x0+192,y0+76,"dip",{size:13,fill:"var(--ox)"}):"")+`<path d="${pts}" fill="none" stroke="var(--ox)" stroke-width="3"/>`; }
+
+const LSN = {"explain": {"prompt": "Why is the heart rate rise after standing negative feedback, even though something went up?", "tip": "Then explain why labor needs delivery to end it."}, "draw": {"p1": "Draw the standing-up loop with a return arrow. Label whether it opposes or reinforces the first change.", "p2": "Draw the labor loop as a spiral that gets wider each turn, and mark delivery as the stopping event. Beside it, draw the cardiogenic shock loop with no stopping event, and label it harmful.", "next": "Next: L02 Control pathways and mass balance"}, "study": {"head": "Judge every loop by direction.", "steps": ["Find the variable being defended", "Did the response push it back?", "Back: negative", "Farther: positive", "Positive? Name its stopping event"], "note": "An increase is not automatically positive feedback."}, "chains": {"shock": {"title": "Case 1 \u00b7 Cardiogenic shock, a harmful positive loop", "pic": "shock", "gap": 80, "items": ["Heart injury weakens contraction", "\u2193 Stroke volume", "\u2193 Cardiac output", "\u2193 Arterial pressure", "\u2193 Coronary perfusion pressure", "\u2193 O2 to heart muscle", "Contraction weakens further: around again"], "show": [1, 1, 1, 1, 2, 3, 3]}, "oxy": {"title": "Case 2 \u00b7 Oxytocin as a drug", "pic": "oxy", "gap": 80, "items": ["IV oxytocin (Pitocin) enters the blood", "Uterine oxytocin receptors activated", "\u2191 Contraction force", "\u2191 Cervical stretch", "The body's own oxytocin adds to it", "Labor progresses", "Delivery ends the loop"], "show": [0, 0, 1, 1, 1, 1, 2]}}, "check": null, "try": {"groups": [{"key": "loop", "label": "Loop type", "opts": [["neg", "Negative"], ["pos", "Positive"]]}, {"key": "stop", "label": "Stopping event", "opts": [["yes", "Delivery happens"], ["no", "No stopping event"]]}]}}; const PREDICT = [{"q": "Your heart rate rises after you stand up. Is that negative or positive feedback?", "optsAt": 1, "at": {"D": 1, "A": 2, "B": 3, "C": 4}, "opts": [["A", "Positive, because heart rate went up", false, "This reads positive as increase. Judge by direction, not by whether a value rose."], ["B", "Positive, because the response made the change bigger", false, "The response made the dip in pressure smaller, not bigger."], ["C", "Neither, because heart rate isn't a regulated variable", false, "Heart rate is part of the response. The regulated variable here is blood pressure."], ["D", "Negative, because the rise opposes the fall in blood pressure", true, "Blood pressure is the variable being defended, and the faster heart rate pushes it back toward where it started."]]}, {"q": "Take away delivery. What happens to the labor loop?", "optsAt": 0, "at": {"C": 1, "A": 3, "D": 3, "B": 4}, "opts": [["A", "It stops on its own after a few contractions", false, "A positive loop can't end itself. Something outside the loop has to stop it."], ["B", "It reverses into negative feedback", false, "The direction of a loop doesn't flip on its own."], ["C", "It keeps building, because nothing inside the loop can end it", true, "Every round feeds the next. In a stalled delivery, the care team steps in from outside the loop, often with a cesarean delivery."], ["D", "Oxytocin release stops because the pituitary runs out", false, "This also imagines the loop ending itself, which positive feedback can't do."]]}];
+document.body.insertAdjacentHTML("afterbegin", '<svg aria-hidden="true" width="0" height="0" style="position:absolute">'+DEFS+'</svg>');
+
+const CASES = [{"tab": "Negative feedback", "init": {"loop": "neg", "stop": "yes"}, "steps": [{"title": "Standing up: the baroreceptor reflex", "walk": {"s": "stand"}, "texts": ["You stand up quickly, and gravity pulls blood into the veins of your legs.", "Less blood returns to the heart, so each beat pumps out less. Stroke volume falls.", "Arterial blood pressure dips for a moment.", "Baroreceptors in the carotid sinus and aortic arch are stretch sensors. With less stretch, they fire less.", "The cardiovascular control center in the brainstem raises sympathetic output and lowers parasympathetic output.", "Heart rate rises, and arterioles constrict, which raises vascular resistance.", "Blood pressure moves back toward normal. Heart rate went up, but that rise opposed the fall in pressure."], "notes": [["Pooling", "standing pulls blood into the leg veins"], ["\u2193 Stroke volume", "less venous return"], ["\u2193 Arterial pressure", "a brief dip"], ["Baroreceptors", "carotid sinus and aortic arch; fire less"], ["Brainstem", "\u2191 sympathetic, \u2193 parasympathetic"], ["\u2191 Heart rate", "and arterioles constrict"], ["Negative feedback", "the response opposes the change, even when a value rises"]], "q": "Heart rate went up. Is this negative or positive feedback?", "opts": [["Positive, because heart rate rose", false, "Judge by direction, not by whether a value rose."], ["Negative, because the rise opposes the fall in blood pressure", true, "Right. Blood pressure is the variable being defended, and it goes back toward where it started."], ["Neither", false, "It's a classic negative feedback loop."]]}]}, {"tab": "Positive feedback", "init": {"loop": "neg", "stop": "yes"}, "steps": [{"title": "Labor", "walk": {"s": "labor"}, "texts": ["Late in pregnancy, the baby's head presses against the cervix and stretches it.", "Stretch receptors send signals to the hypothalamus.", "The posterior pituitary releases oxytocin.", "Oxytocin makes the uterine muscle contract more strongly.", "Stronger contractions push the head harder, which means more stretch and more oxytocin. Each round makes the next one stronger.", "The loop can't shut itself off. Delivery removes the stretch, and the loop stops."], "notes": [["Cervical stretch", "starts the loop"], ["Hypothalamus", "receives the stretch signals"], ["Oxytocin", "from the posterior pituitary"], ["\u2191 Contractions", "oxytocin strengthens uterine muscle"], ["Positive feedback", "each round amplifies the next"], ["Stopping event", "delivery ends the loop"]], "q": "What ends the labor loop?", "opts": [["The loop slows down by itself", false, "A positive loop can't end itself."], ["The pituitary runs out of oxytocin", false, "That's not what stops it. Something outside the loop has to."], ["Delivery removes the stretch", true, "Right. Positive feedback needs an outside stopping event."]]}]}, {"tab": "Change the loop", "init": {"loop": "neg", "stop": "yes"}, "steps": [{"title": "A negative loop", "say": "Set the loop to negative.", "act": [["Negative", {"loop": "neg"}]], "need": {"loop": "neg"}, "note": ["Negative loop", "pushes the variable back toward where it started"], "q": "What does the response do to the variable?", "opts": [["Pushes it back toward where it started", true, "Right. Negative feedback stabilizes."], ["Pushes it farther away", false, "That's positive feedback."], ["Leaves it unchanged", false, "Watch the line: it dips, then comes back."]]}, {"title": "A positive loop with a stopping event", "say": "Switch to a positive loop that has a stopping event.", "act": [["Positive, with delivery", {"loop": "pos", "stop": "yes"}]], "need": {"loop": "pos", "stop": "yes"}, "note": ["Positive loop", "amplifies until an outside event stops it"], "q": "What happens to the variable?", "opts": [["It returns to the start right away", false, "A positive loop pushes it farther first."], ["It builds until the stopping event ends the loop", true, "Right. Delivery is the outside event that ends it."], ["It never changes", false, "Watch the line climb."]]}, {"title": "No stopping event", "say": "Now take the stopping event away.", "act": [["No stopping event", {"loop": "pos", "stop": "no"}]], "need": {"stop": "no"}, "note": ["Vicious cycle", "a positive loop with no stopping event keeps building"], "q": "What happens now?", "opts": [["It turns into negative feedback", false, "A loop doesn't flip direction on its own."], ["It stops after a few rounds", false, "Nothing inside the loop can stop it."], ["It keeps building. In disease this is a vicious cycle", true, "Right. That's why a care team has to step in from outside the loop."]]}]}, {"tab": "Cardiogenic shock", "init": {"loop": "neg", "stop": "yes"}, "steps": [{"title": "A harmful positive loop", "say": "After a large heart attack, the damaged heart pumps weakly.", "show": {"s": "cchain", "key": "shock"}, "note": ["Cardiogenic shock", "weak heart \u2192 \u2193 pressure \u2192 \u2193 coronary flow \u2192 weaker heart"], "q": "Why is cardiogenic shock a positive loop?", "opts": [["Each turn makes the next one worse", true, "Right. Lower pressure starves the heart muscle, which pumps even more weakly."], ["Heart rate goes up", false, "Judge by direction, not by a single value."], ["The body corrects the pressure", false, "That would be negative feedback. Here pressure keeps falling."]]}]}, {"tab": "IV oxytocin", "init": {"loop": "neg", "stop": "yes"}, "steps": [{"title": "Oxytocin as a drug", "say": "When labor needs to start or strengthen, clinicians can give oxytocin (Pitocin) through an IV.", "show": {"s": "cchain", "key": "oxy"}, "note": ["IV oxytocin", "adds to the body's own oxytocin; delivery still ends the loop"], "q": "What ends the loop when oxytocin is given as a drug?", "opts": [["Stopping the IV", false, "Stopping the drug slows things, but delivery is what ends the loop."], ["Delivery, same as before", true, "Right. The drug strengthens the loop, and delivery still ends it."], ["The pituitary shuts off", false, "The body's own oxytocin keeps adding to it until delivery."]]}]}], TRY = "try5", HIDE_BELOW = 560, EXPLORE = [{"key": "loop", "label": "Loop type", "opts": [["neg", "Negative"], ["pos", "Positive"]]}, {"key": "stop", "label": "Stopping event", "opts": [["yes", "Delivery happens"], ["no", "No stopping event"]]}], SHEET = ["In your own words, how do you tell negative feedback from positive feedback?", "Heart rate rises after you stand up. Explain why that's negative feedback even though something went up.", "Trace the labor loop and name its stopping event.", "Why is cardiogenic shock so dangerous?", "What does IV oxytocin add to the labor loop?"], COMP = "C005", DRAW = [{"t": "Drawing 1", "p": "A person going from lying down to standing, and the baroreceptor reflex that follows.", "check": ["Did you show blood **pooling in the leg veins**?", "Did you show **venous return** and **stroke volume** falling, then **arterial pressure** dipping?", "Did you draw baroreceptors in the **carotid sinus** and **aortic arch** firing **less**?", "Did you send the signal to the **medulla** (cardiovascular control center)?", "Did you show **sympathetic \u2191** and **parasympathetic \u2193**?", "Did you show **heart rate \u2191** and **arterioles constricting**, with pressure returning toward normal?"]}, {"t": "Drawing 2", "p": "The labor loop as positive feedback, with its stopping event.", "check": ["Did you show the baby's head **stretching the cervix**?", "Did you show stretch signals going to the **hypothalamus**?", "Did you show the **posterior pituitary** releasing **oxytocin**?", "Did you show oxytocin making **uterine contractions stronger**?", "Did you draw an arrow back to more stretch, so each round **amplifies**?", "Did you show **delivery** removing the stretch and ending the loop?"]}];
+const TABS = CASES.map(c=>c.tab).concat(["Change the variables","Note sheet"]);
+let ti = 0, si = 0, wn = 1, answered = false, st = {...(CASES[0].init||{})}, notes = [], done = new Set();
+const $ = id => document.getElementById(id);
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(COMP+":"+k)); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(COMP+":"+k, JSON.stringify(v)); }catch(e){} } };
+notes = store.get("notes") || []; (store.get("done")||[]).forEach(x=>done.add(x));
+function walkFX(svg){
+  const rects=[...svg.querySelectorAll('rect[x="930"][width="310"]')]; const r=rects[rects.length-1];
+  const lines=[...svg.querySelectorAll('line[marker-end="url(#ah)"]')].filter(l=>l.getAttribute('x1')==="1085" && l.getAttribute('x2')==="1085");
+  let add="";
+  if (r){ const x=+r.getAttribute('x'), y=+r.getAttribute('y'), h=+r.getAttribute('height'); r.setAttribute('stroke','#7A2A2A'); r.setAttribute('stroke-width','2');
+    add+=`<rect x="${x-5}" y="${y-5}" width="320" height="${h+10}" rx="8" fill="none" stroke="#B8924A" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;.9;0" dur="1.6s" begin=".4s" repeatCount="2"/></rect>`; }
+  if (lines.length){ const l=lines[lines.length-1], d=`M${l.getAttribute('x1')} ${l.getAttribute('y1')} V${l.getAttribute('y2')}`;
+    add+=`<path d="${d}" fill="none" stroke="#7A2A2A" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" from="100" to="0" dur=".7s" fill="freeze"/></path><circle r="6" fill="#7A2A2A" stroke="#fff" stroke-width="2"><animateMotion dur="1.2s" begin=".3s" repeatCount="indefinite" path="${d}"/></circle>`; }
+  if (add) svg.insertAdjacentHTML("beforeend", add); }
+
+const S_ = () => CASES[ti].steps[si];
+function figure(){
+  if (ti >= CASES.length){ if (ti===CASES.length) $("fig").innerHTML = (typeof customFig==="function" && customFig(null, st, true, true)) || draw({s:TRY},{state:st}); return; }
+  const S = S_();
+  const c = (typeof customFig==="function") ? customFig(S, st, answered, false) : null;
+  if (c){ $("fig").innerHTML = c; return; }
+  if (S.walk){ $("fig").innerHTML = draw({...S.walk, n: wn}, {}); walkFX($("fig").querySelector("svg")); return; }
+  if (S.show){ $("fig").innerHTML = draw(S.show, {}); return; }
+  let s = draw({s: TRY}, {state: st});
+  if (!answered && HIDE_BELOW) s = s.replace(/<text x="[\d.]+" y="([\d.]+)"[^>]*>[^<]*<\/text>/g, (m,y)=> (+y>=HIDE_BELOW ? "" : m));
+  $("fig").innerHTML = s;
+}
+function met(){ const S=S_(); if (S.walk) return wn>=S.texts.length; const n=S.need||{}; return Object.keys(n).every(k=>st[k]===n[k]); }
+function addNote(n){ if (!n || notes.some(x=>x[0]===n[0])) return; notes.push(n); store.set("notes",notes); drawNotes(n[0]); }
+function drawNotes(fresh){ $("notes").innerHTML = notes.length ? notes.map(n=>`<div class="note${n[0]===fresh?' new':''}"><b>${n[0]}</b><span>${n[1]}</span></div>`).join("") : '<p class="empty">Your notes appear here as you go.</p>'; }
+function tabs(){
+  $("tabs").innerHTML = TABS.map((t,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===ti}" aria-controls="panel" tabindex="${i===ti?0:-1}" class="tab${i===ti?' on':''}">${done.has(i)?'<span class="ck" aria-label="done">✓</span> ':''}${t}</button>`).join("");
+  $("tabs").querySelectorAll(".tab").forEach((b,i)=>{ b.onclick=()=>openTab(i); b.onkeydown=e=>{ if(e.key==="ArrowRight"){ openTab((i+1)%TABS.length); $("tab"+((i+1)%TABS.length)).focus(); } if(e.key==="ArrowLeft"){ const j=(i-1+TABS.length)%TABS.length; openTab(j); $("tab"+j).focus(); } }; }); }
+function openTab(i){ ti=i; si=0; wn=1; answered=false; st = i<CASES.length ? {...(CASES[i].init||{})} : (i===CASES.length ? {...(CASES[0].init||{})} : st);
+  const sheet = i===TABS.length-1; $("work-area").hidden = sheet; $("sheet").hidden = !sheet;
+  tabs(); if (sheet) drawSheet(); else { figure(); render(); } }
+function render(){
+  if (ti===CASES.length) return renderExplore();
+  const C = CASES[ti], S = S_();
+  $("stepNo").textContent = `${C.tab} · step ${si+1} of ${C.steps.length}`;
+  $("barFill").style.width = (100*(si + (S.walk ? (wn-1)/S.texts.length : (answered?1:0)))/C.steps.length) + "%";
+  $("title").textContent = S.title;
+  if (S.walk){ $("say").innerHTML = `<b>Part ${wn} of ${S.texts.length}.</b> ${S.texts[wn-1]}`; for (let i=0;i<wn;i++) addNote(S.notes[i]); } else $("say").textContent = S.say||"";
+  $("acts").innerHTML = S.walk ? (wn<S.texts.length ? `<button class="primary" id="wnext">Next part →</button>` : "") + (wn>1 ? ` <button id="wprev">← Previous part</button>` : "")
+                               : (S.act||[]).map((a,i)=>`<button class="primary" data-a="${i}">${a[0]}</button>`).join("");
+  if (S.walk){ const a=$("wnext"), b=$("wprev"); if(a) a.onclick=()=>{ wn++; figure(); render(); const x=$("wnext")||$("q"); if(x) x.focus(); }; if(b) b.onclick=()=>{ wn--; figure(); render(); }; }
+  else $("acts").querySelectorAll("button").forEach(b=>b.onclick=()=>{ Object.assign(st, S.act[+b.dataset.a][1]); figure(); render(); setTimeout(()=>{ const q=$("q"); if(q) q.focus(); },50); });
+  let html = "";
+  if (S.q && met()) html += `<div class="ask"><span class="askl">Your answer</span><p class="q" id="q" tabindex="-1">${S.q}</p><div class="opts" role="group" aria-label="Answer choices">` + S.opts.map((o,i)=>`<button class="opt" data-o="${i}">${o[0]}</button>`).join("") + `</div><p class="fb" id="fb" aria-live="polite"></p></div>`;
+  if (S.check) html += `<ul class="checks">` + S.check.map((c,i)=>`<li><label><input type="checkbox" data-c="${i}"> ${c}</label></li>`).join("") + `</ul>`;
+  $("work").innerHTML = html;
+  $("work").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ const o=S.opts[+b.dataset.o];
+    $("work").querySelectorAll(".opt").forEach(x=>x.classList.remove("right","wrong")); b.classList.add(o[1]?"right":"wrong");
+    $("fb").textContent = o[2]; $("fb").className = "fb " + (o[1]?"ok":"no");
+    if (o[1]){ answered = true; addNote(S.note); if (!S.walk) figure(); $("barFill").style.width=(100*(si+1)/C.steps.length)+"%"; $("next").disabled=false; $("next").focus(); } });
+  if (S.check) $("work").querySelectorAll("input").forEach(c=>c.onchange=()=>{ const all=[...$("work").querySelectorAll("input")].every(x=>x.checked); $("next").disabled=!all; });
+  const last = si===C.steps.length-1;
+  $("next").disabled = !answered && !(S.info); $("next").textContent = last ? (ti<CASES.length-1 ? "Next case →" : "Change the variables →") : "Next step →"; $("back").disabled = si===0;
+  $("reset").hidden = false;
+}
+function renderExplore(){
+  $("stepNo").textContent = "Your turn"; $("barFill").style.width = "100%"; $("title").textContent = "Change anything";
+  $("say").textContent = "Mix and match the settings. Watch the figure, then explain to yourself what happened and why.";
+  $("acts").innerHTML = ""; $("back").disabled = true; $("next").textContent = "Note sheet →"; $("next").disabled = false; $("reset").hidden = false;
+  $("work").innerHTML = EXPLORE.map(g=>`<div class="grp" role="group" aria-label="${g.label}"><span class="gl">${g.label}</span>${g.opts.map(o=>`<button class="tg" data-k="${g.key}" data-v="${o[0]}" aria-pressed="${(st[g.key]||g.opts[0][0])===o[0]}">${o[1]}</button>`).join("")}</div>`).join("");
+  $("work").querySelectorAll(".tg").forEach(b=>b.onclick=()=>{ st[b.dataset.k]=b.dataset.v; figure(); renderExplore(); });
+}
+function md(t){ return t.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"); }
+function finalFig(c){ // the figure each case ends on, for the packet
+  const steps=c.steps, S=steps[steps.length-1]; let state={...(c.init||{})};
+  steps.forEach(x=>{ if(x.need) Object.assign(state,x.need); else if(x.act&&x.act.length===1) Object.assign(state,x.act[0][1]); });
+  if (S.walk) return (typeof customFig==="function" && S.walk.s==="cool") ? draw({s:"cool", n:S.texts.length},{}) : draw({...S.walk, n:S.texts.length},{});
+  if (S.show) return draw(S.show,{});
+  const cf = (typeof customFig==="function") ? customFig(S, state, true, false) : null;
+  let s = cf || draw({s:TRY},{state});
+  if (HIDE_BELOW) s = s.replace(/<text x="[\d.]+" y="([\d.]+)"[^>]*>[^<]*<\/text>/g,(m,y)=>(+y>=HIDE_BELOW?"":m));
+  return s; }
+function drawSheet(){
+  const saved = store.get("pk") || {}; let n=0, k=0;
+  const inp = (lab, tall) => { const id="p"+(k++), v=(saved[id]||"").replace(/"/g,"&quot;");
+    const long = lab.length>26;
+    return `<div class="ln${long?" long":""}"><label for="${id}">${lab}</label><input id="${id}" value="${v}">${tall?`<input id="${id}b" aria-label="${lab} (continued)" value="${(saved[id+"b"]||"").replace(/"/g,"&quot;")}">`:""}</div>`; };
+  const secs = CASES.map((c,ci)=>{
+    let boxes="";
+    c.steps.forEach(S=>{
+      if (S.walk){ S.notes.forEach(nt=>{ n++; boxes+=`<div class="pbox"><div class="bh"><span class="bn">${n}</span><span>${nt[0]}</span></div>${inp("What happens here?")}${inp("Why does it matter?",true)}</div>`; });
+        if (S.q){ n++; boxes+=`<div class="pbox"><div class="bh"><span class="bn">${n}</span><span>Check yourself</span></div>${inp(S.q)}${inp("Why?",true)}</div>`; } }
+      else { n++; boxes+=`<div class="pbox"><div class="bh"><span class="bn">${n}</span><span>${S.title}</span></div>${S.act?inp("What did you change?"):""}${S.q?inp(S.q):inp("What happened?")}${inp("Why?",true)}</div>`; } });
+    const nid="pn"+ci;
+    return `<section class="psec"><h3>${ci===0?"The normal mechanism":"Case "+ci} · ${c.tab}</h3><figure class="pfig">${finalFig(c)}</figure><div class="pboxes">${boxes}</div>
+      <div class="pnotes"><label for="${nid}">My notes</label><textarea id="${nid}" rows="3">${(saved[nid]||"").replace(/</g,"&lt;")}</textarea></div></section>`; }).join("");
+  const put = SHEET.map((q,i)=>{ const id="pq"+i; return `<div class="pq"><label for="${id}"><b>${i+1}.</b> ${q}</label><textarea id="${id}" rows="3">${(saved[id]||"").replace(/</g,"&lt;")}</textarea></div>`; }).join("");
+  const draws = DRAW.map(d=>`<div class="pdraw"><b>${d.t}</b><div>${d.p}</div></div>`).join("");
+  const checks = DRAW.map(d=>`<div class="pbox"><b>${d.t}</b>${d.check.map(c=>`<div class="pck"><span aria-hidden="true">☐</span><span>${md(c)}</span></div>`).join("")}</div>`).join("");
+  $("sheet").innerHTML = `<div class="ptool"><button class="primary" id="printBtn" type="button">Print this packet</button></div>
+   <div class="packet"><div class="ptop"><div><p class="peb">BIO 005 · Guided practice note packet · ${COMP}</p><h2>${document.title.split(" · ")[0].replace(/^C\d+\s/,"")}</h2></div><div class="pname">Name ____________________</div></div>
+   <div class="phow"><b>How to use this packet.</b><ol><li>Print it, or type in it here. What you type saves on this device.</li><li>Each section matches a tab of the guided practice. The numbers follow the steps in order.</li><li>Fill each line in your own words, then draw from memory at the end. Finish it before class.</li></ol></div>
+   ${secs}
+   <section class="psec"><h3>Put it together</h3><div class="pqs">${put}</div></section>
+   <section class="psec"><h3>Draw it from memory</h3><p class="phow">Close the guided practice. Two drawings, two minutes each, then check them in a second color.</p>${draws}
+     <h3 style="margin-top:14px">Check your drawings</h3><p class="phow">Tick each box only if it is in your drawing <b>and</b> in the right place.</p><div class="pboxes">${checks}</div></section>
+   <p class="pfoot">Dr. Sharilyn Rennie · BIO 005 Human Physiology · Spring 2027 · Competency ${COMP}</p></div>`;
+  $("sheet").querySelectorAll("input,textarea").forEach(t=>t.oninput=()=>{ const s=store.get("pk")||{}; s[t.id]=t.value; store.set("pk",s); });
+  $("printBtn").onclick=()=>window.print();
+}
+$("next").onclick = () => {
+  if (ti===CASES.length){ openTab(TABS.length-1); return; }
+  const C = CASES[ti];
+  if (si < C.steps.length-1){ si++; answered=false; wn=1; render(); figure(); $("title").focus(); }
+  else { done.add(ti); store.set("done",[...done]); openTab(ti+1); $("title").focus(); } };
+$("back").onclick = () => { if (si>0){ si--; answered=true; const S=S_(); wn=S.walk? S.texts.length : 1; render(); figure(); } };
+$("reset").onclick = () => { st = {...((CASES[ti]||CASES[0]).init||{})}; if (ti<CASES.length){ si=0; wn=1; answered=false; } figure(); render(); };
+drawNotes(); openTab(0);
+
+</script><script>(function(){var id=(new URLSearchParams(location.search)).get('id')||document.title;function s(){var h=document.documentElement.scrollHeight;parent.postMessage({type:'setHeight',id:id,height:h},'*')}window.addEventListener('load',s);window.addEventListener('resize',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body)})();</script></body></html>
