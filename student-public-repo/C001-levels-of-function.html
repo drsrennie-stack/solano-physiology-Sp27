@@ -92,6 +92,28 @@ const DEFS = `<defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker>
 <marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ox)"/></marker>
 <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity=".10"/></filter>
+<filter id="fsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".18"/></filter>
+<radialGradient id="g-head" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#E6E2DA"/><stop offset="1" stop-color="#B9B2A5"/></radialGradient>
+<linearGradient id="g-ecf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8F7F4"/><stop offset="1" stop-color="#EFEDE8"/></linearGradient>
+<linearGradient id="g-cyt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1EEEA"/><stop offset="1" stop-color="#E7E3DC"/></linearGradient>
+<linearGradient id="g-alpha" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E1D1D"/><stop offset=".45" stop-color="#9A4040"/><stop offset="1" stop-color="#5E1D1D"/></linearGradient>
+<linearGradient id="g-beta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A2A2A"/><stop offset=".5" stop-color="#5A5A5A"/><stop offset="1" stop-color="#2A2A2A"/></linearGradient>
+<radialGradient id="g-kin" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F3E3BF"/><stop offset=".6" stop-color="#C9A45E"/><stop offset="1" stop-color="#8E6C2C"/></radialGradient>
+<radialGradient id="g-gold" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F6E6C4"/><stop offset=".6" stop-color="#C79A4C"/><stop offset="1" stop-color="#7E5A22"/></radialGradient>
+<linearGradient id="g-glut" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E6C2C"/><stop offset=".4" stop-color="#E2C17E"/><stop offset="1" stop-color="#8E6C2C"/></linearGradient>
+<radialGradient id="g-ves" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#F3F0EA"/><stop offset="1" stop-color="#DCD6CB"/></radialGradient>
+<radialGradient id="g-glc" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF4DA"/><stop offset="1" stop-color="#D6B26A"/></radialGradient>
+<radialGradient id="g-cell" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F1EDE6"/><stop offset="1" stop-color="#D9D2C6"/></radialGradient>
+<radialGradient id="g-nuc" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#8A6A6A"/><stop offset="1" stop-color="#4A2A2A"/></radialGradient>
+<radialGradient id="g-rbcF" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#A85A52"/><stop offset=".55" stop-color="#8E3B3B"/><stop offset=".85" stop-color="#7A2A2A"/><stop offset="1" stop-color="#5A1A1A"/></radialGradient>
+<radialGradient id="g-rbc" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#8E3B3B"/><stop offset=".55" stop-color="#7A2A2A"/><stop offset="1" stop-color="#5A1A1A"/></radialGradient>
+<linearGradient id="g-vessel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E1DA"/><stop offset=".5" stop-color="#F6F1EC"/><stop offset="1" stop-color="#E2D8CF"/></linearGradient>
+<linearGradient id="g-muscle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B2626"/><stop offset=".45" stop-color="#9A4A44"/><stop offset="1" stop-color="#5A1E1E"/></linearGradient>
+<linearGradient id="g-skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4DED5"/><stop offset=".5" stop-color="#F5F1EB"/><stop offset="1" stop-color="#DDD6CC"/></linearGradient>
+<linearGradient id="g-tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C79A4C"/><stop offset=".5" stop-color="#F0DDB2"/><stop offset="1" stop-color="#B8924A"/></linearGradient>
+<g id="pl"><path d="M-3 9 q-3 10 0 19 q3 10 0 20" fill="none" stroke="#B9B2A5" stroke-width="1.6"/><path d="M3 9 q3 10 0 19 q-3 10 0 20" fill="none" stroke="#B9B2A5" stroke-width="1.6"/><circle r="8" fill="url(#g-head)" stroke="#9E9686" stroke-width=".8"/></g>
+<g id="glucose"><polygon points="0,-11 9.5,-5.5 9.5,5.5 0,11 -9.5,5.5 -9.5,-5.5" fill="url(#g-glc)" stroke="#8E6C2C" stroke-width="1.3"/><circle cx="0" cy="-11" r="2" fill="#7A2A2A"/></g>
+<g id="rbc"><ellipse rx="17" ry="11" fill="url(#g-rbc)" stroke="#4A1515" stroke-width=".8"/><ellipse rx="8" ry="4.5" fill="#5A1A1A" opacity=".45"/></g>
 </defs>`;
 
 /* ---------- ladder ---------- */
@@ -354,10 +376,258 @@ function drawTry(cond, run){
 function buildTime(svg){ let t=0, m; const a=/animation-delay:([\d.]+)s/g; while((m=a.exec(svg))) t=Math.max(t,+m[1]+.6);
   const b=/<animate(?:Transform)?[^>]*?dur="([\d.]+)s"[^>]*?begin="([\d.]+)s"[^>]*?fill="freeze"/g; while((m=b.exec(svg))) t=Math.max(t,+m[1]+ +m[2]);
   return t; }
+/* ===== fig.js: journal-figure style parts shared by every L01 lesson =====
+   Loaded after engine.js, so same-name functions here replace the flat versions. */
+
+function fade(d, inner){ return F(d, inner); }
+function lead(x1,y1,x2,y2){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8A8A8A" stroke-width="1"/><circle cx="${x2}" cy="${y2}" r="2.5" fill="#8A8A8A"/>`; }
+function lab(x,y,t,o={}){ return T(x,y,t,{size:o.size||17,w:o.w||400,fill:o.fill||"var(--ink)",anchor:o.a||"start"}); }
+function glc(x,y){ return `<use href="#glucose" x="${x}" y="${y}"/>`; }
+
+/* bilayer: outer heads at y, inner heads at y+96; gaps = [[x1,x2],...] left open for proteins */
+function bilayer(x1,x2,y,gaps=[]){ let s="";
+  for(let x=x1;x<=x2;x+=17){ if(gaps.some(g=>x>g[0]-6&&x<g[1]+6)) continue;
+    s+=`<use href="#pl" x="${x}" y="${y}"/><use href="#pl" transform="translate(${x} ${y+96}) scale(1,-1)"/>`; }
+  return s; }
+/* a full membrane panel: ECF above, cytosol below */
+function memPanel(x1,x2,y,top,bot,gaps){ return `<rect x="${x1}" y="${top}" width="${x2-x1}" height="${y-top}" fill="url(#g-ecf)"/><rect x="${x1}" y="${y+96}" width="${x2-x1}" height="${bot-y-96}" fill="url(#g-cyt)"/>`+bilayer(x1+8,x2-8,y,gaps); }
+
+/* insulin receptor (receptor tyrosine kinase): 2 alpha outside, 2 beta spanning, kinase domains inside */
+function insR(x,y,o={}){
+  let s=`<g filter="url(#fsh)">
+   <path d="M${x-38} ${y-6} C${x-44} ${y-70} ${x-30} ${y-104} ${x-8} ${y-96} C${x-2} ${y-70} ${x-12} ${y-40} ${x-10} ${y-6} Z" fill="url(#g-alpha)" stroke="#4A1515"/>
+   <path d="M${x+38} ${y-6} C${x+44} ${y-70} ${x+30} ${y-104} ${x+8} ${y-96} C${x+2} ${y-70} ${x+12} ${y-40} ${x+10} ${y-6} Z" fill="url(#g-alpha)" stroke="#4A1515"/>
+   <rect x="${x-34}" y="${y-8}" width="16" height="112" rx="6" fill="url(#g-beta)"/><rect x="${x+18}" y="${y-8}" width="16" height="112" rx="6" fill="url(#g-beta)"/>
+   <ellipse cx="${x-30}" cy="${y+126}" rx="24" ry="20" fill="url(#g-kin)" stroke="#7E5A22"/><ellipse cx="${x+30}" cy="${y+126}" rx="24" ry="20" fill="url(#g-kin)" stroke="#7E5A22"/></g>`;
+  if(o.on){ const P=(dx)=>`<circle cx="${x+dx}" cy="${y+150}" r="10" fill="#7A2A2A" stroke="#fff" stroke-width="1.5"/><text x="${x+dx}" y="${y+154}" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">P</text>`;
+    s+= o.onNow ? F(.5, `<ellipse cx="${x-30}" cy="${y+126}" rx="28" ry="24" fill="none" stroke="#E0B866" stroke-width="3" opacity=".8"/><ellipse cx="${x+30}" cy="${y+126}" rx="28" ry="24" fill="none" stroke="#E0B866" stroke-width="3" opacity=".8"/>`+P(-48)+P(48)) : P(-48)+P(48); }
+  return s; }
+function insulin(x,y,fromY){ const c=`<circle r="15" fill="url(#g-gold)" stroke="#7E5A22"/>`;
+  if(fromY===undefined) return `<g filter="url(#fsh)" transform="translate(${x} ${y})">${c}</g>`;
+  return `<g filter="url(#fsh)" transform="translate(${x} ${fromY})"><animateTransform attributeName="transform" type="translate" from="${x} ${fromY}" to="${x} ${y}" dur="1.8s" begin=".2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 0 .2 1"/>${c}</g>`; }
+
+/* GLUT4: two shaded barrels with a pore between. (x, cy) = center. */
+function glut4(x,cy,sc=1){ return `<g transform="translate(${x} ${cy}) scale(${sc})" filter="url(#fsh)"><rect x="-17" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/><rect x="2" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/></g>`; }
+/* vesicle carrying GLUT4 */
+function vesF(r=40){ return `<circle r="${r}" fill="url(#g-ves)" stroke="#B9B2A5" stroke-width="9" stroke-dasharray="2 4"/><circle r="${r}" fill="none" stroke="#9E9686"/><circle r="${r-9}" fill="none" stroke="#9E9686"/>`+
+  `<g transform="translate(${-r*.62} ${-r*.55}) scale(.5)"><rect x="-17" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/><rect x="2" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/></g>`+
+  `<g transform="translate(${r*.62} ${-r*.55}) scale(.5)"><rect x="-17" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/><rect x="2" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/></g>`; }
+function vesAt(x,y,toY,o={}){ const g=`<g filter="url(#fsh)">${vesF(o.r||40)}</g>`;
+  if(toY===undefined||toY===null) return `<g transform="translate(${x} ${y})">${g}</g>`;
+  return `<g transform="translate(${x} ${y})"><animateTransform attributeName="transform" type="translate" from="${x} ${y}" to="${x} ${toY}" dur="${o.dur||2.4}s" begin="${o.begin||.3}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"/>${g}</g>`; }
+/* engine compatibility: old call signatures now draw the new art */
+function glut(x,y){ return glut4(x,y+34,.9); }
+function vesicle(x,y,move){ return move ? vesAt(x,y,move,{r:34}) : vesAt(x,y,null,{r:34}); }
+
+/* glucose moving through each GLUT4 (down its gradient) */
+function glcFlow(xs,yTop,yBot,o={}){ let s=""; xs.forEach((g,k)=>{ for(let r=0;r<2;r++){ const b=(o.begin||.4)+k*.5+r*1.6;
+  s+=`<g opacity="0"><use href="#glucose"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.2s" begin="${b}s" repeatCount="indefinite"/><animateMotion dur="3.2s" begin="${b}s" repeatCount="indefinite" path="M${g} ${yTop} L${g} ${(yTop+yBot)/2} L${g+(r?40:-40)} ${yBot}"/></g>`; } }); return s; }
+
+/* vial-style gauge (replaces the flat gauge everywhere) */
+function gauge(x,y,from,to,o={}){ const H=300,W=54, lv=v=>y+H-v*H, dur=o.dur||2.2, b=o.begin||.4;
+  return `<g>${T(x+W/2,y-18,o.label||"Blood glucose",{size:15,w:600,anchor:"middle"})}
+  <rect x="${x}" y="${y}" width="${W}" height="${H}" rx="27" fill="url(#g-vessel)" stroke="#BDB4A6" filter="url(#fsh)"/>
+  <rect x="${x+2}" y="${lv(.6)}" width="${W-4}" height="${.2*H}" fill="#EFE3C8"/>
+  <line x1="${x}" y1="${lv(.5)}" x2="${x+W}" y2="${lv(.5)}" stroke="var(--gold)" stroke-width="2"/>
+  ${T(x+W+8,lv(.5)-4,"normal",{size:11,fill:"var(--mute)"})}${T(x+W+8,lv(.5)+14,"range",{size:11,fill:"var(--mute)"})}
+  <rect x="${x+13}" y="${lv(from)}" width="${W-26}" height="${from*H-14}" rx="12" fill="url(#g-muscle)">
+   <animate attributeName="y" from="${lv(from)}" to="${lv(to)}" dur="${dur}s" begin="${b}s" fill="freeze"/>
+   <animate attributeName="height" from="${from*H-14}" to="${to*H-14}" dur="${dur}s" begin="${b}s" fill="freeze"/></rect>
+  ${o.note? F(dur+.5, T(x+W/2,y+H+26,o.note,{size:15,anchor:"middle",fill:"var(--ox)",w:600})):""}</g>`; }
+function gaugeL(x,y,from,to,o,th){ return fresh(th) ? gauge(x,y,from,to,o) : gauge(x,y,to,to,{...o,dur:.01,begin:0}); }
+
+/* a meal on a plate */
+function plate(x,y){ return `<g filter="url(#fsh)"><ellipse cx="${x}" cy="${y}" rx="92" ry="34" fill="url(#g-vessel)" stroke="#BDB4A6"/><ellipse cx="${x}" cy="${y-3}" rx="66" ry="21" fill="#fff" stroke="#E2DBD0"/></g>`+
+  `<ellipse cx="${x-24}" cy="${y-12}" rx="26" ry="13" fill="url(#g-gold)"/><ellipse cx="${x+18}" cy="${y-14}" rx="20" ry="11" fill="url(#g-muscle)"/><ellipse cx="${x+34}" cy="${y-4}" rx="13" ry="7" fill="#C9A45E"/>`; }
+
+/* simple standing person (mannequin style) */
+function person(cx,y0,sc=1,o={}){ const f=o.fill||"url(#g-skin)", st="#8A8278";
+  return `<g transform="translate(${cx} ${y0}) scale(${sc})" filter="url(#fsh)">
+  <circle cx="0" cy="30" r="28" fill="${f}" stroke="${st}"/>
+  <path d="M-46 76 Q0 60 46 76 L52 210 Q0 222 -52 210 Z" fill="${f}" stroke="${st}"/>
+  <rect x="-70" y="78" width="20" height="132" rx="10" transform="rotate(6 -60 78)" fill="${f}" stroke="${st}"/>
+  <rect x="50" y="78" width="20" height="132" rx="10" transform="rotate(-6 60 78)" fill="${f}" stroke="${st}"/>
+  <rect x="-44" y="206" width="38" height="170" rx="16" fill="${f}" stroke="${st}"/><rect x="6" y="206" width="38" height="170" rx="16" fill="${f}" stroke="${st}"/>
+  </g>`; }
+
+/* pancreatic islet: acinar tissue around an islet of beta cells, a capillary below */
+function cellF(x,y,r,o={}){ const dead=o.dead;
+  return `<g opacity="${dead?.45:1}"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#g-cell)" stroke="#A89F90"/><circle cx="${x-r*.15}" cy="${y-r*.1}" r="${r*.38}" fill="url(#g-nuc)"/>`+
+    (o.gran? [[.45,.35],[-.5,.4],[.35,-.45],[-.2,.6]].map(([a,b])=>`<circle cx="${x+a*r}" cy="${y+b*r}" r="3" fill="#C9A45E"/>`).join(""):"")+
+    (dead? `<path d="M${x-r*.7} ${y-r*.7} l${r*1.4} ${r*1.4} m0 ${-r*1.4} l${-r*1.4} ${r*1.4}" stroke="var(--ox)" stroke-width="3"/>`:"")+`</g>`; }
+var ISLET_CELLS=[[0,0],[-52,-30],[52,-30],[-52,30],[52,30],[0,-62],[0,62],[-100,0],[100,0],[-88,-58],[88,-58],[-88,58],[88,58]];
+function islet(cx,cy,o={}){
+  let s=`<g filter="url(#fsh)">`;
+  for(let i=0;i<18;i++){ const a=i/18*Math.PI*2, R=200, x=cx+Math.cos(a)*R, y=cy+Math.sin(a)*R*.78; s+=`<ellipse cx="${x}" cy="${y}" rx="38" ry="30" fill="#F4EFE8" stroke="#CFC6B8"/>`; }
+  s+=`</g><ellipse cx="${cx}" cy="${cy}" rx="150" ry="116" fill="#EFE6D6" stroke="#C9A45E" stroke-width="2"/>`;
+  ISLET_CELLS.forEach(([dx,dy])=>{ s+=cellF(cx+dx,cy+dy,26,{gran:!o.dead,dead:o.dead}); });
+  if(o.release) for(let i=0;i<8;i++){ const sx=cx+[-52,52,0,-88,88,-52,52,0][i], sy=cy+[30,30,62,58,58,-30,-30,0][i];
+    s+=`<g opacity="0"><circle r="5" fill="url(#g-gold)" stroke="#7E5A22"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3.4s" begin="${.4+i*.35}s" repeatCount="indefinite"/><animateMotion dur="3.4s" begin="${.4+i*.35}s" repeatCount="indefinite" path="M${sx} ${sy} L${sx} ${cy+168} L${sx+260} ${cy+168}"/></g>`; }
+  return s; }
+function capillary(x1,x2,y,h=34,o={}){ let s=`<rect x="${x1}" y="${y-h/2}" width="${x2-x1}" height="${h}" rx="${h/2}" fill="url(#g-vessel)" stroke="#B9877A" stroke-width="1.5"/>`;
+  if(o.rbc!==false) for(let i=0;i<5;i++){ const b=i*1.2; s+=`<g opacity="0"><use href="#rbc"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="6s" begin="${b}s" repeatCount="indefinite"/><animateMotion dur="6s" begin="${b}s" repeatCount="indefinite" path="M${x1+20} ${y} L${x2-20} ${y}"/></g>`; }
+  return s; }
+
+/* skeletal muscle: a bundle of striated fibers */
+function muscleBundle(x,y,w,h,n=5){ let s=`<g filter="url(#fsh)">`; const fh=h/n;
+  for(let i=0;i<n;i++){ const yy=y+i*fh; s+=`<rect x="${x}" y="${yy+2}" width="${w}" height="${fh-4}" rx="${(fh-4)/2}" fill="url(#g-muscle)" stroke="#4A1515" stroke-width=".8"/>`;
+    for(let xx=x+14;xx<x+w-10;xx+=9) s+=`<line x1="${xx}" y1="${yy+5}" x2="${xx}" y2="${yy+fh-5}" stroke="#3E1212" stroke-opacity=".35" stroke-width="1.4"/>`; }
+  return s+`</g>`; }
+
+/* a syringe */
+function syringe(x,y,sc=1){ return `<g transform="translate(${x} ${y}) scale(${sc})" filter="url(#fsh)"><rect x="0" y="0" width="150" height="34" rx="6" fill="url(#g-vessel)" stroke="#8A8278"/><rect x="8" y="6" width="96" height="22" rx="3" fill="url(#g-gold)" opacity=".85"/>`+
+  `<rect x="-46" y="12" width="46" height="10" fill="#9E9686"/><rect x="-58" y="4" width="12" height="26" rx="2" fill="#8A8278"/><rect x="150" y="13" width="18" height="8" fill="#8A8278"/><line x1="168" y1="17" x2="236" y2="17" stroke="#6E6E6E" stroke-width="2.5"/>`+
+  [30,55,80].map(t=>`<line x1="${t}" y1="0" x2="${t}" y2="10" stroke="#8A8278"/>`).join("")+`</g>`; }
+
+/* a single neuron (soma, tapering dendrites, myelinated axon) */
+function neuron(cx,cy,sc=1,o={}){ let s=`<g transform="translate(${cx} ${cy}) scale(${sc})">`;
+  [[-150,-60],[-110,-120],[-40,-130],[-160,20],[-120,90],[-60,120]].forEach(([dx,dy])=>{ s+=`<path d="M0 0 Q${dx*.5} ${dy*.3} ${dx} ${dy}" fill="none" stroke="#7A6E62" stroke-width="5" stroke-linecap="round"/><path d="M${dx*.7} ${dy*.7} l${dy*.12} ${-dx*.12}" stroke="#7A6E62" stroke-width="2.5" stroke-linecap="round"/>`; });
+  s+=`<line x1="20" y1="0" x2="300" y2="0" stroke="#7A6E62" stroke-width="5"/>`;
+  [60,130,200].forEach(x=>{ s+=`<rect x="${x}" y="-11" width="56" height="22" rx="11" fill="url(#g-gold)" stroke="#8E6C2C"/>`; });
+  s+=`<path d="M300 0 l26 -18 M300 0 l30 0 M300 0 l26 18" stroke="#7A6E62" stroke-width="3" stroke-linecap="round"/>`;
+  s+=`<circle r="34" fill="url(#g-cell)" stroke="#8A8278" filter="url(#fsh)"/><circle cx="-4" cy="-3" r="13" fill="url(#g-nuc)"/>`;
+  return s+`</g>`; }
+
+function glassThermo(x,y,setp,actual,lo,hi){ const H=300, lv=v=>y+H-(v-lo)/(hi-lo)*H;
+  return `<g filter="url(#fsh)"><rect x="${x}" y="${y}" width="40" height="${H}" rx="20" fill="url(#g-vessel)" stroke="#9E9686"/><circle cx="${x+20}" cy="${y+H-4}" r="17" fill="url(#g-rbcF)" stroke="#4A1515"/></g>`+
+    `<rect x="${x+13}" y="${lv(actual)}" width="14" height="${y+H-6-lv(actual)}" rx="7" fill="url(#g-muscle)"/>`+
+    [36,37,38,39,40,41,42].filter(t=>t>lo&&t<hi).map(t=>`<line x1="${x+30}" y1="${lv(t)}" x2="${x+40}" y2="${lv(t)}" stroke="#9E9686"/>`).join(""); }
+/* C001 in the journal-figure style. Replaces mechPic, drawCase and drawTry from engine.js. */
+var MY1=300, RX1=330, G1=[590,700,810];
+
+function memScene(n){ // steps 3 to 6: magnified skeletal muscle membrane
+  const inMem = n>=5;
+  let s=memPanel(232,908,MY1,128,700, [[RX1-40,RX1+40]].concat(inMem? G1.map(g=>[g-22,g+22]) : []));
+  s+=lab(240,118,"Skeletal muscle fiber, magnified",{w:600,size:16})+lab(900,150,"Outside the cell (ECF)",{a:"end",fill:"var(--mute)",size:15})+lab(900,690,"Inside the fiber (cytosol)",{a:"end",fill:"var(--mute)",size:15});
+  [[560,215],[620,252],[690,196],[740,256],[795,190],[848,236],[880,205],[505,252]].forEach(([x,y])=>{ s+=glc(x,y); });
+  // receptor + insulin
+  const bound = n>3 || R>=1 || !LIVE, nowBind = n===3 && fresh(1);
+  s+=insR(RX1,MY1,{on: n>3 || (n===3 && (R>=2||!LIVE)), onNow: n===3 && fresh(2)});
+  if(bound) s+= nowBind ? insulin(RX1,MY1-64,MY1-200) : insulin(RX1,MY1-64);
+  else s+=insulin(RX1,MY1-200);
+  s+=lab(244,MY1-150,"insulin",{w:600})+lead(290,MY1-156,RX1-14,bound?MY1-70:MY1-206);
+  s+=lab(RX1+60,MY1+182,"insulin receptor",{w:600,size:16})+lab(RX1+60,MY1+202,"(receptor tyrosine kinase)",{size:15,fill:"var(--mute)"})+lead(RX1+58,MY1+176,RX1+34,MY1+60);
+  if(n===3){
+    s+=at(0,TW(400,150,"main targets: skeletal muscle and adipose tissue",250,{size:15,fill:"var(--mute)"}));
+    s+=at(2,lab(RX1+60,MY1+232,"the enzyme part switches on",{size:16,fill:"var(--ox)",w:600}),.4);
+    s+=at(3,lab(240,668,"one molecule binding another: a molecular event",{fill:"var(--ox)",w:600}));
+  }
+  // vesicles at rest (3), moving (4), fused (5,6)
+  const VY=MY1+290;
+  if(n===3) G1.forEach((g,k)=>{ s+=vesAt(g,VY+(k%2)*20); });
+  if(n===4){ s+=at(0,`<path d="M${RX1+62} ${MY1+138} Q ${RX1+130} ${MY1+118} ${G1[0]-52} ${MY1+146}" fill="none" stroke="var(--ox)" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#aho)"><animate attributeName="stroke-dashoffset" from="120" to="0" dur="1.6s" begin=".2s" fill="freeze"/></path>`+lab(240,MY1+290,"signaling inside the cell",{size:16,fill:"var(--ox)",w:600}));
+    G1.forEach((g,k)=>{ s+= (R>=1||!LIVE) ? (fresh(1)? vesAt(g,VY+(k%2)*20,MY1+150,{begin:.3+k*.4}) : vesAt(g,MY1+150)) : vesAt(g,VY+(k%2)*20); });
+    s+=at(2,lab(G1[0]-40,MY1+250,"vesicles carrying GLUT4 = organelles",{fill:"var(--ox)",w:600}),.3); }
+  if(inMem){ G1.forEach((g,k)=>{ s+= n===5&&fresh(0) ? F(.3+k*.45, glut4(g,MY1+48,1.45)) : glut4(g,MY1+48,1.45); });
+    s+=lab(G1[1]-10,MY1+186,"GLUT4 in the membrane",{w:600})+lead(G1[1]-12,MY1+180,G1[1],MY1+100); }
+  if(n===5){ s+=at(0,lab(240,600,"exocytosis: vesicles fuse with the membrane",{fill:"var(--ox)",w:600}),1.4)+at(1,lab(240,630,"no new transporters: the cell moved the ones it had",{size:16,fill:"var(--mute)"})); }
+  if(n===6){ s+=glcFlow(G1,MY1-80,MY1+210)+lab(900,MY1-14,"high",{a:"end",fill:"var(--mute)",size:16})+lab(900,MY1+230,"low",{a:"end",fill:"var(--mute)",size:16});
+    s+=at(0,lab(240,560,"facilitated diffusion through GLUT4",{fill:"var(--ox)",w:600}))+at(1,lab(240,588,"down the gradient, no ATP",{fill:"var(--ox)",w:600}));
+    s+=at(2,muscleBundle(600,560,240,90,4)+lab(240,630,"whole muscle: tissue level",{size:16,fill:"var(--mute)"})); }
+  return s; }
+
+function mechPic(n){
+  let s="";
+  if(n===1){
+    s+=at(0,plate(330,560)+lab(330,620,"a meal",{a:"middle",fill:"var(--mute)",size:16})+person(500,170,.95)+arrowD(410,540,470,330));
+    s+=gaugeL(720,190,.5,.85,{note:"↑ blood glucose"},0);
+    s+=at(1,lab(560,676,"measured in the whole person",{a:"middle",fill:"var(--ox)",w:600}));
+  }
+  if(n===2){
+    s+=at(0,islet(560,330,{release:true})+capillary(300,880,498,30)+lab(560,190,"Pancreatic islet",{a:"middle",w:600})+
+      lab(260,150,"exocrine tissue",{size:15,fill:"var(--mute)"})+lead(310,156,330,190)+lab(880,560,"capillary",{a:"end",size:15,fill:"var(--mute)"})+
+      lab(760,330,"beta cells",{size:16,w:600})+lead(756,324,700,300)+lab(760,352,"gold dots: insulin",{size:15,fill:"var(--mute)"}));
+    s+=at(1,lab(560,620,"The organ is the pancreas; the work is done by single cells.",{a:"middle",fill:"var(--ox)",w:600}));
+  }
+  if(n>=3 && n<=6) s+=memScene(n);
+  if(n===7){
+    s+=at(0,muscleBundle(270,240,300,150,5)+lab(420,220,"skeletal muscle took up glucose",{a:"middle",size:16,fill:"var(--mute)"})+glcFlow([330,420,510],200,330,{begin:.2})+arrowD(590,315,680,315));
+    s+=gaugeL(720,190,.85,.5,{note:"back toward normal"},0);
+    s+=at(1,lab(420,470,"one meal, five levels",{a:"middle",size:20,fill:"var(--ox)",w:600}))+at(2,lab(420,504,"physiology is an integrative science",{a:"middle",fill:"var(--mute)"}));
+  }
+  return s; }
+
+function drawCase(k){
+  let s=""; const C=(items,show,gap=88,y=110)=>chainR(items,show,{x:930,y,gap});
+  if(k===1){ s+=eyebrow(40,72,"Case 1 · Type 1 diabetes");
+    s+=at(0,islet(440,350,{dead:true})+lab(440,206,"Pancreatic islet",{a:"middle",w:600}));
+    // immune cells (lymphocytes) attacking
+    [[250,250],[640,240],[230,470],[650,470],[440,560]].forEach(([x,y],i)=>{ s+=at(0,`<g filter="url(#fsh)"><circle cx="${x}" cy="${y}" r="20" fill="url(#g-cell)" stroke="var(--ox)" stroke-width="2"/><circle cx="${x}" cy="${y}" r="13" fill="url(#g-nuc)"/></g>`,.2+i*.2); });
+    s+=at(0,lab(440,620,"immune cells destroy the beta cells",{a:"middle",fill:"var(--ox)",w:600}),1.2);
+    s+=(R>=2||!LIVE)? gaugeL(760,190,.85,.85,{note:"stays high"},2) : "";
+    s+=C(["Immune attack destroys beta cells","↓ Insulin release","↓ Insulin signaling in muscle","↓ GLUT4 recruitment after a meal","↓ Muscle glucose uptake","↑ Blood glucose"],[0,1,1,2,2,2]); }
+  if(k===2){ s+=eyebrow(40,72,"Case 2 · Why she urinates often");
+    // peritubular capillary on top, proximal tubule cells, lumen, cells below
+    s+=at(0, capillary(60,880,150,40)+lab(60,118,"peritubular capillary (blood)",{size:15,fill:"var(--mute)"})+
+      `<g filter="url(#fsh)">${Array.from({length:12},(_,i)=>`<rect x="${70+i*67}" y="182" width="64" height="78" rx="6" fill="url(#g-cell)" stroke="#A89F90"/><circle cx="${102+i*67}" cy="214" r="11" fill="url(#g-nuc)"/>`).join("")}
+       <rect x="60" y="262" width="820" height="96" fill="#FBF8F2" stroke="#D9D2C6"/>
+       ${Array.from({length:12},(_,i)=>`<rect x="${70+i*67}" y="360" width="64" height="70" rx="6" fill="url(#g-cell)" stroke="#A89F90"/><circle cx="${102+i*67}" cy="396" r="11" fill="url(#g-nuc)"/>`).join("")}</g>`+
+      Array.from({length:12},(_,i)=>`<path d="M${72+i*67} 261 ${Array.from({length:7},(_,j)=>`l4 6 l4 -6`).join(" ")}" fill="none" stroke="#B9B2A5"/><path d="M${72+i*67} 359 ${Array.from({length:7},(_,j)=>`l4 -6 l4 6`).join(" ")}" fill="none" stroke="#B9B2A5"/>`).join("")+lab(150,236,"brush border faces the lumen",{size:13,fill:"var(--mute)"}).replace(/.*/,"")+
+      lab(70,352,"tubule lumen (filtrate)",{size:15,fill:"var(--mute)"})+lab(60,460,"Proximal tubule",{w:600,size:16})+lab(880,316,"→ urine",{a:"end",size:16,fill:"var(--mute)"}));
+    const carriers=[150,284,418,552,686,820];
+    carriers.forEach((x,i)=>{ const busy = R>=2||!LIVE; s+=`<rect x="${x-8}" y="250" width="16" height="16" rx="4" fill="${busy?"var(--ox)":"url(#g-gold)"}" stroke="#6F531F"/>`; });
+    s+=at(1,lab(300,488,"carriers (SGLT) bring filtered glucose back to the blood",{size:15,fill:"var(--mute)"}));
+    if(R>=1||!LIVE) carriers.forEach((x,i)=>{ s+=`<g opacity="0"><use href="#glucose"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="3s" begin="${.3+i*.35}s" repeatCount="indefinite"/><animateMotion dur="3s" begin="${.3+i*.35}s" repeatCount="indefinite" path="M${x-60} 310 L${x} 290 L${x} 220 L${x} 150"/></g>`; });
+    s+=at(2,lab(300,516,"every carrier busy = transport maximum",{fill:"var(--ox)",w:600}));
+    if(R>=3||!LIVE) for(let i=0;i<5;i++) s+=`<g opacity="0"><use href="#glucose"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="5s" begin="${.5+i*.9}s" repeatCount="indefinite"/><animateMotion dur="5s" begin="${.5+i*.9}s" repeatCount="indefinite" path="M70 ${300+(i%2)*28} L870 ${300+(i%2)*28}"/></g>`;
+    if(R>=4||!LIVE) for(let i=0;i<5;i++) s+=`<g opacity="0"><path d="M0 -9 C6 -1 8 3 0 9 C-8 3 -6 -1 0 -9Z" fill="#FFFFFF" stroke="#8A8278"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="5s" begin="${.9+i*.9}s" repeatCount="indefinite"/><animateMotion dur="5s" begin="${.9+i*.9}s" repeatCount="indefinite" path="M70 ${314+(i%2)*22} L870 ${314+(i%2)*22}"/></g>`;
+    s+=at(3,lab(60,560,"glucose stays in the tubule → glucosuria",{w:600}))+at(4,lab(60,590,"water stays with it → osmotic diuresis",{w:600}))+at(5,lab(60,620,"large urine volume → polyuria",{w:600}));
+    s+=C(["↑ Blood glucose","↑ Glucose filtered","Tubule carriers saturate (transport maximum)","Glucose stays in tubule: glucosuria","Water stays with it: osmotic diuresis","↑ Urine volume: polyuria"],[0,1,2,3,4,5]); }
+  if(k===3){ s+=eyebrow(40,72,"Case 2 · Why she is always thirsty");
+    // brain, sagittal, with hypothalamus
+    s+=at(0,`<g filter="url(#fsh)"><path d="M150 330 C140 210 260 150 380 160 C520 150 600 220 590 330 C585 380 540 400 500 400 L300 400 C220 410 155 390 150 330 Z" fill="url(#g-cell)" stroke="#8A8278" stroke-width="1.5"/>
+      <path d="M470 400 C520 405 560 430 545 465 C530 495 470 490 455 455 Z" fill="#E9E1D6" stroke="#8A8278"/><path d="M400 395 C405 440 410 480 420 540 L450 540 C440 480 440 440 440 395 Z" fill="#E9E1D6" stroke="#8A8278"/></g>`+
+      [[200,250],[260,200],[340,190],[430,200],[510,240],[550,300],[230,320],[320,270],[420,280]].map(([x,y])=>`<path d="M${x} ${y} q20 -18 40 0" fill="none" stroke="#B9B2A5" stroke-width="2"/>`).join("")+
+      `<ellipse cx="345" cy="390" rx="28" ry="17" fill="var(--ox)" opacity=".85"/>`+lab(60,470,"hypothalamus",{w:600})+lead(170,464,326,396)+lab(60,498,"osmoreceptors sense",{size:15,fill:"var(--mute)"})+lab(60,518,"plasma osmolarity",{size:15,fill:"var(--mute)"}));
+    // osmoreceptor cell shrinking as water leaves
+    s+=at(0,`<g filter="url(#fsh)"><circle cx="740" cy="300" r="62" fill="url(#g-cell)" stroke="#8A8278"><animate attributeName="r" from="62" to="46" dur="2.4s" begin=".8s" fill="freeze"/></circle><circle cx="736" cy="296" r="18" fill="url(#g-nuc)"/></g>`+
+      [0,1,2,3].map(i=>`<g opacity="0"><path d="M0 -8 C5 -1 7 3 0 8 C-7 3 -5 -1 0 -8Z" fill="#fff" stroke="#8A8278"/><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="${.8+i*.5}s" repeatCount="indefinite"/><animateMotion dur="2.4s" begin="${.8+i*.5}s" repeatCount="indefinite" path="M${740+Math.cos(i*1.6)*40} ${300+Math.sin(i*1.6)*40} L${740+Math.cos(i*1.6)*110} ${300+Math.sin(i*1.6)*110}"/></g>`).join("")+
+      lab(740,410,"osmoreceptor shrinks as water leaves it",{a:"middle",size:15,fill:"var(--mute)"})+lab(740,440,"→ thirst (polydipsia)",{a:"middle",fill:"var(--ox)",w:600}));
+    s+=at(1,lab(440,640,"Transport maximum again: C031 and the renal unit",{a:"middle",size:16,fill:"var(--mute)"}));
+    s+=C(["Large urine volume","Water loss","↑ Plasma osmolarity","Hypothalamic osmoreceptors detect it","Thirst: polydipsia"],[0,0,0,0,0],100,120); }
+  if(k===4){ s+=eyebrow(40,72,"Case 3 · Insulin replacement");
+    s+=at(0,syringe(110,120,.9)+lab(100,186,"injected insulin",{fill:"var(--ox)",w:600}));
+    const y=330; s+=at(1,memPanel(60,640,y,260,520,[[150,230],[360,404],[500,544]])+insR(190,y,{on:true,onNow:fresh(1)})+insulin(190,y-64));
+    s+=at(2,glut4(382,y+48,1.45)+glut4(522,y+48,1.45)+glcFlow([382,522],y-60,y+190)+lab(300,560,"GLUT4 in the membrane, glucose enters",{size:16,fill:"var(--mute)"}),.4);
+    s+=(R>=2||!LIVE)? gaugeL(740,190,.85,.5,{note:"blood glucose comes down"},2) : gauge(740,190,.85,.85,{dur:.01,begin:0});
+    s+=at(3,lab(440,650,"works at the molecule level, felt at the organism level",{a:"middle",fill:"var(--ox)",w:600}));
+    s+=C(["Injected insulin reaches muscle","Insulin activates its receptor","Signaling inside the cell increases","More GLUT4 reaches the membrane","↑ Glucose uptake","↓ Blood glucose"],[0,1,1,2,2,2]); }
+  return s; }
+
+function drawTry(cond, run){
+  const C = {
+    normal:{ items:["↑ Blood glucose after a meal","Beta cells release insulin","Insulin binds its receptor","GLUT4 vesicles move to the surface","GLUT4 into the membrane","↑ Glucose uptake","Blood glucose back toward normal"], strike:[], to:.5, note:"back to normal"},
+    none:{ items:["↑ Blood glucose after a meal","Beta cells destroyed: no insulin","No insulin binds the receptor","GLUT4 vesicles stay inside","Few GLUT4 in the membrane","Little glucose uptake","Blood glucose stays high"], strike:[2,3,4,5], to:.85, note:"stays high"},
+    injected:{ items:["↑ Blood glucose after a meal","No insulin from beta cells","Injected insulin binds the receptor","GLUT4 vesicles move to the surface","GLUT4 into the membrane","↑ Glucose uptake","Blood glucose back toward normal"], strike:[1], to:.5, note:"back to normal"}}[cond];
+  let s=eyebrow(40,72,"Try it · change the insulin")+T(40,104,{normal:"Normal insulin",none:"No insulin (type 1 diabetes)",injected:"Insulin injected"}[cond],{size:20,w:600});
+  const y=300, on=cond!=="none";
+  s+=memPanel(40,640,y,150,640, on? [[110,190],[360,404],[500,544]] : [[110,190]]);
+  s+=insR(150,y,{on}); if(on) s+=insulin(150,y-64);
+  [[300,190],[420,230],[540,180],[600,240],[470,170]].forEach(([x,yy])=>{ s+=glc(x,yy); });
+  if(on){ s+=glut4(382,y+48,1.45)+glut4(522,y+48,1.45)+glcFlow([382,522],y-60,y+200); }
+  else { s+=vesAt(380,y+250)+vesAt(520,y+270)+lab(330,620,"GLUT4 stays inside in vesicles",{size:16,fill:"var(--mute)"}); }
+  if(cond==="injected") s+=syringe(420,110,.6);
+  s+=gauge(720,190,.85,C.to,{note:C.note,begin:.6});
+  s+=chain(C.items,7,{strike:C.strike,allOn:true,stagger:true,x:930,y:100,gap:84,h:50});
+  return s; }
+
+function drawExt(v, st){ let s="";
+  switch(v.s){
+  case "emergentF":
+    s+=eyebrow(80,96,"Emergent properties")+at(0,lab(640,170,"At each level, something new appears.",{a:"middle",size:22,w:600}));
+    s+=at(1,neuron(200,380,.75)+lab(320,520,"One neuron can't think.",{a:"middle",size:17}));
+    if(R>=1||!LIVE){ let net=""; const P=[]; for(let i=0;i<16;i++) P.push([690+((i*137)%430), 235+((i*89)%255)]);
+      P.forEach((p,i)=>{ const q=P[(i*5+3)%16]; net+=`<path d="M${p[0]} ${p[1]} Q${(p[0]+q[0])/2+20} ${(p[1]+q[1])/2-20} ${q[0]} ${q[1]}" fill="none" stroke="#B9B2A5" stroke-width="2"/>`; });
+      P.forEach((p,i)=>{ net+=`<circle cx="${p[0]}" cy="${p[1]}" r="12" fill="url(#g-cell)" stroke="#8A8278"/><circle cx="${p[0]}" cy="${p[1]}" r="12" fill="var(--ox)" opacity="0"><animate attributeName="opacity" values="0;.85;0" dur="2.2s" begin="${(i%8)*.25+.8}s" repeatCount="indefinite"/></circle>`; });
+      s+=at(1,net+lab(910,540,"Billions of them, wired together, can.",{a:"middle",size:17}),1.2); }
+    s+=at(2,lab(640,630,"Emergent property: a property of the whole that no single part has.",{a:"middle",fill:"var(--ox)",w:600,size:18}));
+    break;
+  }
+  return s; }
 
 const PREDICT = {"q": "A patient's beta cells are destroyed, so no insulin is released. At which level does the patient notice the problem, and at which level is the cause?", "opts": [["A", "Both at the organism level", false, "This names where the patient feels it but never reaches the cause."], ["B", "Noticed at the organism level, caused at the cell and molecule levels", true, "Thirst and frequent urination are whole-person symptoms. The cause is lost beta cells and no insulin binding its receptor: cell and molecule events."], ["C", "Noticed at the molecule level, caused at the organism level", false, "Backwards. A patient can't feel a missing receptor signal."], ["D", "Noticed at the tissue level, caused at the organ level", false, "Half true, since the pancreas is an organ. But the cause lives in its cells and the missing signal, and patients don't notice anything at the tissue level."]]};
 const LSN = {"explain": {"prompt": "A patient with type 1 diabetes says she is always thirsty.", "tip": "Start at the cell. Finish at the whole person."}, "model": {"items": [["Beta cells destroyed", "cell"], ["\u2193 Insulin", "molecule"], ["\u2193 GLUT4 inserted in muscle membrane", "organelle + molecule"], ["\u2193 Glucose uptake by muscle", "tissue"], ["\u2191 Blood glucose", "organism"], ["Filtered glucose exceeds transport maximum \u2192 glucosuria", "organ"], ["Osmotic diuresis \u2192 \u2191 urine volume", "organ"], ["Water loss \u2192 \u2191 plasma osmolarity \u2192 thirst", "system + organism"]], "check": "Did you name where she feels it and where it starts?"}, "draw": {"p1": "Draw one insulin receptor in a magnified piece of muscle membrane. Zoom out step by step to the whole person. Label every level.", "p2": "Draw the ladder as a column of rungs. Place these five events on the right rung:", "bullets": ["insulin binding its receptor", "a GLUT4 vesicle moving", "a muscle taking up glucose", "kidneys spilling glucose into urine", "a person feeling thirsty"], "next": "Next: C002 Structure and function relationship"}, "check": {"v": {"s": "check"}, "q": "is GLUT4 a molecule or an organelle?", "buttons": [["m", "Molecule"], ["o", "Organelle"]], "correct": "m", "right": "GLUT4 is a protein, so it is a molecule. The vesicle that carries it is the organelle.", "wrong": "GLUT4 itself is a protein, a molecule. The vesicle carrying it is the organelle."}, "try": {"groups": [{"key": "cond", "label": "Insulin", "opts": [["normal", "Normal insulin"], ["none", "No insulin (type 1)"], ["injected", "Insulin injected"]]}]}};
-const S = [{"scene": "Opener", "sid": "s1", "v": {"s": "open"}, "cap": "Where does it happen, and how does it happen?"}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "ladder", "n": 0}, "cap": "Physiology: how a living body and its parts work"}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "ladder", "n": 2}, "cap": "Atoms build molecules. Molecules build organelles inside cells."}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "ladder", "n": 3}, "cap": "The cell: the smallest unit that carries out all the processes of life"}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "ladder", "n": 7}, "cap": "Cells \u2192 tissues \u2192 organs \u2192 organ systems \u2192 organism"}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "emergent"}, "hold": 1.2, "cap": "Emergent properties: new abilities appear at each level"}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "fm", "n": 1}, "cap": "Teleological approach: why. What purpose does it serve?"}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "fm", "n": 2}, "hold": 1.5, "cap": "Mechanistic approach: how. The cause-and-effect steps."}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 1}, "cap": "\u2191 Blood glucose after a meal (organism)", "predict": "What has to happen first so muscle can take up that glucose?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 2}, "cap": "Pancreatic beta cells release insulin (cell)", "predict": "Where does insulin go, and what does it bind?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 3}, "cap": "Insulin binds its receptor-enzyme on the muscle fiber (molecule)", "predict": "The receptor is switched on. What moves inside the cell?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 4}, "cap": "Vesicles carrying GLUT4 move to the surface (organelle)", "predict": "What happens when those vesicles reach the membrane?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "check"}, "hold": 2.5, "cap": "Quick check: is GLUT4 a molecule or an organelle?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 5}, "cap": "Exocytosis puts more GLUT4 in the membrane (molecule)", "predict": "Glucose is high outside, low inside. How does it get in?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 6}, "cap": "Glucose enters by facilitated diffusion, no ATP (tissue)", "predict": "Glucose leaves the blood. What happens to blood glucose?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 7}, "hold": 1.5, "cap": "Blood glucose returns toward baseline (organism)"}, {"scene": "Try it: change the insulin", "sid": "try", "v": {"s": "try"}, "cap": "Change the insulin and watch the steps and the blood glucose"}, {"scene": "Predict", "sid": "s4", "v": {"s": "predict", "n": 0}, "hold": 7, "cap": "No insulin. Where does the patient notice it, and where is the cause?"}, {"scene": "Predict", "sid": "s4", "v": {"s": "predict", "n": 1}, "hold": 1.5, "cap": "Answer: B"}, {"scene": "Predict", "sid": "s4", "v": {"s": "study"}, "hold": 2, "cap": "Study move: label where it's felt and where it starts"}, {"scene": "In the clinic", "sid": "s5", "v": {"s": "case", "k": 1}, "hold": 1.5, "cap": "Type 1 diabetes: beta cells destroyed \u2192 \u2193 insulin \u2192 \u2191 blood glucose"}, {"scene": "In the clinic", "sid": "s5", "v": {"s": "case", "k": 2}, "hold": 2, "cap": "Transport maximum \u2192 glucosuria \u2192 osmotic diuresis \u2192 polyuria"}, {"scene": "In the clinic", "sid": "s5", "v": {"s": "case", "k": 3}, "hold": 1.5, "cap": "Water loss \u2192 \u2191 plasma osmolarity \u2192 thirst (polydipsia)"}, {"scene": "In the clinic", "sid": "s5", "v": {"s": "case", "k": 4}, "hold": 2, "cap": "Insulin injection replaces the missing signal"}, {"scene": "Explain it", "sid": "s6", "v": {"s": "explain"}, "hold": 10, "cap": "Explain it: always thirsty. Start at the cell, finish at the person."}, {"scene": "Model answer", "sid": "s7", "v": {"s": "model"}, "hold": 10, "cap": "Model answer: from beta cell to thirst"}, {"scene": "Draw it", "sid": "s8", "v": {"s": "draw"}, "hold": 6, "cap": "Two drawings for your packet"}];
+const S = [{"scene": "Opener", "sid": "s1", "v": {"s": "open"}, "cap": "Where does it happen, and how does it happen?"}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "ladder", "n": 0}, "cap": "Physiology: how a living body and its parts work"}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "ladder", "n": 2}, "cap": "Atoms build molecules. Molecules build organelles inside cells."}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "ladder", "n": 3}, "cap": "The cell: the smallest unit that carries out all the processes of life"}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "ladder", "n": 7}, "cap": "Cells \u2192 tissues \u2192 organs \u2192 organ systems \u2192 organism"}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "emergentF"}, "hold": 1.2, "cap": "Emergent properties: new abilities appear at each level"}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "fm", "n": 1}, "cap": "Teleological approach: why. What purpose does it serve?"}, {"scene": "The levels and the two kinds of explanation", "sid": "s2", "v": {"s": "fm", "n": 2}, "hold": 1.5, "cap": "Mechanistic approach: how. The cause-and-effect steps."}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 1}, "cap": "\u2191 Blood glucose after a meal (organism)", "predict": "What has to happen first so muscle can take up that glucose?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 2}, "cap": "Pancreatic beta cells release insulin (cell)", "predict": "Where does insulin go, and what does it bind?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 3}, "cap": "Insulin binds its receptor-enzyme on the muscle fiber (molecule)", "predict": "The receptor is switched on. What moves inside the cell?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 4}, "cap": "Vesicles carrying GLUT4 move to the surface (organelle)", "predict": "What happens when those vesicles reach the membrane?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "check"}, "hold": 2.5, "cap": "Quick check: is GLUT4 a molecule or an organelle?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 5}, "cap": "Exocytosis puts more GLUT4 in the membrane (molecule)", "predict": "Glucose is high outside, low inside. How does it get in?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 6}, "cap": "Glucose enters by facilitated diffusion, no ATP (tissue)", "predict": "Glucose leaves the blood. What happens to blood glucose?"}, {"scene": "After a meal, step by step", "sid": "s3", "v": {"s": "mech", "n": 7}, "hold": 1.5, "cap": "Blood glucose returns toward baseline (organism)"}, {"scene": "Try it: change the insulin", "sid": "try", "v": {"s": "try"}, "cap": "Change the insulin and watch the steps and the blood glucose"}, {"scene": "Predict", "sid": "s4", "v": {"s": "predict", "n": 0}, "hold": 7, "cap": "No insulin. Where does the patient notice it, and where is the cause?"}, {"scene": "Predict", "sid": "s4", "v": {"s": "predict", "n": 1}, "hold": 1.5, "cap": "Answer: B"}, {"scene": "Predict", "sid": "s4", "v": {"s": "study"}, "hold": 2, "cap": "Study move: label where it's felt and where it starts"}, {"scene": "In the clinic", "sid": "s5", "v": {"s": "case", "k": 1}, "hold": 1.5, "cap": "Type 1 diabetes: beta cells destroyed \u2192 \u2193 insulin \u2192 \u2191 blood glucose"}, {"scene": "In the clinic", "sid": "s5", "v": {"s": "case", "k": 2}, "hold": 2, "cap": "Transport maximum \u2192 glucosuria \u2192 osmotic diuresis \u2192 polyuria"}, {"scene": "In the clinic", "sid": "s5", "v": {"s": "case", "k": 3}, "hold": 1.5, "cap": "Water loss \u2192 \u2191 plasma osmolarity \u2192 thirst (polydipsia)"}, {"scene": "In the clinic", "sid": "s5", "v": {"s": "case", "k": 4}, "hold": 2, "cap": "Insulin injection replaces the missing signal"}, {"scene": "Explain it", "sid": "s6", "v": {"s": "explain"}, "hold": 10, "cap": "Explain it: always thirsty. Start at the cell, finish at the person."}, {"scene": "Model answer", "sid": "s7", "v": {"s": "model"}, "hold": 10, "cap": "Model answer: from beta cell to thirst"}, {"scene": "Draw it", "sid": "s8", "v": {"s": "draw"}, "hold": 6, "cap": "Two drawings for your packet"}];
 let i = 0, asking = false, st = {};
 const $ = id => document.getElementById(id);
 function show(){

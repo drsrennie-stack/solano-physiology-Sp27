@@ -92,6 +92,28 @@ const DEFS = `<defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker>
 <marker id="aho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ox)"/></marker>
 <filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity=".10"/></filter>
+<filter id="fsh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".18"/></filter>
+<radialGradient id="g-head" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#E6E2DA"/><stop offset="1" stop-color="#B9B2A5"/></radialGradient>
+<linearGradient id="g-ecf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8F7F4"/><stop offset="1" stop-color="#EFEDE8"/></linearGradient>
+<linearGradient id="g-cyt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1EEEA"/><stop offset="1" stop-color="#E7E3DC"/></linearGradient>
+<linearGradient id="g-alpha" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E1D1D"/><stop offset=".45" stop-color="#9A4040"/><stop offset="1" stop-color="#5E1D1D"/></linearGradient>
+<linearGradient id="g-beta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A2A2A"/><stop offset=".5" stop-color="#5A5A5A"/><stop offset="1" stop-color="#2A2A2A"/></linearGradient>
+<radialGradient id="g-kin" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F3E3BF"/><stop offset=".6" stop-color="#C9A45E"/><stop offset="1" stop-color="#8E6C2C"/></radialGradient>
+<radialGradient id="g-gold" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F6E6C4"/><stop offset=".6" stop-color="#C79A4C"/><stop offset="1" stop-color="#7E5A22"/></radialGradient>
+<linearGradient id="g-glut" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E6C2C"/><stop offset=".4" stop-color="#E2C17E"/><stop offset="1" stop-color="#8E6C2C"/></linearGradient>
+<radialGradient id="g-ves" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#F3F0EA"/><stop offset="1" stop-color="#DCD6CB"/></radialGradient>
+<radialGradient id="g-glc" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF4DA"/><stop offset="1" stop-color="#D6B26A"/></radialGradient>
+<radialGradient id="g-cell" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F1EDE6"/><stop offset="1" stop-color="#D9D2C6"/></radialGradient>
+<radialGradient id="g-nuc" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#8A6A6A"/><stop offset="1" stop-color="#4A2A2A"/></radialGradient>
+<radialGradient id="g-rbcF" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#A85A52"/><stop offset=".55" stop-color="#8E3B3B"/><stop offset=".85" stop-color="#7A2A2A"/><stop offset="1" stop-color="#5A1A1A"/></radialGradient>
+<radialGradient id="g-rbc" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#8E3B3B"/><stop offset=".55" stop-color="#7A2A2A"/><stop offset="1" stop-color="#5A1A1A"/></radialGradient>
+<linearGradient id="g-vessel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E1DA"/><stop offset=".5" stop-color="#F6F1EC"/><stop offset="1" stop-color="#E2D8CF"/></linearGradient>
+<linearGradient id="g-muscle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B2626"/><stop offset=".45" stop-color="#9A4A44"/><stop offset="1" stop-color="#5A1E1E"/></linearGradient>
+<linearGradient id="g-skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4DED5"/><stop offset=".5" stop-color="#F5F1EB"/><stop offset="1" stop-color="#DDD6CC"/></linearGradient>
+<linearGradient id="g-tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C79A4C"/><stop offset=".5" stop-color="#F0DDB2"/><stop offset="1" stop-color="#B8924A"/></linearGradient>
+<g id="pl"><path d="M-3 9 q-3 10 0 19 q3 10 0 20" fill="none" stroke="#B9B2A5" stroke-width="1.6"/><path d="M3 9 q3 10 0 19 q-3 10 0 20" fill="none" stroke="#B9B2A5" stroke-width="1.6"/><circle r="8" fill="url(#g-head)" stroke="#9E9686" stroke-width=".8"/></g>
+<g id="glucose"><polygon points="0,-11 9.5,-5.5 9.5,5.5 0,11 -9.5,5.5 -9.5,-5.5" fill="url(#g-glc)" stroke="#8E6C2C" stroke-width="1.3"/><circle cx="0" cy="-11" r="2" fill="#7A2A2A"/></g>
+<g id="rbc"><ellipse rx="17" ry="11" fill="url(#g-rbc)" stroke="#4A1515" stroke-width=".8"/><ellipse rx="8" ry="4.5" fill="#5A1A1A" opacity=".45"/></g>
 </defs>`;
 
 /* ---------- ladder ---------- */
@@ -354,6 +376,122 @@ function drawTry(cond, run){
 function buildTime(svg){ let t=0, m; const a=/animation-delay:([\d.]+)s/g; while((m=a.exec(svg))) t=Math.max(t,+m[1]+.6);
   const b=/<animate(?:Transform)?[^>]*?dur="([\d.]+)s"[^>]*?begin="([\d.]+)s"[^>]*?fill="freeze"/g; while((m=b.exec(svg))) t=Math.max(t,+m[1]+ +m[2]);
   return t; }
+/* ===== fig.js: journal-figure style parts shared by every L01 lesson =====
+   Loaded after engine.js, so same-name functions here replace the flat versions. */
+
+function fade(d, inner){ return F(d, inner); }
+function lead(x1,y1,x2,y2){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8A8A8A" stroke-width="1"/><circle cx="${x2}" cy="${y2}" r="2.5" fill="#8A8A8A"/>`; }
+function lab(x,y,t,o={}){ return T(x,y,t,{size:o.size||17,w:o.w||400,fill:o.fill||"var(--ink)",anchor:o.a||"start"}); }
+function glc(x,y){ return `<use href="#glucose" x="${x}" y="${y}"/>`; }
+
+/* bilayer: outer heads at y, inner heads at y+96; gaps = [[x1,x2],...] left open for proteins */
+function bilayer(x1,x2,y,gaps=[]){ let s="";
+  for(let x=x1;x<=x2;x+=17){ if(gaps.some(g=>x>g[0]-6&&x<g[1]+6)) continue;
+    s+=`<use href="#pl" x="${x}" y="${y}"/><use href="#pl" transform="translate(${x} ${y+96}) scale(1,-1)"/>`; }
+  return s; }
+/* a full membrane panel: ECF above, cytosol below */
+function memPanel(x1,x2,y,top,bot,gaps){ return `<rect x="${x1}" y="${top}" width="${x2-x1}" height="${y-top}" fill="url(#g-ecf)"/><rect x="${x1}" y="${y+96}" width="${x2-x1}" height="${bot-y-96}" fill="url(#g-cyt)"/>`+bilayer(x1+8,x2-8,y,gaps); }
+
+/* insulin receptor (receptor tyrosine kinase): 2 alpha outside, 2 beta spanning, kinase domains inside */
+function insR(x,y,o={}){
+  let s=`<g filter="url(#fsh)">
+   <path d="M${x-38} ${y-6} C${x-44} ${y-70} ${x-30} ${y-104} ${x-8} ${y-96} C${x-2} ${y-70} ${x-12} ${y-40} ${x-10} ${y-6} Z" fill="url(#g-alpha)" stroke="#4A1515"/>
+   <path d="M${x+38} ${y-6} C${x+44} ${y-70} ${x+30} ${y-104} ${x+8} ${y-96} C${x+2} ${y-70} ${x+12} ${y-40} ${x+10} ${y-6} Z" fill="url(#g-alpha)" stroke="#4A1515"/>
+   <rect x="${x-34}" y="${y-8}" width="16" height="112" rx="6" fill="url(#g-beta)"/><rect x="${x+18}" y="${y-8}" width="16" height="112" rx="6" fill="url(#g-beta)"/>
+   <ellipse cx="${x-30}" cy="${y+126}" rx="24" ry="20" fill="url(#g-kin)" stroke="#7E5A22"/><ellipse cx="${x+30}" cy="${y+126}" rx="24" ry="20" fill="url(#g-kin)" stroke="#7E5A22"/></g>`;
+  if(o.on){ const P=(dx)=>`<circle cx="${x+dx}" cy="${y+150}" r="10" fill="#7A2A2A" stroke="#fff" stroke-width="1.5"/><text x="${x+dx}" y="${y+154}" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">P</text>`;
+    s+= o.onNow ? F(.5, `<ellipse cx="${x-30}" cy="${y+126}" rx="28" ry="24" fill="none" stroke="#E0B866" stroke-width="3" opacity=".8"/><ellipse cx="${x+30}" cy="${y+126}" rx="28" ry="24" fill="none" stroke="#E0B866" stroke-width="3" opacity=".8"/>`+P(-48)+P(48)) : P(-48)+P(48); }
+  return s; }
+function insulin(x,y,fromY){ const c=`<circle r="15" fill="url(#g-gold)" stroke="#7E5A22"/>`;
+  if(fromY===undefined) return `<g filter="url(#fsh)" transform="translate(${x} ${y})">${c}</g>`;
+  return `<g filter="url(#fsh)" transform="translate(${x} ${fromY})"><animateTransform attributeName="transform" type="translate" from="${x} ${fromY}" to="${x} ${y}" dur="1.8s" begin=".2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 0 .2 1"/>${c}</g>`; }
+
+/* GLUT4: two shaded barrels with a pore between. (x, cy) = center. */
+function glut4(x,cy,sc=1){ return `<g transform="translate(${x} ${cy}) scale(${sc})" filter="url(#fsh)"><rect x="-17" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/><rect x="2" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/></g>`; }
+/* vesicle carrying GLUT4 */
+function vesF(r=40){ return `<circle r="${r}" fill="url(#g-ves)" stroke="#B9B2A5" stroke-width="9" stroke-dasharray="2 4"/><circle r="${r}" fill="none" stroke="#9E9686"/><circle r="${r-9}" fill="none" stroke="#9E9686"/>`+
+  `<g transform="translate(${-r*.62} ${-r*.55}) scale(.5)"><rect x="-17" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/><rect x="2" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/></g>`+
+  `<g transform="translate(${r*.62} ${-r*.55}) scale(.5)"><rect x="-17" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/><rect x="2" y="-34" width="15" height="68" rx="7" fill="url(#g-glut)" stroke="#6F531F"/></g>`; }
+function vesAt(x,y,toY,o={}){ const g=`<g filter="url(#fsh)">${vesF(o.r||40)}</g>`;
+  if(toY===undefined||toY===null) return `<g transform="translate(${x} ${y})">${g}</g>`;
+  return `<g transform="translate(${x} ${y})"><animateTransform attributeName="transform" type="translate" from="${x} ${y}" to="${x} ${toY}" dur="${o.dur||2.4}s" begin="${o.begin||.3}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"/>${g}</g>`; }
+/* engine compatibility: old call signatures now draw the new art */
+function glut(x,y){ return glut4(x,y+34,.9); }
+function vesicle(x,y,move){ return move ? vesAt(x,y,move,{r:34}) : vesAt(x,y,null,{r:34}); }
+
+/* glucose moving through each GLUT4 (down its gradient) */
+function glcFlow(xs,yTop,yBot,o={}){ let s=""; xs.forEach((g,k)=>{ for(let r=0;r<2;r++){ const b=(o.begin||.4)+k*.5+r*1.6;
+  s+=`<g opacity="0"><use href="#glucose"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.2s" begin="${b}s" repeatCount="indefinite"/><animateMotion dur="3.2s" begin="${b}s" repeatCount="indefinite" path="M${g} ${yTop} L${g} ${(yTop+yBot)/2} L${g+(r?40:-40)} ${yBot}"/></g>`; } }); return s; }
+
+/* vial-style gauge (replaces the flat gauge everywhere) */
+function gauge(x,y,from,to,o={}){ const H=300,W=54, lv=v=>y+H-v*H, dur=o.dur||2.2, b=o.begin||.4;
+  return `<g>${T(x+W/2,y-18,o.label||"Blood glucose",{size:15,w:600,anchor:"middle"})}
+  <rect x="${x}" y="${y}" width="${W}" height="${H}" rx="27" fill="url(#g-vessel)" stroke="#BDB4A6" filter="url(#fsh)"/>
+  <rect x="${x+2}" y="${lv(.6)}" width="${W-4}" height="${.2*H}" fill="#EFE3C8"/>
+  <line x1="${x}" y1="${lv(.5)}" x2="${x+W}" y2="${lv(.5)}" stroke="var(--gold)" stroke-width="2"/>
+  ${T(x+W+8,lv(.5)-4,"normal",{size:11,fill:"var(--mute)"})}${T(x+W+8,lv(.5)+14,"range",{size:11,fill:"var(--mute)"})}
+  <rect x="${x+13}" y="${lv(from)}" width="${W-26}" height="${from*H-14}" rx="12" fill="url(#g-muscle)">
+   <animate attributeName="y" from="${lv(from)}" to="${lv(to)}" dur="${dur}s" begin="${b}s" fill="freeze"/>
+   <animate attributeName="height" from="${from*H-14}" to="${to*H-14}" dur="${dur}s" begin="${b}s" fill="freeze"/></rect>
+  ${o.note? F(dur+.5, T(x+W/2,y+H+26,o.note,{size:15,anchor:"middle",fill:"var(--ox)",w:600})):""}</g>`; }
+function gaugeL(x,y,from,to,o,th){ return fresh(th) ? gauge(x,y,from,to,o) : gauge(x,y,to,to,{...o,dur:.01,begin:0}); }
+
+/* a meal on a plate */
+function plate(x,y){ return `<g filter="url(#fsh)"><ellipse cx="${x}" cy="${y}" rx="92" ry="34" fill="url(#g-vessel)" stroke="#BDB4A6"/><ellipse cx="${x}" cy="${y-3}" rx="66" ry="21" fill="#fff" stroke="#E2DBD0"/></g>`+
+  `<ellipse cx="${x-24}" cy="${y-12}" rx="26" ry="13" fill="url(#g-gold)"/><ellipse cx="${x+18}" cy="${y-14}" rx="20" ry="11" fill="url(#g-muscle)"/><ellipse cx="${x+34}" cy="${y-4}" rx="13" ry="7" fill="#C9A45E"/>`; }
+
+/* simple standing person (mannequin style) */
+function person(cx,y0,sc=1,o={}){ const f=o.fill||"url(#g-skin)", st="#8A8278";
+  return `<g transform="translate(${cx} ${y0}) scale(${sc})" filter="url(#fsh)">
+  <circle cx="0" cy="30" r="28" fill="${f}" stroke="${st}"/>
+  <path d="M-46 76 Q0 60 46 76 L52 210 Q0 222 -52 210 Z" fill="${f}" stroke="${st}"/>
+  <rect x="-70" y="78" width="20" height="132" rx="10" transform="rotate(6 -60 78)" fill="${f}" stroke="${st}"/>
+  <rect x="50" y="78" width="20" height="132" rx="10" transform="rotate(-6 60 78)" fill="${f}" stroke="${st}"/>
+  <rect x="-44" y="206" width="38" height="170" rx="16" fill="${f}" stroke="${st}"/><rect x="6" y="206" width="38" height="170" rx="16" fill="${f}" stroke="${st}"/>
+  </g>`; }
+
+/* pancreatic islet: acinar tissue around an islet of beta cells, a capillary below */
+function cellF(x,y,r,o={}){ const dead=o.dead;
+  return `<g opacity="${dead?.45:1}"><circle cx="${x}" cy="${y}" r="${r}" fill="url(#g-cell)" stroke="#A89F90"/><circle cx="${x-r*.15}" cy="${y-r*.1}" r="${r*.38}" fill="url(#g-nuc)"/>`+
+    (o.gran? [[.45,.35],[-.5,.4],[.35,-.45],[-.2,.6]].map(([a,b])=>`<circle cx="${x+a*r}" cy="${y+b*r}" r="3" fill="#C9A45E"/>`).join(""):"")+
+    (dead? `<path d="M${x-r*.7} ${y-r*.7} l${r*1.4} ${r*1.4} m0 ${-r*1.4} l${-r*1.4} ${r*1.4}" stroke="var(--ox)" stroke-width="3"/>`:"")+`</g>`; }
+var ISLET_CELLS=[[0,0],[-52,-30],[52,-30],[-52,30],[52,30],[0,-62],[0,62],[-100,0],[100,0],[-88,-58],[88,-58],[-88,58],[88,58]];
+function islet(cx,cy,o={}){
+  let s=`<g filter="url(#fsh)">`;
+  for(let i=0;i<18;i++){ const a=i/18*Math.PI*2, R=200, x=cx+Math.cos(a)*R, y=cy+Math.sin(a)*R*.78; s+=`<ellipse cx="${x}" cy="${y}" rx="38" ry="30" fill="#F4EFE8" stroke="#CFC6B8"/>`; }
+  s+=`</g><ellipse cx="${cx}" cy="${cy}" rx="150" ry="116" fill="#EFE6D6" stroke="#C9A45E" stroke-width="2"/>`;
+  ISLET_CELLS.forEach(([dx,dy])=>{ s+=cellF(cx+dx,cy+dy,26,{gran:!o.dead,dead:o.dead}); });
+  if(o.release) for(let i=0;i<8;i++){ const sx=cx+[-52,52,0,-88,88,-52,52,0][i], sy=cy+[30,30,62,58,58,-30,-30,0][i];
+    s+=`<g opacity="0"><circle r="5" fill="url(#g-gold)" stroke="#7E5A22"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3.4s" begin="${.4+i*.35}s" repeatCount="indefinite"/><animateMotion dur="3.4s" begin="${.4+i*.35}s" repeatCount="indefinite" path="M${sx} ${sy} L${sx} ${cy+168} L${sx+260} ${cy+168}"/></g>`; }
+  return s; }
+function capillary(x1,x2,y,h=34,o={}){ let s=`<rect x="${x1}" y="${y-h/2}" width="${x2-x1}" height="${h}" rx="${h/2}" fill="url(#g-vessel)" stroke="#B9877A" stroke-width="1.5"/>`;
+  if(o.rbc!==false) for(let i=0;i<5;i++){ const b=i*1.2; s+=`<g opacity="0"><use href="#rbc"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="6s" begin="${b}s" repeatCount="indefinite"/><animateMotion dur="6s" begin="${b}s" repeatCount="indefinite" path="M${x1+20} ${y} L${x2-20} ${y}"/></g>`; }
+  return s; }
+
+/* skeletal muscle: a bundle of striated fibers */
+function muscleBundle(x,y,w,h,n=5){ let s=`<g filter="url(#fsh)">`; const fh=h/n;
+  for(let i=0;i<n;i++){ const yy=y+i*fh; s+=`<rect x="${x}" y="${yy+2}" width="${w}" height="${fh-4}" rx="${(fh-4)/2}" fill="url(#g-muscle)" stroke="#4A1515" stroke-width=".8"/>`;
+    for(let xx=x+14;xx<x+w-10;xx+=9) s+=`<line x1="${xx}" y1="${yy+5}" x2="${xx}" y2="${yy+fh-5}" stroke="#3E1212" stroke-opacity=".35" stroke-width="1.4"/>`; }
+  return s+`</g>`; }
+
+/* a syringe */
+function syringe(x,y,sc=1){ return `<g transform="translate(${x} ${y}) scale(${sc})" filter="url(#fsh)"><rect x="0" y="0" width="150" height="34" rx="6" fill="url(#g-vessel)" stroke="#8A8278"/><rect x="8" y="6" width="96" height="22" rx="3" fill="url(#g-gold)" opacity=".85"/>`+
+  `<rect x="-46" y="12" width="46" height="10" fill="#9E9686"/><rect x="-58" y="4" width="12" height="26" rx="2" fill="#8A8278"/><rect x="150" y="13" width="18" height="8" fill="#8A8278"/><line x1="168" y1="17" x2="236" y2="17" stroke="#6E6E6E" stroke-width="2.5"/>`+
+  [30,55,80].map(t=>`<line x1="${t}" y1="0" x2="${t}" y2="10" stroke="#8A8278"/>`).join("")+`</g>`; }
+
+/* a single neuron (soma, tapering dendrites, myelinated axon) */
+function neuron(cx,cy,sc=1,o={}){ let s=`<g transform="translate(${cx} ${cy}) scale(${sc})">`;
+  [[-150,-60],[-110,-120],[-40,-130],[-160,20],[-120,90],[-60,120]].forEach(([dx,dy])=>{ s+=`<path d="M0 0 Q${dx*.5} ${dy*.3} ${dx} ${dy}" fill="none" stroke="#7A6E62" stroke-width="5" stroke-linecap="round"/><path d="M${dx*.7} ${dy*.7} l${dy*.12} ${-dx*.12}" stroke="#7A6E62" stroke-width="2.5" stroke-linecap="round"/>`; });
+  s+=`<line x1="20" y1="0" x2="300" y2="0" stroke="#7A6E62" stroke-width="5"/>`;
+  [60,130,200].forEach(x=>{ s+=`<rect x="${x}" y="-11" width="56" height="22" rx="11" fill="url(#g-gold)" stroke="#8E6C2C"/>`; });
+  s+=`<path d="M300 0 l26 -18 M300 0 l30 0 M300 0 l26 18" stroke="#7A6E62" stroke-width="3" stroke-linecap="round"/>`;
+  s+=`<circle r="34" fill="url(#g-cell)" stroke="#8A8278" filter="url(#fsh)"/><circle cx="-4" cy="-3" r="13" fill="url(#g-nuc)"/>`;
+  return s+`</g>`; }
+
+function glassThermo(x,y,setp,actual,lo,hi){ const H=300, lv=v=>y+H-(v-lo)/(hi-lo)*H;
+  return `<g filter="url(#fsh)"><rect x="${x}" y="${y}" width="40" height="${H}" rx="20" fill="url(#g-vessel)" stroke="#9E9686"/><circle cx="${x+20}" cy="${y+H-4}" r="17" fill="url(#g-rbcF)" stroke="#4A1515"/></g>`+
+    `<rect x="${x+13}" y="${lv(actual)}" width="14" height="${y+H-6-lv(actual)}" rx="7" fill="url(#g-muscle)"/>`+
+    [36,37,38,39,40,41,42].filter(t=>t>lo&&t<hi).map(t=>`<line x1="${x+30}" y1="${lv(t)}" x2="${x+40}" y2="${lv(t)}" stroke="#9E9686"/>`).join(""); }
 /* C003 Homeostasis defined */
 window.PICS = window.PICS || {};
 function naCell(o={}){ // membrane with leak channel and Na+/K+ pump; Na+ dots out (many) and in (few)
@@ -375,7 +513,7 @@ function thermo(x,y,setp,actual,o={}){ const H=300, lv=v=>y+H-(v-35)/(43-35)*H; 
   s+=T(x-18,lv(actual)+5,`core ${actual} °C (${(actual*9/5+32).toFixed(1).replace(".0","")} °F)`,{size:13,fill:"var(--ox)",w:600,anchor:"end"});
   return s+(o.label?T(x+20,y+H+30,o.label,{size:16,anchor:"middle",w:600}):""); }
 
-function drawExt(v, st){
+function drawExtBase(v, st){
   let s="";
   switch(v.s){
   case "c3open": {
@@ -430,7 +568,38 @@ function drawExt(v, st){
   }
   return s;
 }
+/* C003 journal-figure overrides: membrane with leak channel and Na+/K+-ATPase, glass thermometers */
+function thinBilayer(x1,x2,y){ let s=`<rect x="${x1}" y="${y+6}" width="${x2-x1}" height="28" fill="#F6F2EA"/>`;
+  for(let x=x1+5;x<=x2-5;x+=11){ s+=`<path d="M${x-1.5} ${y+9} v10 M${x+1.5} ${y+9} v10 M${x-1.5} ${y+21} v10 M${x+1.5} ${y+21} v10" stroke="#C9C1B3" stroke-width="1"/><circle cx="${x}" cy="${y+5}" r="5" fill="url(#g-head)" stroke="#9E9686" stroke-width=".6"/><circle cx="${x}" cy="${y+35}" r="5" fill="url(#g-head)" stroke="#9E9686" stroke-width=".6"/>`; }
+  return s; }
+function naDot(x,y){ return `<circle cx="${x}" cy="${y}" r="7" fill="url(#g-rbcF)" stroke="#4A1515" stroke-width=".6"/>`; }
+function naCell(o={}){
+  const inside = o.inside ?? 6;
+  let s=`<rect x="300" y="140" width="580" height="200" rx="8" fill="url(#g-ecf)" stroke="#E2DBD0"/>`+T(310,164,"ECF: Na+ high",{size:13,fill:"var(--mute)"})+
+    `<rect x="300" y="380" width="580" height="200" rx="8" fill="url(#g-cyt)" stroke="#E2DBD0"/>`+T(310,570,"Cytosol: Na+ low",{size:13,fill:"var(--mute)"})+
+    thinBilayer(300,880,340);
+  for(let i=0;i<22;i++) s+=naDot(330+(i*53)%540, 190+(i*37)%130);
+  for(let i=0;i<inside;i++) s+=naDot(340+(i*71)%520, 420+(i*29)%120);
+  if(o.leak!==false){ s+=`<g filter="url(#fsh)"><rect x="424" y="330" width="16" height="60" rx="7" fill="url(#g-beta)"/><rect x="454" y="330" width="16" height="60" rx="7" fill="url(#g-beta)"/></g>`+T(447,410,"leak",{size:12,anchor:"middle",fill:"var(--mute)"});
+    if(o.leakAnim!==false) for(let k=0;k<3;k++) s+=`<g opacity="0">${naDot(0,0)}<animate attributeName="opacity" values="0;1;1;0" dur="2.4s" begin="${k*.8}s" repeatCount="indefinite"/><animateMotion dur="2.4s" begin="${k*.8}s" repeatCount="indefinite" path="M447 290 L447 450"/></g>`; }
+  if(o.pump){ s+=`<g filter="url(#fsh)"><path d="M672 322 C668 300 742 300 738 322 L744 398 C746 416 664 416 666 398 Z" fill="url(#g-kin)" stroke="#7E5A22"/><ellipse cx="705" cy="422" rx="36" ry="16" fill="url(#g-gold)" stroke="#7E5A22"/></g>`+
+      T(705,366,"pump",{size:12,anchor:"middle",w:600,fill:"#3E2A10"})+T(705,427,"ATP",{size:11,anchor:"middle",w:700,fill:"#3E2A10"})+T(760,316,"3 Na+ out",{size:12,fill:"var(--ox)",w:600})+T(760,454,"2 K+ in · 1 ATP",{size:12,fill:"var(--mute)"});
+    if(o.pumpAnim!==false){ const d=o.slow?4.8:2.4;
+      for(let k=0;k<3;k++) s+=`<g opacity="0">${naDot(0,0)}<animate attributeName="opacity" values="0;1;1;0" dur="${d}s" begin="${k*.8}s" repeatCount="indefinite"/><animateMotion dur="${d}s" begin="${k*.8}s" repeatCount="indefinite" path="M696 450 L696 290"/></g>`;
+      for(let k=0;k<2;k++) s+=`<g opacity="0"><circle r="6" fill="url(#g-gold)" stroke="#7E5A22"/><animate attributeName="opacity" values="0;1;1;0" dur="${d}s" begin="${.4+k*1.2}s" repeatCount="indefinite"/><animateMotion dur="${d}s" begin="${.4+k*1.2}s" repeatCount="indefinite" path="M716 290 L716 450"/></g>`; } }
+  return s; }
+function thermo(x,y,setp,actual,o={}){ const H=300, lv=v=>y+H-(v-35)/(43-35)*H, f=c=>(c*9/5+32).toFixed(1).replace(".0","");
+  let s=glassThermo(x,y,setp,actual,35,43);
+  s+=`<line x1="${x-14}" y1="${lv(setp)}" x2="${x+54}" y2="${lv(setp)}" stroke="var(--gold)" stroke-width="3"/>`+T(x+60,lv(setp)+5,`setpoint ${setp} °C (${f(setp)} °F)`,{size:13,fill:"var(--ink)",w:600});
+  s+=T(x-18,lv(actual)+5,`core ${actual} °C (${f(actual)} °F)`,{size:13,fill:"var(--ox)",w:600,anchor:"end"});
+  return s+(o.label?T(x+20,y+H+36,o.label,{size:16,anchor:"middle",w:600}):""); }
 
+function drawExt(v, st){ let s=drawExtBase(v, st);
+  if(v.s==="c3open"||v.s==="c3setup"){
+    s=s.replace(/<circle cx="(\d+)" cy="(\d+)" r="40" fill="var\(--paper\)" stroke="var\(--ink\)" stroke-width="1.3"\/>/g,(m,x,y)=>`<g filter="url(#fsh)"><circle cx="${x}" cy="${y}" r="40" fill="url(#g-cell)" stroke="#A89F90"/></g><circle cx="${+x-5}" cy="${+y-4}" r="13" fill="url(#g-nuc)"/>`)
+     .replace(/<circle cx="(\d+)" cy="380" r="12" fill="var\(--tint\)" stroke="var\(--mute\)"\/>/g,"")
+     .replace(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" rx="20" fill="var\(--tint\)"\/>/g,'<rect x="$1" y="$2" width="$3" height="$4" rx="20" fill="url(#g-ecf)" stroke="#E2DBD0"/>'); }
+  return s; }
 const PREDICT = {"q": "ATP drops to zero. What happens to the Na+ inside the cell?", "optsAt": 1, "at": {"B": 1, "A": 2, "C": 3, "D": 4}, "opts": [["A", "It jumps to the outside concentration right away", false, "Too fast. A leak is slow, so the change takes time."], ["B", "It creeps up, because the leak continues and the pump slows", true, "Without ATP the pump slows but the leak keeps going, so Na+ builds up gradually."], ["C", "It stays the same, because the leak stops too", false, "The leak doesn't need ATP. It runs on the gradient."], ["D", "It falls, because Na+ leaves through the leak", false, "The direction is reversed. Na+ leaks in, not out."]]};
 const LSN = {"explain": {"prompt": "Steady state versus equilibrium, using sodium as your example.", "tip": "Then say which one a healthy cell is in."}, "model": {"items": [["Na+ leaks in", ""], ["ATP powers the Na+/K+ pump (3 Na+ out, 2 K+ in)", ""], ["Pump export matches the leak", ""], ["Na+ inside holds constant: steady state, not equilibrium", ""], ["ATP lost \u2192 pump slows, leak continues", ""], ["Na+ rises inside; the gradient runs down", ""], ["The cell drifts toward equilibrium and is injured", ""]], "check": "A healthy cell is in a steady state, held there by energy use."}, "draw": {"p1": "Draw a membrane with a leak arrow going in and a pump arrow going out, the same length. Then redraw it with the pump arrow shortened while the leak continues, and label what happens to Na+ inside.", "p2": "Draw two thermometers side by side, one for fever and one for heat stroke. Mark the setpoint and the actual temperature on each, and write one line under each explaining why the temperature is high.", "next": "Next: C004 Feedback loop components"}, "study": {"head": "When you see stable, ask whether it costs energy.", "steps": ["Stable?", "Costs energy?", "Yes: steady state", "No: equilibrium"], "note": "A living cell holds a steady state. Equilibrium means injury."}, "chains": {"heat": {"title": "Heat stroke \u00b7 when compensation fails", "items": ["Heat gain exceeds heat loss", "Sweating and skin blood flow maxed out", "Heat builds up", "Core temperature leaves its normal range", "Brain function impaired: confusion"], "show": [0, 0, 1, 1, 1], "notes": [[0, "Cooling responses are working as hard as they can.", 80, 200, 760, 18, 600], [1, "Core temperature climbs past 40 \u00b0C (104 \u00b0F) with a normal setpoint.", 80, 280, 760, 16], [2, "When compensation fails, a regulated variable leaves its normal range, and disease follows.", 80, 380, 760, 18, 600, true]]}}, "check": null, "try": {"groups": [{"key": "atp", "label": "ATP supply", "opts": [["normal", "Normal"], ["low", "Low"], ["none", "None"]]}, {"key": "temp", "label": "High temperature", "opts": [["heat", "Heat stroke"], ["fever", "Fever"]]}]}};
 const S = [{"scene": "Opener", "sid": "s1", "v": {"s": "c3open"}, "cap": "Your cells live in a fluid that has to stay just right"}, {"scene": "The internal environment", "sid": "s2", "v": {"s": "c3setup"}, "cap": "Regulated variables, setpoints and normal ranges", "hold": 1.5}, {"scene": "Sodium, step by step", "sid": "s3", "v": {"s": "na", "n": 1}, "cap": "Na+ is high outside, low inside", "predict": "What will Na+ do, given that gradient?"}, {"scene": "Sodium, step by step", "sid": "s3", "v": {"s": "na", "n": 2}, "cap": "Na+ leaks in all the time", "predict": "If Na+ keeps leaking in, what has to happen to keep it low inside?"}, {"scene": "Sodium, step by step", "sid": "s3", "v": {"s": "na", "n": 3}, "cap": "The Na+/K+ pump: 3 Na+ out, 2 K+ in, 1 ATP", "predict": "Leak in, pump out. What happens to the Na+ inside the cell?"}, {"scene": "Sodium, step by step", "sid": "s3", "v": {"s": "na", "n": 4}, "cap": "Leak in = pump out: steady state", "predict": "Is this cell at equilibrium?"}, {"scene": "Sodium, step by step", "sid": "s3", "v": {"s": "na", "n": 5}, "cap": "Unequal sides held by energy: disequilibrium"}, {"scene": "Sodium, step by step", "sid": "s3", "v": {"s": "na", "n": 6}, "cap": "Osmotic equilibrium, chemical and electrical disequilibrium", "hold": 1.5}, {"scene": "Try it: change the ATP and the temperature", "sid": "try", "v": {"s": "try3"}, "cap": "Change the ATP supply, then compare fever and heat stroke"}, {"scene": "Predict", "sid": "s4", "v": {"s": "predict", "n": 0}, "cap": "ATP drops to zero. What happens to Na+ inside?", "hold": 7}, {"scene": "Predict", "sid": "s4", "v": {"s": "predict", "n": 1}, "cap": "Answer: B", "hold": 1.5}, {"scene": "Predict", "sid": "s4", "v": {"s": "study2"}, "cap": "Study move: stable? Does it cost energy?", "hold": 2}, {"scene": "In the clinic", "sid": "s5", "v": {"s": "thermo2"}, "cap": "Fever: setpoint raised. Heat stroke: setpoint normal.", "hold": 1.5}, {"scene": "In the clinic", "sid": "s5", "v": {"s": "cchain", "key": "heat"}, "cap": "Heat stroke: heat gain outruns heat loss", "hold": 2}, {"scene": "Explain it", "sid": "s6", "v": {"s": "explain"}, "cap": "Explain it: steady state versus equilibrium", "hold": 10}, {"scene": "Model answer", "sid": "s7", "v": {"s": "model"}, "cap": "Model answer: sodium in a healthy cell", "hold": 10}, {"scene": "Draw it", "sid": "s8", "v": {"s": "draw"}, "cap": "Two drawings for your packet", "hold": 6}];
