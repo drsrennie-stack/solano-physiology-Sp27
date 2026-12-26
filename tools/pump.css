@@ -1,0 +1,23 @@
+.pm-eb{position:absolute;top:96px;left:150px;font:700 18px 'DM Sans';letter-spacing:.3em;text-transform:uppercase;color:#D9BC82}
+.pm-h{position:absolute;top:130px;left:150px;width:1100px;font:800 54px 'Plus Jakarta Sans';line-height:1.1;color:#F5F1E8;letter-spacing:-.01em}
+.pm-chips{position:absolute;top:100px;right:150px;display:flex;gap:14px}
+.pm-chips span{font:800 24px 'Plus Jakarta Sans';color:#F5F1E8;padding:12px 22px;border:1.5px solid rgba(217,188,130,.35);border-radius:999px}
+.pm-chips span.on{border-color:#D9BC82;background:rgba(201,161,74,.18);color:#FFE7A8}
+.pm-dots{position:absolute;top:178px;right:150px;display:flex;gap:10px}
+.pm-dots i{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.18)}.pm-dots i.on{background:#D9BC82}.pm-dots i.done{background:rgba(217,188,130,.45)}
+.pm-svg{position:absolute;inset:0}
+.pm-rl{font:700 20px 'DM Sans';letter-spacing:.28em;fill:#CFCFD3}
+.pm-rs{font:600 26px 'Plus Jakarta Sans';fill:#CFCFD3}
+.pm-e{font:800 36px 'Plus Jakarta Sans';fill:#D9BC82}
+.pm-es{font:600 24px 'Plus Jakarta Sans';fill:#F5F1E8}
+.cl-cap{position:absolute;top:250px;left:1380px;width:470px;padding:10px 14px;background:rgba(18,18,19,.72);font:800 42px/1.15 'Plus Jakarta Sans';color:#FFE7A8;letter-spacing:-.01em}
+.cl-big{font:800 190px 'Plus Jakarta Sans';fill:#D9BC82}.cl-big.k{fill:rgba(245,241,232,.9)}
+.cl-sm{font:800 34px 'Plus Jakarta Sans';fill:#D9BC82}.cl-sm.k{fill:#F5F1E8}
+.cl-x{font:800 110px 'Plus Jakarta Sans';fill:#FFE7A8}
+.cl-tag{font:800 30px 'Plus Jakarta Sans';fill:#FFE7A8;letter-spacing:.02em;paint-order:stroke;stroke:#121213;stroke-width:8px}
+.hl-count{position:absolute;top:120px;right:150px;text-align:right;opacity:0}
+.hl-count .n{font:800 150px/1 'Plus Jakarta Sans';color:#D9BC82}.hl-count .l{font:700 22px 'DM Sans';letter-spacing:.2em;text-transform:uppercase;color:#CFCFD3}
+.hl-big{position:absolute;left:0;right:0;top:420px;text-align:center;opacity:0}
+.hl-big span{display:inline-block;margin:0 26px;font:800 96px 'Plus Jakarta Sans';color:#F5F1E8;opacity:0}
+.hl-big span:nth-child(1){color:#D9BC82}.hl-big span:nth-child(3){color:#FFE7A8}
+.hl-big .pat{margin-top:60px;font:600 64px 'Cormorant Garamond';color:#D9BC82;opacity:0}

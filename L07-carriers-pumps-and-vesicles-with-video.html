@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L07 Carriers, pumps and vesicles | BIO 005 Human Physiology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1B1D;--ink2:#4A4A4F;--ox:#8B3A2E;--oxd:#6F2D23;--gold:#C9A14A;--line:#E4E1DA;--bg:#FFFFFF;--soft:#F6F5F2;--ok:#1B1B1D}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Plus Jakarta Sans',Arial,sans-serif;font-style:normal}
+em,i{font-style:normal;font-weight:600}
+a{color:var(--ox)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;z-index:10}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--ox);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{padding:56px 0 28px;border-bottom:1px solid var(--gold)}
+.eb{font:700 12px 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.acc{font-family:'Cormorant Garamond',serif;font-weight:600;font-style:normal;color:var(--ox);letter-spacing:0}
+.sub{color:var(--ink2);margin:14px 0 0;max-width:760px}
+.book{color:var(--ink2);font-size:14px;margin-top:8px}
+nav.mechs{margin:28px 0 8px}
+nav.mechs ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;border-top:1px solid var(--line)}
+nav.mechs li{border-bottom:1px solid var(--line)}
+nav.mechs button{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 10px;cursor:pointer;font:600 14px/1.35 'Plus Jakarta Sans';color:var(--ink2)}
+nav.mechs button .n{display:block;font:800 20px 'Plus Jakarta Sans';color:var(--ink2)}
+nav.mechs button[aria-current="true"]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ox)}
+nav.mechs button[aria-current="true"] .n{color:var(--ox)}
+nav.mechs button:hover{color:var(--ink)}
+nav.mechs .vid{display:block;margin-top:4px;font:700 11px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:var(--ox)}
+section.mech{padding:28px 0 8px}
+h2{font-weight:800;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px}
+h3{font-weight:800;font-size:22px;margin:40px 0 12px;padding-top:18px;border-top:1px solid var(--gold)}
+.big{font:800 15px 'Plus Jakarta Sans';color:var(--ox);margin-right:8px}
+/* video */
+.vbox{margin:22px 0 0;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+@media (max-width:820px){.vbox{grid-template-columns:1fr}}
+.vframe{position:relative;background:#121213;aspect-ratio:16/9}
+.vframe video,.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#121213}
+.chap h4{font:700 12px 'DM Sans';letter-spacing:.2em;text-transform:uppercase;color:var(--ox);margin:0 0 8px}
+.chap ol{list-style:none;margin:0;padding:0}
+.chap button{all:unset;box-sizing:border-box;display:flex;gap:10px;width:100%;padding:7px 4px;border-bottom:1px solid var(--line);cursor:pointer;font:500 15px/1.35 'Plus Jakarta Sans';color:var(--ink2)}
+.chap button .t{font:700 13px 'DM Sans';color:var(--ink2);min-width:40px;padding-top:2px}
+.chap button[aria-current="true"]{color:var(--ink);font-weight:700}
+.chap button[aria-current="true"] .t{color:var(--ox)}
+.chap button:hover{color:var(--ink)}
+.vnote{font-size:14px;color:var(--ink2);margin:10px 0 0}
+.novid{margin:22px 0 0;padding:16px 18px;border:1px dashed #77777D;color:var(--ink2)}
+/* points and steps */
+ul.pts{margin:0;padding-left:22px}
+ul.pts li{margin:6px 0}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font:800 26px/1 'Plus Jakarta Sans';color:var(--ink2);grid-row:span 2;padding-top:2px}
+ol.steps li.now::before{color:var(--ox)}
+ol.steps li.now{box-shadow:inset 3px 0 0 var(--ox);padding-left:10px}
+ol.steps .st{font-weight:800}
+ol.steps .sy{color:var(--ink2)}
+ol.steps button{grid-column:2;justify-self:start;margin-top:6px}
+/* buttons */
+.btn{display:inline-block;font:700 15px 'Plus Jakarta Sans';padding:10px 18px;border:1px solid var(--ox);background:var(--ox);color:#fff;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--oxd);border-color:var(--oxd)}
+.btn.out{background:#fff;color:var(--ox)}
+.btn.out:hover{background:var(--soft)}
+.btn.sm{font-size:13px;padding:6px 12px}
+/* predict */
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;font-size:18px;margin-bottom:12px;padding:0}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);margin:8px 0;cursor:pointer}
+.opt input{margin-top:5px;width:18px;height:18px;accent-color:var(--ox);flex:none}
+.opt:hover{border-color:#77777D}
+.opt.right{border-color:var(--ink);border-width:2px;background:var(--soft)}
+.opt.wrong{border-color:var(--ox);border-width:2px}
+.why{display:block;color:var(--ink2);font-size:15px;margin-top:6px}
+.why b{color:var(--ink)}
+.fb{margin:12px 0 0;font-weight:700}
+.fb .no{color:var(--ox)}
+/* fix */
+label.lab{display:block;font-weight:700;margin-bottom:8px}
+textarea{width:100%;min-height:130px;font:400 16px/1.5 'Plus Jakarta Sans';padding:12px;border:1px solid #77777D;color:var(--ink)}
+.model{margin-top:12px;padding:16px 18px;border-left:3px solid var(--gold);background:var(--soft)}
+.model .k{font:700 12px 'DM Sans';letter-spacing:.2em;text-transform:uppercase;color:var(--ox);margin-bottom:6px}
+/* patho */
+.cases{border-top:1px solid var(--line)}
+.case{border-bottom:1px solid var(--line)}
+.case button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:12px;width:100%;padding:14px 2px;cursor:pointer;font:800 18px 'Plus Jakarta Sans'}
+.case button .pl{font:800 20px 'Plus Jakarta Sans';color:var(--ox)}
+.case .body{padding:0 2px 16px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:700px){.case .body{grid-template-columns:1fr}}
+.case .body .k{font:700 12px 'DM Sans';letter-spacing:.2em;text-transform:uppercase;color:var(--ox)}
+details.notes{margin-top:30px;border:1px solid var(--line);padding:12px 16px}
+details.notes summary{cursor:pointer;font-weight:700}
+.dump{margin:48px 0 60px;padding-top:26px;border-top:1px solid var(--gold)}
+.dump ul{list-style:none;padding:0}
+.dump li label{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.dump input{width:18px;height:18px;margin-top:4px;accent-color:var(--ox)}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink2);font-size:14px}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start;margin:10px 0 6px}
+@media (max-width:820px){.simgrid{grid-template-columns:1fr}}
+.stage svg{width:100%;height:auto;display:block}
+.stage .sl{font:700 22px 'DM Sans';letter-spacing:.24em;fill:#CFCFD3}.stage .se{font:800 34px 'Plus Jakarta Sans';fill:#D9BC82}.stage .ss{font:600 22px 'Plus Jakarta Sans';fill:#F5F1E8}
+.panel .q{font-weight:800;font-size:18px;margin:0 0 10px;padding:0}
+.choices{display:grid;gap:8px}.choices .btn{text-align:left;font-size:15px}
+.choices .btn.done{background:var(--soft);color:var(--ink2);border-color:var(--line)}
+.fbk{min-height:3em;margin:12px 0;font-size:15px}.fbk .no{color:var(--ox)}
+.tally{display:flex;gap:18px;margin:6px 0 12px}.tally div{border-top:1px solid var(--gold);padding-top:4px}.tally dt{font:700 11px 'DM Sans';letter-spacing:.16em;text-transform:uppercase;color:var(--ox)}.tally dd{margin:0;font:800 28px 'Plus Jakarta Sans'}
+.rad{display:flex;gap:10px;align-items:center;padding:6px 0}.rad input{width:18px;height:18px;accent-color:var(--ox)}
+.bars{margin:12px 0}.bar{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.bar .tr{height:12px;background:var(--soft);border:1px solid #77777D}.bar .tr i{display:block;height:100%;background:var(--ox);width:0}
+.bar .dir{font:700 13px 'DM Sans';color:var(--ink2)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><div class="wrap" id="hdr"></div></header>
+<main id="main" tabindex="-1"><div class="wrap">
+<nav class="mechs" aria-label="Mechanisms in this lesson"><ol id="mechNav"></ol></nav>
+<div id="mech"></div>
+<section class="dump" id="dump" aria-labelledby="dumpH"></section>
+</div></main>
+<footer><div class="wrap">BIO 005 Human Physiology · Dr. Sharilyn Rennie</div></footer>
+<noscript><p>This lesson needs JavaScript turned on.</p></noscript>
+<script>
+/* To add your recorded video to a mechanism, paste its embed link into that mechanism's video: '' line.
+   Loom: https://www.loom.com/embed/XXXX   YouTube: https://www.youtube.com/embed/XXXX */
+window.LESSON = {
+  id: 'L07',
+  course: 'BIO 005 Human Physiology',
+  title: 'Carriers, pumps and vesicles',
+  sub: 'Module 1, Cell unit. How cells move what the lipid bilayer keeps out, and what pays for it.',
+  book: 'Silverthorn, Human Physiology: An Integrated Approach, Chapter 5 (Membrane Dynamics)',
+  mechanisms: [
+  {
+    title: 'Facilitated diffusion through a GLUT carrier', comp: ['C028'], scene: 'glut', video: '',
+    points: [
+      'Glucose is too large and too polar to cross the lipid bilayer on its own.',
+      'A GLUT carrier binds one glucose, changes shape, and releases it on the other side. It is never open to both sides at once.',
+      'No ATP is used. Net movement is always down the concentration gradient.',
+      'Because glucose has to bind, the carrier shows specificity, competition and saturation.'
+    ],
+    steps: [
+      { t: 'Glucose binds the carrier from outside', say: 'The carrier is open to the outside. One glucose molecule fits into its binding site.' },
+      { t: 'The carrier changes shape', say: 'Binding makes the carrier close on the outside and open to the inside. Glucose is carried across without a pore ever being open all the way through.' },
+      { t: 'Glucose is released inside', say: 'Glucose is lower inside the cell, so it leaves the binding site and moves into the cytosol.' },
+      { t: 'Hexokinase adds a phosphate', say: 'Hexokinase uses ATP to turn glucose into glucose 6-phosphate, which does not fit the carrier. Free glucose inside stays low, so the gradient keeps pointing in. The transport step itself used no ATP.' },
+      { t: 'The empty carrier flips back', say: 'The empty carrier returns to its outside-open shape, ready for the next glucose.' }
+    ],
+    predict: {
+      q: 'All the GLUT carriers on a cell are already working at full speed. The glucose concentration outside is then doubled. What happens to the rate of glucose entry?',
+      options: [
+        { t: 'It doubles, because the gradient is twice as steep.', why: 'That is what simple diffusion would do. A carrier can only move glucose as fast as it can bind, change shape and release.' },
+        { t: 'It stays the same, because every carrier is already busy.', ok: true, why: 'Each carrier handles one glucose per cycle. Once all of them are occupied, more glucose outside only makes a longer line. This is saturation, and the top rate is the transport maximum.' },
+        { t: 'It falls, because the extra glucose blocks the carriers.', why: 'Glucose does not block its own carrier. A different sugar that fits the same site, such as galactose, would compete and slow glucose entry.' },
+        { t: 'It stops, because the carriers need ATP to go faster.', why: 'GLUT carriers never use ATP. Facilitated diffusion is powered only by the concentration gradient.' }
+      ]
+    },
+    fix: 'Explain why the rate of glucose entry levels off at high glucose, and say what powers this transport.',
+    model: 'A GLUT carrier moves glucose by binding it, changing shape and releasing it on the other side. Each cycle takes time, and a cell has a limited number of carriers. When every carrier is occupied, the rate cannot rise any further, no matter how much glucose is outside. That limit is the transport maximum. The movement is powered only by the glucose gradient, which stays inward because hexokinase quickly converts the glucose that enters.',
+    patho: [
+      { name: 'Type 2 diabetes', what: 'Muscle and fat cells respond poorly to insulin, so fewer GLUT4 carriers are moved to the membrane and less glucose enters.', see: 'High blood glucose, especially after meals. Fatigue, thirst and frequent urination.' },
+      { name: 'Type 1 diabetes', what: 'No insulin is made, so GLUT4 carriers stay stored inside muscle and fat cells.', see: 'High blood glucose even though cells are short of fuel. Weight loss, and ketoacidosis if untreated.' },
+      { name: 'Hypoglycemia', what: 'The brain takes up glucose through carriers that do not need insulin (GLUT1 and GLUT3), so its supply depends directly on blood glucose.', see: 'Shakiness, sweating and confusion, then seizures or coma when glucose is very low.' }
+    ],
+    notes: [
+      'Contrast with a channel: a channel is a pore open to both sides at once. A carrier is never open to both sides.',
+      'Tie back to L04: carriers behave like every other binding protein. Specificity, competition, saturation.',
+      'Hexokinase is why the gradient never runs out. The ATP in step 4 is for metabolism, not for transport.',
+      'Bridge to the next mechanism: what if a cell needs to move something uphill?'
+    ]
+  },
+  {
+    title: 'The sodium potassium pump', comp: ['C029'], scene: 'pump', video: '',
+    points: [
+      'The Na⁺/K⁺-ATPase is in the membrane of every cell.',
+      'Each cycle moves 3 Na⁺ out and 2 K⁺ in and uses 1 ATP.',
+      'Both ions move against their gradients, so this is primary active transport.',
+      'It keeps Na⁺ low and K⁺ high inside the cell. Those two gradients power nerve signals, muscle contraction and secondary transport.'
+    ],
+    steps: [
+      { t: '3 Na⁺ bind from inside', say: 'The pump starts open to the inside. In this shape, called E1, it holds Na⁺ tightly, and three Na⁺ bind.' },
+      { t: 'ATP phosphorylates the pump', say: 'ATP transfers a phosphate group to the pump and leaves as ADP. This is the step that spends energy.' },
+      { t: 'The pump opens outward and releases Na⁺', say: 'The phosphate changes the pump to its E2 shape, open to the outside. In this shape it holds Na⁺ weakly, so the three Na⁺ leave even though Na⁺ is already high outside.' },
+      { t: '2 K⁺ bind from outside', say: 'The E2 shape holds K⁺ tightly. Two K⁺ bind from the outside.' },
+      { t: 'The phosphate leaves and the pump flips back', say: 'K⁺ binding makes the phosphate come off. The pump returns to the E1 shape, open to the inside.' },
+      { t: '2 K⁺ are released inside', say: 'In the E1 shape the pump holds K⁺ weakly, so both K⁺ leave into the cell, where K⁺ is already high. Three positive charges went out and two came in.' }
+    ],
+    predict: {
+      q: 'A blocked artery cuts off oxygen to a group of cells, and they run out of ATP. The leak channels for Na⁺ and K⁺ stay open. What happens inside those cells over the next several minutes?',
+      options: [
+        { t: 'Na⁺ rises, K⁺ falls, and the cells swell with water.', ok: true, why: 'With no ATP the pump stops, but Na⁺ still leaks in and K⁺ still leaks out. The cell gains more solute than it loses, water follows by osmosis, and the cell swells.' },
+        { t: 'Na⁺ falls, because the pump is no longer bringing it in.', why: 'The pump moves Na⁺ out of the cell, not in. When it stops, Na⁺ builds up inside.' },
+        { t: 'Nothing changes, because the gradients are already set.', why: 'The gradients are not permanent. Ions leak down their gradients all the time, and the pump has to keep working to hold them in place.' },
+        { t: 'K⁺ rises inside, because it can no longer be pumped out.', why: 'The pump brings K⁺ into the cell. K⁺ leaves through leak channels, so when the pump stops, K⁺ inside falls.' }
+      ]
+    },
+    fix: 'Explain what the pump moves in each direction, what it costs, and what happens to a cell when the pump stops.',
+    model: 'In each cycle the Na⁺/K⁺-ATPase binds three Na⁺ on the inside, is phosphorylated by ATP, and changes shape to release them outside. It then binds two K⁺ on the outside, loses its phosphate, and flips back to release them inside. It uses one ATP per cycle. If ATP runs out, the pump stops while the leaks continue, so Na⁺ rises and K⁺ falls inside the cell. Water follows the extra solute and the cell swells.',
+    patho: [
+      { name: 'Ischemia (heart attack, stroke)', what: 'Without oxygen, cells cannot make enough ATP, so the pump slows and stops. Na⁺ and water build up inside.', see: 'Cell swelling is one of the first signs of injury. If blood flow returns quickly, the cells can recover.' },
+      { name: 'Digoxin', what: 'The drug binds the pump at the site where K⁺ binds from the outside, and blocks some of the pumps.', see: 'Used for heart failure and atrial fibrillation. Low blood K⁺ lets more digoxin bind, which raises the risk of toxicity: nausea, vision changes and dangerous heart rhythms.' },
+      { name: 'Treating high blood potassium', what: 'Insulin and albuterol both make the pump work faster, which moves K⁺ from the blood into cells.', see: 'Insulin given with glucose, or inhaled albuterol, lowers a dangerously high blood K⁺ within minutes while the cause is treated.' }
+    ],
+    notes: [
+      'Say the numbers out loud every time: three sodium out, two potassium in, one ATP.',
+      'The pump is electrogenic. One net positive charge leaves per cycle. Its bigger effect on membrane potential is indirect, through the K⁺ gradient (L10).',
+      'Other primary active transporters to name: the Ca²⁺-ATPase and the H⁺/K⁺-ATPase of the stomach.',
+      'Digoxin and low potassium is a classic exam and nursing point: check the potassium before giving digoxin.'
+    ]
+  },
+  {
+    title: 'Secondary active transport: SGLT and NCX', comp: ['C030'], scene: 'secondary', video: '',
+    points: [
+      'Secondary active transport moves one solute uphill by letting Na⁺ run downhill.',
+      'The carrier itself uses no ATP. The energy is stored in the Na⁺ gradient that the pump built.',
+      'Symport: both solutes move in the same direction. SGLT brings Na⁺ and glucose into the cell.',
+      'Antiport: they move in opposite directions. NCX lets 3 Na⁺ in and sends 1 Ca²⁺ out.'
+    ],
+    steps: [
+      { t: '2 Na⁺ bind SGLT from outside', say: 'SGLT is open to the outside, where Na⁺ is high. In this version of the carrier, SGLT1, two Na⁺ bind first.' },
+      { t: 'Glucose binds', say: 'With Na⁺ in place, the carrier grips glucose much more tightly, so glucose binds even when its concentration outside is low.' },
+      { t: 'SGLT flips and releases both inside', say: 'The carrier opens to the inside. Na⁺ leaves because Na⁺ is low inside. Glucose is released into a cell that already holds more glucose than the outside, so glucose has moved uphill.' },
+      { t: 'NCX lets 3 Na⁺ in', say: 'The Na⁺/Ca²⁺ exchanger uses the same energy source. Three Na⁺ bind outside and are carried in, down their gradient.' },
+      { t: 'NCX carries 1 Ca²⁺ out', say: 'On the return trip the exchanger binds one Ca²⁺ inside and releases it outside, against a very steep Ca²⁺ gradient.' },
+      { t: 'The pump rebuilds the Na⁺ gradient', say: 'The Na⁺ that entered is pumped back out by the Na⁺/K⁺-ATPase. That is where the ATP is spent.' }
+    ],
+    predict: {
+      q: 'A poison stops the Na⁺/K⁺ pump. SGLT has no place to bind ATP. What happens to glucose uptake through SGLT?',
+      options: [
+        { t: 'It continues unchanged, because SGLT does not use ATP.', why: 'SGLT does not use ATP directly, but it depends on the Na⁺ gradient, and only the pump maintains that gradient.' },
+        { t: 'It slows and then stops as the Na⁺ gradient runs down.', ok: true, why: 'Each cycle lets Na⁺ into the cell. With the pump off, Na⁺ builds up inside until it no longer runs downhill, and then nothing powers glucose uptake.' },
+        { t: 'It speeds up, because there is more Na⁺ inside the cell.', why: 'More Na⁺ inside makes the gradient smaller. The carrier is driven by Na⁺ moving from high outside to low inside.' },
+        { t: 'It switches to simple diffusion through the membrane.', why: 'Glucose is too large and too polar to cross the lipid bilayer. Without a working carrier it does not cross at a useful rate.' }
+      ]
+    },
+    fix: 'Explain how SGLT moves glucose uphill without using ATP, and why it still depends on the pump.',
+    model: 'SGLT binds Na⁺ and glucose on the outside and carries both into the cell. Na⁺ moves down its gradient, and that energy carries glucose up its gradient. The carrier uses no ATP itself. The Na⁺/K⁺-ATPase spends ATP to pump the Na⁺ back out, which keeps the gradient in place. If the pump stops, the Na⁺ gradient runs down and SGLT stops.',
+    patho: [
+      { name: 'SGLT2 inhibitors (empagliflozin, dapagliflozin)', what: 'These drugs block SGLT2 in the kidney, so filtered glucose is not reabsorbed.', see: 'Glucose is lost in the urine and blood glucose falls. Used in type 2 diabetes, heart failure and chronic kidney disease. Watch for genital yeast infections and dehydration.' },
+      { name: 'Digoxin and the heart', what: 'Blocking some pumps raises Na⁺ inside heart cells, which slows NCX. Less Ca²⁺ is removed, so more is stored for the next beat.', see: 'Each heartbeat contracts more strongly.' },
+      { name: 'Oral rehydration therapy', what: 'SGLT1 in the intestine absorbs Na⁺ and glucose together, and water follows.', see: 'A drink with the right mix of salt and glucose replaces fluid in severe diarrhea. Mechanism 6 shows how.' }
+    ],
+    notes: [
+      'Keep asking: where is the ATP? Not at SGLT, not at NCX. Only at the pump.',
+      'SGLT1 (intestine) carries 2 Na⁺ per glucose. SGLT2 (early proximal tubule) carries 1. Students need the idea, not the ratios.',
+      'NCX is the main way heart muscle removes Ca²⁺ after each beat, with the Ca²⁺-ATPase. This sets up digoxin.',
+      'Symport and antiport describe direction only. Both are secondary active transport here.'
+    ]
+  },
+  {
+    title: 'Transport maximum and glucose in the urine', comp: ['C031'], scene: 'tm', video: '',
+    points: [
+      'A carrier system has a top speed, called the transport maximum.',
+      'In the kidney, glucose is filtered freely and then reabsorbed by SGLT carriers in the proximal tubule.',
+      'Filtered load = filtration rate × plasma glucose. Normally all of it is reabsorbed and none reaches the urine.',
+      'When the filtered load is more than the carriers can handle, the extra glucose stays in the tubule and is excreted.'
+    ],
+    steps: [
+      { t: 'Plasma glucose 100 mg/dL', say: 'At a normal plasma glucose of 100 mg/dL, the kidneys filter 125 mg of glucose each minute. The carriers reabsorb all of it, and none is in the urine.' },
+      { t: 'Plasma glucose 200 mg/dL', say: 'At 200 mg/dL the filtered load doubles to 250 mg per minute. In this simplified kidney the carriers still keep up.' },
+      { t: 'Plasma glucose 300 mg/dL', say: 'At 300 mg/dL the filtered load is 375 mg per minute. That equals the transport maximum, so every carrier is now busy.' },
+      { t: 'Plasma glucose 400 mg/dL', say: 'At 400 mg/dL, 500 mg is filtered each minute but only 375 mg can be reabsorbed. The other 125 mg per minute leaves in the urine. In real kidneys glucose starts to appear sooner, at about 180 to 200 mg/dL, because some nephrons saturate before others.' }
+    ],
+    predict: {
+      q: 'A patient with untreated diabetes has a plasma glucose of 400 mg/dL. What do you expect to find?',
+      options: [
+        { t: 'Glucose in the urine, and a larger urine volume.', ok: true, why: 'The filtered glucose is more than the carriers can reabsorb, so the extra stays in the tubule. It holds water with it by osmosis, so more urine is made. This is osmotic diuresis.' },
+        { t: 'Glucose in the urine, and a smaller urine volume.', why: 'Glucose does appear in the urine, but it holds water in the tubule. Urine volume goes up, not down.' },
+        { t: 'No glucose in the urine, because the kidneys reabsorb all of it.', why: 'That is true only below the transport maximum. At 400 mg/dL the carriers are saturated.' },
+        { t: 'Glucose in the urine only if the kidneys are damaged.', why: 'Healthy kidneys spill glucose whenever the filtered load is higher than the transport maximum. The carriers are working normally. There is simply too much glucose.' }
+      ]
+    },
+    fix: 'Explain why glucose appears in the urine at high plasma glucose, and why urine volume increases.',
+    model: 'Glucose is filtered in proportion to its plasma concentration, but the proximal tubule carriers can reabsorb only up to their transport maximum. When the filtered load is higher than that, the extra glucose stays in the tubule and is excreted. Because glucose is a solute, it holds water in the tubule by osmosis, so urine volume rises. The patient loses water, becomes thirsty and drinks more.',
+    patho: [
+      { name: 'Uncontrolled diabetes mellitus', what: 'Filtered glucose is higher than the transport maximum, so glucose stays in the tubule and holds water with it.', see: 'Glucose in the urine, frequent urination, thirst and dehydration.' },
+      { name: 'SGLT2 inhibitors', what: 'The drug lowers the kidney’s capacity to reabsorb glucose on purpose.', see: 'Glucose in the urine at normal blood glucose levels. A urine dipstick that is positive for glucose is expected on these drugs.' },
+      { name: 'Pregnancy', what: 'Filtration rate rises, so more glucose is filtered and reabsorption can fall behind.', see: 'Small amounts of glucose in the urine can appear with normal blood glucose. It is still checked against a blood test.' }
+    ],
+    notes: [
+      'Have students calculate the filtered load themselves: 125 mL per minute is 1.25 dL per minute, times the plasma value.',
+      'Be honest about the simplification. The graph shows a sharp corner at 300. Real kidneys start to spill at 180 to 200 (splay).',
+      'The three classic signs of diabetes come straight from this graph: polyuria, polydipsia, and glucose in the urine.',
+      'This returns in the kidney unit (L51).'
+    ]
+  },
+  {
+    title: 'Vesicular transport: endocytosis and exocytosis', comp: ['C032'], scene: 'vesicle', video: '',
+    points: [
+      'Things too large for carriers cross in membrane-bound vesicles. All of these processes need ATP.',
+      'Phagocytosis: after receptors bind a large particle such as a bacterium, the cell extends its membrane around it.',
+      'Pinocytosis: the cell takes in small drops of fluid with whatever is dissolved in it. It is not selective.',
+      'Receptor-mediated endocytosis: a specific molecule binds its receptor and is taken in at a coated pit.',
+      'Exocytosis: a vesicle fuses with the membrane and releases its contents outside.'
+    ],
+    steps: [
+      { t: 'LDL binds its receptors', say: 'LDL particles carry cholesterol in the blood. Each one binds to an LDL receptor on the cell surface. Only cells with the receptor take LDL in.' },
+      { t: 'A coated pit forms', say: 'The receptors gather over a patch of membrane lined with the protein clathrin. Clathrin pulls the membrane inward into a pit.' },
+      { t: 'The vesicle pinches off', say: 'The neck of the pit is squeezed shut by the protein dynamin. A coated vesicle carrying LDL and its receptors is now inside the cell.' },
+      { t: 'The coat comes off and the vesicle joins an endosome', say: 'The clathrin coat is removed and reused. The vesicle fuses with an endosome, where the acidic fluid makes LDL let go of its receptor.' },
+      { t: 'Receptors recycle and LDL goes to a lysosome', say: 'The receptors return to the cell surface to be used again. The LDL is delivered to a lysosome, where enzymes break it down and free the cholesterol for the cell.' },
+      { t: 'Exocytosis runs the other way', say: 'A secretory vesicle is docked at the membrane by SNARE proteins. When Ca²⁺ enters the cell, the vesicle fuses with the membrane and releases its contents outside.' }
+    ],
+    predict: {
+      q: 'A person inherits LDL receptors that do not work. What happens to LDL?',
+      options: [
+        { t: 'It builds up in the blood, because cells cannot take it in.', ok: true, why: 'LDL enters cells only through its receptor. With no working receptor, no coated pit forms around LDL and it stays in the blood.' },
+        { t: 'It enters cells by simple diffusion instead.', why: 'An LDL particle is a large package of thousands of molecules. It cannot cross the lipid bilayer.' },
+        { t: 'Cells take in more by pinocytosis, so blood LDL stays normal.', why: 'Pinocytosis takes in small drops of fluid without selecting anything. It brings in far too little LDL to make up for the missing receptors.' },
+        { t: 'Blood LDL stays normal, because the cells make less cholesterol.', why: 'The opposite happens. Cells that cannot take in LDL sense low cholesterol and make more of their own, while LDL keeps collecting in the blood.' }
+      ]
+    },
+    fix: 'Explain the steps that bring LDL into a cell, and what happens when the receptor is missing.',
+    model: 'LDL binds its receptor on the cell surface. The receptors gather in a clathrin coated pit, which folds inward and is pinched off as a vesicle. The vesicle loses its coat and fuses with an endosome, where LDL separates from the receptor. The receptors go back to the surface and the LDL goes to a lysosome. Without working receptors, cells cannot take LDL in, so it builds up in the blood.',
+    patho: [
+      { name: 'Familial hypercholesterolemia', what: 'LDL receptors are missing or do not work, so LDL is not cleared from the blood.', see: 'Very high LDL cholesterol from childhood, fatty deposits in tendons and skin, and heart attacks at a young age.' },
+      { name: 'Statins', what: 'The drug lowers cholesterol production in liver cells. The cells respond by putting more LDL receptors on their surface.', see: 'Blood LDL falls. Statins are the most widely used cholesterol-lowering drugs.' },
+      { name: 'Botulism', what: 'Botulinum toxin cuts the SNARE proteins in motor nerve endings, so vesicles of acetylcholine cannot fuse and release.', see: 'Weak, limp muscles, drooping eyelids, trouble swallowing, and breathing failure in severe cases. Tiny doses of the same toxin are used as Botox.' }
+    ],
+    notes: [
+      'Sort the four types by trigger, cargo and energy. All four need ATP.',
+      'Phagocytosis is done by a few cell types, mainly neutrophils and macrophages. Receptor-mediated endocytosis is done by most cells.',
+      'Receptor recycling matters: one receptor makes the round trip many times.',
+      'Exocytosis returns at the synapse (L14) and the neuromuscular junction (L21). Botulism belongs there too.'
+    ]
+  },
+  {
+    title: 'Transepithelial transport: lumen to blood', comp: ['C033'], scene: 'epithelium', video: '',
+    points: [
+      'An epithelial cell has two different membranes. The apical membrane faces the lumen. The basolateral membrane faces the blood.',
+      'Tight junctions hold neighboring cells together and keep the two sets of transport proteins apart.',
+      'Different proteins on each side move a solute across the whole cell in one direction.',
+      'For glucose in the intestine: SGLT on the apical side, GLUT2 and the Na⁺/K⁺ pump on the basolateral side.'
+    ],
+    steps: [
+      { t: 'The basolateral pump keeps cell Na⁺ low', say: 'The Na⁺/K⁺ pump sits only in the basolateral membrane. It moves three Na⁺ out to the blood side and brings two K⁺ in, which keeps Na⁺ low inside the cell.' },
+      { t: 'Na⁺ and glucose enter together at the apical membrane', say: 'Because Na⁺ is low inside, Na⁺ runs into the cell through SGLT on the apical membrane and brings glucose with it. This step is secondary active transport.' },
+      { t: 'Glucose leaves through GLUT2', say: 'Glucose is now higher inside the cell than in the blood. It leaves across the basolateral membrane through GLUT2 by facilitated diffusion.' },
+      { t: 'Na⁺ is pumped out to the blood side', say: 'The Na⁺ that came in with glucose is pumped out across the basolateral membrane. Both Na⁺ and glucose have now crossed from lumen to blood.' },
+      { t: 'Water follows', say: 'Moving solutes to the blood side makes that side slightly more concentrated. Water follows by osmosis, through the cells and between them.' }
+    ],
+    predict: {
+      q: 'Cholera toxin makes intestinal cells pour Cl⁻ into the lumen, and Na⁺ and water follow. SGLT still works normally. The patient drinks a solution of glucose and salt. What happens?',
+      options: [
+        { t: 'Na⁺ and glucose are absorbed together, and water follows them into the body.', ok: true, why: 'SGLT is not affected by the toxin. It absorbs Na⁺ and glucose together, the solutes move to the blood side, and water follows by osmosis. The fluid is replaced even though the secretion continues.' },
+        { t: 'Nothing is absorbed, because the intestine cannot absorb during cholera.', why: 'The toxin switches on secretion. It does not switch off absorption through SGLT.' },
+        { t: 'It works no better than plain water.', why: 'Water is absorbed by following solutes. Without Na⁺ and glucose to drive SGLT, far less water is absorbed, and plain water does not replace the lost salt.' },
+        { t: 'The glucose pulls more water into the lumen and makes the diarrhea worse.', why: 'That can happen when a drink has too much sugar, as soda and juice do. A balanced rehydration solution has just enough glucose for SGLT to absorb it along with Na⁺.' }
+      ]
+    },
+    fix: 'Trace glucose from the lumen to the blood. Name the protein at each membrane and what powers each step.',
+    model: 'The Na⁺/K⁺ pump in the basolateral membrane keeps Na⁺ low inside the cell. That gradient brings Na⁺ and glucose in together through SGLT at the apical membrane. Glucose then leaves through GLUT2 in the basolateral membrane by facilitated diffusion, and the Na⁺ is pumped out on the same side. Water follows the solutes by osmosis. In cholera this pathway still works, which is why a glucose and salt solution can replace the lost fluid.',
+    patho: [
+      { name: 'Cholera', what: 'The toxin keeps cAMP high in intestinal cells, which holds the CFTR Cl⁻ channel open. Cl⁻ is secreted, and Na⁺ and water follow.', see: 'Profuse watery diarrhea, as much as a liter an hour, with rapid dehydration. Oral rehydration solution saves lives because SGLT still works.' },
+      { name: 'Cystic fibrosis', what: 'The CFTR Cl⁻ channel is missing or does not work. In the airways, too little Cl⁻ and water reach the surface.', see: 'Thick, sticky mucus in the lungs and pancreas, repeated lung infections, and salty sweat. A high sweat chloride confirms the diagnosis.' }
+    ],
+    notes: [
+      'Have students name the membrane before the protein every time: apical or basolateral.',
+      'The same layout moves glucose in the proximal tubule of the kidney. They will see it again in L51.',
+      'Cholera and cystic fibrosis are opposite problems with the same channel: stuck open and missing.',
+      'Close the lesson by asking where ATP was spent across all six mechanisms. The answer is almost always the pump.'
+    ]
+  }
+  ],
+  dump: {
+    prompt: 'From memory, draw one intestinal cell. Add SGLT, GLUT2 and the Na⁺/K⁺ pump in the correct membranes. Show which way Na⁺, K⁺, glucose and water move, and mark where ATP is used.',
+    checklist: [
+      'SGLT is in the apical membrane.',
+      'GLUT2 and the Na⁺/K⁺ pump are in the basolateral membrane.',
+      'The pump moves 3 Na⁺ out and 2 K⁺ in for each ATP.',
+      'Na⁺ runs down its gradient into the cell and brings glucose with it.',
+      'Glucose leaves to the blood by facilitated diffusion.',
+      'ATP is used only at the pump.',
+      'Water follows the solutes by osmosis.',
+      'Tight junctions join the cells near the apical side.'
+    ]
+  }
+};
+</script>
+<script>
+/* Video for mechanism 2. A YouTube or Loom embed link (a string) also works here. */
+window.LESSON.mechanisms[1].video = {"src": "video/BIO005-L07-M2-sodium-potassium-pump.mp4", "captions": "video/BIO005-L07-M2-sodium-potassium-pump.vtt", "poster": "video/BIO005-L07-M2-sodium-potassium-pump-poster.jpg", "chapters": [{"t": 0, "label": "Opener"}, {"t": 19.4, "label": "Two gradients"}, {"t": 59.3, "label": "Uphill and downhill: 3 out, 2 in, 1 ATP"}, {"t": 116.8, "label": "The pump cycle, step by step"}, {"t": 182.8, "label": "What the gradients power"}, {"t": 218.7, "label": "Predict question"}, {"t": 315.2, "label": "In the clinic"}, {"t": 378.9, "label": "Explain it"}, {"t": 433.3, "label": "Draw it from memory"}], "steps": [116.8, 126.1, 134.8, 148.8, 155.2, 162.9], "stepsEnd": 182.614};
+window.LESSON.mechanisms[1].sim = 'pump';
+</script>
+<script>
+/* Hands-on pump: students choose the next step; plus a cell they can stress. Called as window.SIMS.pump(root, m) */
+window.SIMS = window.SIMS || {};
+window.SIMS.pump = function(root, m){
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NA0=[[770,790],[850,850],[690,860]], NAS=[[960,548],[960,596],[960,644]], NAF=[[860,400],[1010,345],[1090,420]];
+const K0=[[1190,385],[1280,440]], KS=[[960,572],[960,622]], KI=[[1110,805],[1200,865]];
+const ACT=[["na","3 Na⁺ bind from inside"],["atp","ATP adds a phosphate"],["open","The pump opens outward and Na⁺ leave"],["k","2 K⁺ bind from outside"],["pi","The phosphate leaves and the pump flips back"],["kin","2 K⁺ are released inside"]];
+const WHY={na:"Not yet. Sodium binds only when the pump is open to the inside (E1) and its sites are empty.",
+ atp:"Not yet. ATP phosphorylates the pump after the three Na⁺ are bound.",
+ open:"Not yet. The pump switches to its outward (E2) shape only after ATP adds a phosphate.",
+ k:"Not yet. K⁺ binds from the outside, so the pump must first open outward and let its Na⁺ go.",
+ pi:"Not yet. The phosphate comes off when K⁺ binds. K⁺ has to bind first.",
+ kin:"Not yet. K⁺ is released inside only after the pump flips back to its E1 shape."};
+const ORDER=[3,0,5,1,4,2];
+function state(c){return{na:NA0.map((p,i)=>c===0?p:c<3?NAS[i]:NAF[i]),k:K0.map((p,i)=>c<4?p:c<6?KS[i]:KI[i]),m:c>=3&&c<=4?1:0,P:c>=2&&c<=4?1:0,atp:c<=1?1:0};}
+const ion=(n,id)=>`<g id="${id}"><circle r="25" fill="${n?"#D9BC82":"#8B3A2E"}" stroke="${n?"#FFE7A8":"#F5F1E8"}" stroke-width="2"/><text y="7" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="19" fill="${n?"#1B1B1D":"#F5F1E8"}">${n?"Na⁺":"K⁺"}</text></g>`;
+let mem="";for(let x=420;x<=1500;x+=26){if(x>800&&x<1120)continue;mem+=`<circle cx="${x}" cy="532" r="11" fill="rgba(207,207,211,.55)"/><circle cx="${x}" cy="658" r="11" fill="rgba(207,207,211,.55)"/><line x1="${x}" y1="544" x2="${x}" y2="646" stroke="rgba(207,207,211,.25)" stroke-width="6"/>`;}
+root.innerHTML=`<h3>Try it: run the pump yourself</h3>
+<p>Predict each step before it happens. Choose what you think comes next. A wrong choice tells you why it cannot happen yet.</p>
+<div class="simgrid"><div class="stage"><svg viewBox="400 260 1120 680" role="img" aria-labelledby="pumpDesc"><title id="pumpDesc">A sodium potassium pump in the cell membrane. Outside the cell is at the top, inside is at the bottom.</title>
+<rect x="400" y="260" width="1120" height="680" fill="#1B1B1D"/>
+<text x="430" y="310" class="sl">OUTSIDE THE CELL</text><text x="430" y="910" class="sl">INSIDE THE CELL</text>${mem}
+<g id="hL"><rect x="-62" y="-142" width="124" height="284" rx="54" fill="#3a3024" stroke="#C9A14A" stroke-width="3"/></g><g id="hR"><rect x="-62" y="-142" width="124" height="284" rx="54" fill="#3a3024" stroke="#C9A14A" stroke-width="3"/></g>
+<g><rect x="1112" y="550" width="262" height="92" rx="12" fill="#121213" stroke="rgba(217,188,130,.45)"/><text id="eTag" x="1132" y="592" class="se">E1</text><text id="eSub" x="1132" y="624" class="ss">open to the inside</text></g>
+${ion(1,"n0")}${ion(1,"n1")}${ion(1,"n2")}${ion(0,"k0")}${ion(0,"k1")}
+<g id="atp"><rect x="-44" y="-22" width="88" height="44" rx="22" fill="#C9A14A"/><text y="8" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="21" fill="#1B1B1D">ATP</text></g>
+<g id="pp"><circle r="21" fill="#F5F1E8" stroke="#8B3A2E" stroke-width="3"/><text y="7" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="20" fill="#8B3A2E">P</text></g>
+</svg></div>
+<div class="panel"><p class="q" id="simQ">Step 1 of 6: what happens first?</p><div class="choices" role="group" aria-labelledby="simQ">${ORDER.map(i=>`<button type="button" class="btn out ch" data-i="${i}">${ACT[i][1]}</button>`).join("")}</div>
+<p class="fbk" id="simFb" role="status" aria-live="polite"></p>
+<dl class="tally"><div><dt>Na⁺ moved out</dt><dd id="tNa">0</dd></div><div><dt>K⁺ moved in</dt><dd id="tK">0</dd></div><div><dt>ATP used</dt><dd id="tA">0</dd></div></dl>
+<button type="button" class="btn" id="again" hidden>Run another cycle</button></div></div>
+<h3>Try it: what if the pump slows or stops?</h3>
+<p>Pick a condition and watch the cell. Then explain what you see. This is a teaching model: the directions are real, the sizes are not to scale.</p>
+<div class="simgrid"><div class="stage"><svg viewBox="0 0 600 420" role="img" aria-labelledby="cellDesc"><title id="cellDesc">A cell whose size changes with the condition you choose.</title><rect width="600" height="420" fill="#1B1B1D"/>
+<circle id="cellC" cx="300" cy="210" r="120" fill="#3a3024" stroke="#CFCFD3" stroke-width="8" stroke-dasharray="1 12" stroke-linecap="round"/><text id="cellT" x="300" y="218" text-anchor="middle" class="ss">normal size</text></svg></div>
+<div class="panel"><fieldset><legend class="q">Condition</legend>${[["n","Normal: pumps working"],["s","No ATP: pumps stop"],["d","Digoxin: some pumps blocked"],["i","Insulin: pumps speed up"]].map((c,j)=>`<label class="rad"><input type="radio" name="cond" value="${c[0]}"${j?"":" checked"}> ${c[1]}</label>`).join("")}</fieldset>
+<div class="bars">${[["na","Na⁺ inside the cell"],["ki","K⁺ inside the cell"],["kb","K⁺ outside the cell"],["vol","Cell volume"]].map(b=>`<div class="bar"><span>${b[1]}</span><span class="tr"><i id="b_${b[0]}"></i></span><span class="dir" id="d_${b[0]}">normal</span></div>`).join("")}</div>
+<p class="fbk" id="cellFb" role="status" aria-live="polite"></p></div></div>`;
+const $=id=>root.querySelector("#"+id);
+let c=0,cur=state(0),tally=[0,0,0],busy=false;
+function draw(S){const th=10*(1-2*S.m);$("hL").setAttribute("transform",`translate(880,596) rotate(${th})`);$("hR").setAttribute("transform",`translate(1040,596) rotate(${-th})`);
+ S.na.forEach((p,i)=>$("n"+i).setAttribute("transform",`translate(${p[0]},${p[1]})`));S.k.forEach((p,i)=>$("k"+i).setAttribute("transform",`translate(${p[0]},${p[1]})`));
+ $("atp").setAttribute("transform","translate(1250,800)");$("atp").setAttribute("opacity",S.atp);$("pp").setAttribute("transform","translate(1080,642)");$("pp").setAttribute("opacity",S.P);
+ const e2=S.m>0.5;$("eTag").textContent=e2?"E2":"E1";$("eSub").textContent=e2?"open to the outside":"open to the inside";}
+function lerpS(a,b,t){const L=(x,y)=>x+(y-x)*t,P=(p,q)=>[L(p[0],q[0]),L(p[1],q[1])];return{na:a.na.map((p,i)=>P(p,b.na[i])),k:a.k.map((p,i)=>P(p,b.k[i])),m:L(a.m,b.m),P:L(a.P,b.P),atp:L(a.atp,b.atp)};}
+function go(to,done){const a=cur,b=state(to);if(RM){cur=b;draw(b);done();return;}busy=true;const t0=performance.now();
+ (function f(now){const t=Math.min(1,(now-t0)/1100),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;draw(lerpS(a,b,e));if(t<1)requestAnimationFrame(f);else{cur=b;busy=false;done();}})(t0);}
+draw(cur);
+root.querySelectorAll(".ch").forEach(b=>b.addEventListener("click",()=>{if(busy||c>=6)return;const i=+b.dataset.i,fb=$("simFb");
+ if(i!==c){fb.innerHTML=`<b class="no">${WHY[ACT[i][0]]}</b>`;return;}
+ b.disabled=true;b.classList.add("done");go(c+1,()=>{});fb.innerHTML=`<b>Yes. Step ${c+1}: ${ACT[i][1]}.</b> ${m.steps[c].say}`;
+ if(c===1){tally[2]++;}if(c===2){tally[0]+=3;}if(c===5){tally[1]+=2;}$("tNa").textContent=tally[0];$("tK").textContent=tally[1];$("tA").textContent=tally[2];
+ c++;$("simQ").textContent=c<6?`Step ${c+1} of 6: what happens next?`:"Cycle complete: 3 Na⁺ out, 2 K⁺ in, 1 ATP.";if(c===6){$("again").hidden=false;}}));
+$("again").addEventListener("click",()=>{c=0;cur=state(0);draw(cur);root.querySelectorAll(".ch").forEach(b=>{b.disabled=false;b.classList.remove("done")});$("again").hidden=true;$("simQ").textContent="Step 1 of 6: what happens first?";$("simFb").textContent="";root.querySelector(".ch").focus();});
+/* cell model */
+const P={n:1,s:0,d:0.8,i:1.25};const val={na:15,ki:150,kb:5,vol:1};
+const tgt=p=>({na:Math.max(8,15+130*(1-p)),ki:Math.min(160,Math.max(20,150-130*(1-p))),kb:Math.min(8,Math.max(3.5,5+3*(1-p))),vol:1+Math.max(-0.05,(15+130*(1-p)-15)/260)});
+const MAX={na:150,ki:170,kb:9,vol:1.6};
+const SAY={n:"Pumps working. Na⁺ stays low inside, K⁺ stays high inside, and the cell keeps its size.",
+ s:"No ATP. The leaks keep running but nothing pushes the ions back. Na⁺ rises inside, K⁺ falls inside and builds up outside, and water follows the extra solute in, so the cell swells.",
+ d:"Digoxin. Fewer pumps are working, so Na⁺ inside rises a little and K⁺ inside falls a little. In heart cells the extra Na⁺ slows the Na⁺/Ca²⁺ exchanger, which is mechanism 3.",
+ i:"Insulin. The pumps run faster, so more K⁺ moves from the blood into cells. K⁺ outside the cells falls, which is how insulin treats a dangerously high K⁺."};
+let cond="n",T=tgt(1),last=performance.now(),cellTimer=null;const base=tgt(1);
+function cellDraw(){for(const k in val){const pct=Math.min(100,val[k]/MAX[k]*100);$("b_"+k).style.width=pct+"%";const d=val[k]-base[k];$("d_"+k).textContent=Math.abs(d)<(k==="vol"?0.02:k==="kb"?0.2:3)?"normal":d>0?"higher":"lower";}
+ $("cellC").setAttribute("r",(120*Math.sqrt(val.vol)).toFixed(1));$("cellT").textContent=val.vol>1.08?"swelling":"normal size";}
+function tick(now){const dt=Math.min(0.1,(now-last)/1000);last=now;let moving=false;for(const k in val){const d=T[k]-val[k];val[k]+=d*Math.min(1,dt/1.6);if(Math.abs(d)>(k==="vol"||k==="kb"?0.005:0.3))moving=true;}cellDraw();if(moving)cellTimer=requestAnimationFrame(tick);else cellTimer=null;}
+root.querySelectorAll("input[name=cond]").forEach(r=>r.addEventListener("change",()=>{cond=r.value;T=tgt(P[cond]);$("cellFb").textContent=SAY[cond];
+ if(RM){Object.assign(val,T);cellDraw();return;}if(!cellTimer){last=performance.now();cellTimer=requestAnimationFrame(tick);}}));
+cellDraw();
+};
+
+</script>
+<script>
+(function(){
+const L = window.LESSON, $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmt = t => Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+const INSTRUCTOR = /[?&]instructor=1/.test(location.search);
+const words = L.title.split(" ");
+$("#hdr").innerHTML = `<p class="eb">${esc(L.course)} · ${esc(L.id)}</p><h1>${esc(words.slice(0,-2).join(" "))} <span class="acc">${esc(words.slice(-2).join(" "))}</span></h1><p class="sub">${esc(L.sub)}</p><p class="book">Reading: ${esc(L.book)}</p>`;
+const nav = $("#mechNav");
+nav.innerHTML = L.mechanisms.map((m,i)=>`<li><button type="button" data-i="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span>${esc(m.title)}${m.video?'<span class="vid">Video</span>':''}</button></li>`).join("");
+nav.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i, true); });
+
+function videoHTML(m, i){
+  const v = m.video;
+  if (!v) return `<p class="novid">The video for this mechanism is coming soon. Work through the steps below, then try the prediction.</p>`;
+  if (typeof v === "string") return `<div class="vbox" style="grid-template-columns:1fr"><div class="vframe"><iframe src="${esc(v)}" title="Video: ${esc(m.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>`;
+  return `<div class="vbox"><div><div class="vframe"><video id="vid" controls preload="metadata" playsinline poster="${esc(v.poster||"")}" aria-describedby="vnote">
+    <source src="${esc(v.src)}" type="video/mp4"><track kind="captions" src="${esc(v.captions)}" srclang="en" label="English" default></video></div>
+    <p class="vnote" id="vnote">Captions are on. The video gives you time to answer a question and to draw. Pause it whenever you need longer. Use the chapter list to jump to any part.</p></div>
+    <nav class="chap" aria-label="Chapters in this video"><h4>In this video</h4><ol>${v.chapters.map(c=>`<li><button type="button" data-t="${c.t}"><span class="t">${fmt(c.t)}</span><span>${esc(c.label)}</span></button></li>`).join("")}</ol></nav></div>`;
+}
+function show(i, focus){
+  const m = L.mechanisms[i];
+  nav.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", +b.dataset.i===i ? "true" : "false"));
+  const v = m.video && typeof m.video === "object" ? m.video : null;
+  const p = m.predict;
+  $("#mech").innerHTML = `<section class="mech" aria-labelledby="mh">
+    <p class="eb">Mechanism ${i+1} of ${L.mechanisms.length} · ${esc(m.comp.join(", "))}</p>
+    <h2 id="mh" tabindex="-1">${esc(m.title)}</h2>
+    ${videoHTML(m, i)}
+    <h3>Key points</h3><ul class="pts">${m.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+    <h3>Step by step</h3><ol class="steps" id="steps">${m.steps.map((s,j)=>`<li><span class="st">${esc(s.t)}</span><span class="sy">${esc(s.say)}</span>${v&&v.steps?`<button type="button" class="btn out sm" data-t="${v.steps[j]}">Watch step ${j+1} <span class="sr">in the video</span></button>`:""}</li>`).join("")}</ol>
+    <h3>Predict</h3>
+    <form id="pred"><fieldset><legend>${esc(p.q)}</legend>
+      ${p.options.map((o,j)=>`<label class="opt" data-j="${j}"><input type="radio" name="p" value="${j}"><span><span class="big">${"ABCD"[j]}</span>${esc(o.t)}<span class="why" hidden></span></span></label>`).join("")}
+    </fieldset><button class="btn" type="submit">Check my answer</button><p class="fb" id="fb" role="status" aria-live="polite"></p></form>
+    ${m.sim?'<div id="sim"></div>':''}
+    <h3>Fix it: explain it in your own words</h3>
+    <label class="lab" for="fixT">${esc(m.fix)}</label><textarea id="fixT"></textarea>
+    <p><button type="button" class="btn out" id="modelBtn" aria-expanded="false" aria-controls="model">Show the model answer</button></p>
+    <div class="model" id="model" hidden><div class="k">Model answer</div>${esc(m.model)}</div>
+    <h3>In the clinic</h3><div class="cases">${m.patho.map((c,j)=>`<div class="case"><button type="button" aria-expanded="false" aria-controls="case${j}"><span>${esc(c.name)}</span><span class="pl" aria-hidden="true">+</span></button>
+      <div class="body" id="case${j}" hidden><div><div class="k">What happens</div>${esc(c.what)}</div><div><div class="k">What you see</div>${esc(c.see)}</div></div></div>`).join("")}</div>
+    ${INSTRUCTOR?`<details class="notes"><summary>Instructor notes</summary><ul>${m.notes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`:""}
+  </section>`;
+  wire(m, v);
+  if (m.sim && window.SIMS && window.SIMS[m.sim]) window.SIMS[m.sim]($("#sim"), m);
+  if (focus) $("#mh").focus();
+  if (history.replaceState) history.replaceState(null, "", "#m" + (i+1));
+}
+function wire(m, v){
+  const f = $("#pred");
+  f.addEventListener("submit", e => {
+    e.preventDefault(); const c = f.querySelector("input:checked"); const fb = $("#fb");
+    if (!c) { fb.innerHTML = '<span class="no">Choose an answer first.</span>'; return; }
+    const j = +c.value, ok = !!m.predict.options[j].ok;
+    f.querySelectorAll(".opt").forEach(o => { const k = +o.dataset.j, op = m.predict.options[k], w = o.querySelector(".why");
+      o.classList.toggle("right", !!op.ok); o.classList.toggle("wrong", k===j && !ok);
+      w.innerHTML = `<b>${op.ok ? "Correct." : "Not this one."}</b> ${esc(op.why)}`; w.hidden = false; });
+    fb.innerHTML = ok ? "Correct. Read why each of the other choices does not work." : '<span class="no">Not quite.</span> The correct answer is marked. Read the explanation under every choice.';
+  });
+  const mb = $("#modelBtn"); mb.addEventListener("click", () => { const o = mb.getAttribute("aria-expanded")==="true"; mb.setAttribute("aria-expanded", String(!o)); $("#model").hidden = o; mb.textContent = o ? "Show the model answer" : "Hide the model answer"; });
+  document.querySelectorAll(".case button").forEach(b => b.addEventListener("click", () => { const o = b.getAttribute("aria-expanded")==="true"; b.setAttribute("aria-expanded", String(!o)); document.getElementById(b.getAttribute("aria-controls")).hidden = o; b.querySelector(".pl").textContent = o ? "+" : "−"; }));
+  const vid = $("#vid"); if (!vid) return;
+  const seek = t => { vid.currentTime = +t; vid.play().catch(()=>{}); vid.focus(); };
+  document.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => seek(b.dataset.t)));
+  const chaps = [...document.querySelectorAll(".chap button")], steps = [...document.querySelectorAll("#steps li")];
+  vid.addEventListener("timeupdate", () => {
+    const t = vid.currentTime;
+    let ci = -1; v.chapters.forEach((c,k) => { if (t >= c.t) ci = k; });
+    chaps.forEach((b,k) => b.setAttribute("aria-current", k===ci ? "true" : "false"));
+    let si = -1; if (v.steps && t >= v.steps[0] && t < v.stepsEnd) v.steps.forEach((s,k) => { if (t >= s) si = k; });
+    steps.forEach((li,k) => li.classList.toggle("now", k===si));
+  });
+}
+const d = L.dump;
+$("#dump").innerHTML = `<p class="eb">End of lesson</p><h2 id="dumpH">Brain dump: draw it from memory</h2><p>${esc(d.prompt)}</p><p>When you finish, check your drawing against this list.</p><ul>${d.checklist.map((c,k)=>`<li><label><input type="checkbox" id="dc${k}">${esc(c)}</label></li>`).join("")}</ul>`;
+const h = location.hash.match(/^#m(\d)$/); show(h ? Math.min(L.mechanisms.length, +h[1]) - 1 : L.mechanisms.findIndex(m => m.video) , false);
+})();
+</script>
+<script>
+/* iframe height sender */
+(function(){var id="bio005-l07";function send(){var h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);try{parent.postMessage({id:id,height:h},"*")}catch(e){}}
+if("ResizeObserver" in window)new ResizeObserver(send).observe(document.body);window.addEventListener("load",send);window.addEventListener("resize",send);send();})();
+</script>
+</body>
+</html>

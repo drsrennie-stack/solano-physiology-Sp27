@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recording Studio: __TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1530;--deep:#060A18;--tint:#ECEFF4;--maroon:#8B3A2E;--maroon-h:#6E2D24;--gold:#B8924A;--gray:#4A5A63;--line:#DCE0E6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#FAFAF9;color:var(--navy);font-family:'Plus Jakarta Sans',Arial,sans-serif;font-style:normal;font-size:16px;line-height:1.5}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;z-index:9}
+.skip:focus{left:8px}
+header{padding:20px 32px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.eb{font:700 12px 'DM Sans',Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--maroon)}
+h1{font-size:26px;font-weight:800;line-height:1.2;margin-top:4px}
+.prog{font-size:14px;color:var(--gray)}
+.prog b{color:var(--navy)}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;padding:0 32px 24px}
+@media (max-width:1000px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.stage{padding:14px}
+.stage img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
+.board{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;border:1px dashed var(--line);border-radius:8px;color:var(--gray);font-size:18px}
+.slidebar{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:12px;flex-wrap:wrap}
+.slidename{font-weight:700;font-size:15px}
+.prompt{padding:22px 24px;display:flex;flex-direction:column;gap:14px;min-height:540px}
+.linecount{font:700 12px 'DM Sans',Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+.prev{font-size:15px;color:#7A8790}
+.now{font-size:27px;line-height:1.45;font-weight:600;color:var(--navy);border-left:0;padding:16px 18px;background:var(--tint);border-radius:10px}
+.next{font-size:16px;color:var(--gray)}
+.next b{font:700 11px 'DM Sans',Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:2px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:auto}
+button{font:700 15px 'Plus Jakarta Sans',Arial,sans-serif;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:#fff;color:var(--navy);transition:transform 200ms ease,box-shadow 200ms ease}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.10)}
+button.primary{background:var(--maroon);border-color:var(--maroon);color:#fff}
+button.primary:hover{background:var(--maroon-h)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rec{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--maroon)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--maroon);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.status{font-size:14px;color:var(--gray);min-height:21px}
+.help{font-size:14px;color:var(--gray);padding:0 32px 10px}
+.help kbd{font:700 13px 'DM Sans',Arial,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:#fff;color:var(--navy)}
+nav.slides{padding:0 32px 30px}
+nav.slides h2{font-size:15px;font-weight:700;margin-bottom:10px}
+nav.slides ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+nav.slides button{font-size:13px;padding:7px 12px;border-radius:8px;border:1px dashed #9AA5AD;color:var(--gray)}
+nav.slides button.done{border:1px solid var(--navy);background:var(--tint);color:var(--navy)}
+nav.slides button[aria-current="true"]{border:2px solid var(--gold);color:var(--navy)}
+.finish{padding:18px 22px;margin:0 32px 40px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.finish p{font-size:15px}
+audio{width:100%;margin-top:4px}
+[hidden]{display:none!important}
+.bigbtn{font-size:20px;padding:16px 28px;min-width:260px}
+.recbar{display:flex;align-items:center;gap:10px;background:#8B3A2E;color:#fff;font-weight:800;letter-spacing:.08em;padding:10px 16px;border-radius:10px}
+.recbar .dot{background:#fff}
+.cancel{border:none;background:none;color:var(--gray);text-decoration:underline;font-weight:600;padding:8px}
+.cancel:hover{transform:none;box-shadow:none}
+.kmode{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.kmode label{display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.kmode input{width:20px;height:20px;accent-color:#8B3A2E}
+.kmode select{font:600 15px "Plus Jakarta Sans",Arial,sans-serif;padding:6px 8px;border-radius:8px;border:1px solid var(--line)}
+.now .w{color:#9AA5AD}.now .w.on{color:var(--navy)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#prompt">Skip to the script</a>
+<header>
+  <div>
+    <div class="eb">__EYEBROW__</div>
+    <h1>__H1__</h1>
+  </div>
+  <div class="prog" id="prog" aria-live="polite"></div>
+</header>
+<p class="help"><b>One button does everything.</b> Press <b>Start recording</b> (or <kbd>Space</kbd>). Read the line in the gray box. Press the button (or <kbd>Space</kbd>) for the next line. On the last line the button says <b>Finish slide</b>. The slide saves and the next slide comes up by itself. Prefer not to press anything? Turn on <b>Karaoke mode</b>: the words light up at your pace, lines and slides move on their own, and Space pauses.</p>
+<main>
+  <section class="card stage" aria-label="What students see">
+    <div id="pic"></div>
+    <div class="slidebar">
+      <div class="slidename" id="slidename"></div>
+
+    </div>
+  </section>
+  <section class="card prompt" id="prompt" tabindex="-1" aria-label="Script to read">
+    <div class="kmode">
+      <label for="kOn"><input type="checkbox" id="kOn"> Karaoke mode: lines move on their own</label>
+      <label for="kSpeed" style="font-weight:600">Pace <select id="kSpeed"><option value="110">Relaxed</option><option value="125" selected>Slow</option><option value="145">Normal</option><option value="165">Quick</option></select></label>
+      <label for="micSel" style="font-weight:600">Microphone <select id="micSel"><option value="">Click to choose</option></select></label>
+      <span id="lvlWrap" title="Microphone level" style="display:inline-flex;align-items:center;gap:6px;font-size:13px">Level <span role="meter" aria-label="Microphone level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lvl" style="display:inline-block;width:120px;height:10px;border-radius:5px;background:#d8d8dc;overflow:hidden"><span id="lvlBar" style="display:block;height:100%;width:0;background:#8B3A2E"></span></span></span>
+      <span id="kHelp" style="color:var(--gray);font-size:14px" hidden>Space pauses. Right arrow skips to the next line. Esc cancels the current slide.</span>
+    </div>
+    <div class="linecount" id="linecount"></div>
+    <div class="prev" id="prevL"></div>
+    <div class="now" id="nowL" aria-live="polite"></div>
+    <div class="next" id="nextL"></div>
+    <div class="recbar" id="recInd" hidden><span class="dot" aria-hidden="true"></span><span>RECORDING</span><span id="clock" style="margin-left:auto;font-variant-numeric:tabular-nums">0:00</span></div>
+    <div class="controls">
+      <button class="primary bigbtn" id="mainBtn">Start recording</button>
+      <button class="cancel" id="cancelBtn" hidden>Cancel this take</button>
+    </div>
+    <div id="playWrap" hidden>
+      <label for="player" class="linecount">Listen to this take</label>
+      <audio id="player" controls></audio>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </section>
+</main>
+<nav class="slides" aria-label="Slides in this video">
+  <h2>Slides (outlined = recorded)</h2>
+  <ol id="slideList"></ol>
+</nav>
+<section class="card finish" aria-label="Finish">
+  <p id="finishText"></p>
+  <button class="primary" id="dlBtn">Download my recordings</button>
+  <button class="cancel" id="resetBtn" type="button">Start this video over</button>
+</section>
+<script>
+const DATA = /*__DATA__*/null;
+const G = DATA.groups, KEY = DATA.prefix.toLowerCase() + "-v" + DATA.video;
+let gi = 0, li = 0, rec = null, chunks = [], marks = [], t0 = 0, stream = null;
+const $ = id => document.getElementById(id);
+
+/* ---------- storage (IndexedDB, survives closing the page) ---------- */
+let db;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DATA.prefix.toLowerCase(),1);r.onupgradeneeded=()=>r.result.createObjectStore("takes");r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
+function put(k,v){return new Promise((res,rej)=>{const t=db.transaction("takes","readwrite");t.objectStore("takes").put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+function get(k){return new Promise(res=>{const r=db.transaction("takes").objectStore("takes").get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)})}
+const takes = {};
+
+/* ---------- display ---------- */
+function render(){
+  const g = G[gi], b = g.beats[li];
+  $("pic").innerHTML = b.img ? `<img src="${b.img}" alt="Scene students see for this line">` : `<div class="board">Whiteboard drawing. The drawing appears step by step in the video as you describe it.</div>`;
+  $("slidename").textContent = `Slide ${gi+1} of ${G.length}: ${g.slide}`;
+  $("linecount").textContent = `Line ${li+1} of ${g.beats.length}`;
+  $("prevL").textContent = li ? g.beats[li-1].text : "";
+  if (rec && K()) { $("nowL").innerHTML = b.text.split(" ").map(w=>`<span class="w">${esc(w)}</span>`).join(" "); } else $("nowL").textContent = b.text;
+  $("nextL").innerHTML = li+1 < g.beats.length ? `<b>Coming up</b>${esc(g.beats[li+1].text)}` : "";
+  const last = li+1 >= g.beats.length;
+  $("mainBtn").textContent = !rec ? (takes[g.id] ? "Record this slide again" : "Start recording") : K() ? (paused ? "Resume" : "Pause") : (last ? "Finish slide" : "Next line");
+  $("kHelp").hidden = !K();
+  $("recInd").hidden = !rec; $("cancelBtn").hidden = !rec;
+  const done = G.filter(x=>takes[x.id]).length;
+  $("prog").innerHTML = `<b>${done}</b> of ${G.length} slides recorded`;
+  $("finishText").textContent = done===G.length ? "All slides are recorded. Download your recordings and drop the file into the Claude chat." : `${G.length-done} slide${G.length-done===1?"":"s"} still to record. You can download what you have at any time.`;
+  const t = takes[g.id];
+  $("playWrap").hidden = !t || !!rec;
+  if (t && !rec && $("player").dataset.k !== g.id){ $("player").src = URL.createObjectURL(t.blob); $("player").dataset.k = g.id; }
+  [...$("slideList").children].forEach((li_,i)=>{const bt=li_.firstChild;bt.classList.toggle("done",!!takes[G[i].id]);bt.setAttribute("aria-current",i===gi?"true":"false")});
+}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function go(i){ if(rec) return; gi=i; li=0; render(); }
+
+/* ---------- recording ---------- */
+async function start(){
+  if (rec) return;
+  try { stream = stream || await getMic(); }
+  catch(e){ $("status").textContent = "The microphone is blocked. Click the camera icon in the address bar, allow the microphone, then try again."; return; }
+  chunks=[]; marks=[0]; li=0;
+  const type = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "";
+  rec = new MediaRecorder(stream, type?{mimeType:type,audioBitsPerSecond:128000}:{});
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  rec.onstop = save;
+  rec.start(250); t0 = performance.now();
+  $("status").textContent = "Recording with " + (stream.getAudioTracks()[0].label || "your microphone") + ". Read the line in the gray box, then press the button or Space.";
+  paused = false; pausedTotal = 0; lineStart = 0;
+  if (K()){ $("status").textContent = "Karaoke mode. Read along as the words light up."; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+  clockT = setInterval(()=>{const s=Math.floor(now()/1000);$("clock").textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`},250);
+  render();
+}
+function mark(){
+  if (!rec) return;
+  const g = G[gi];
+  if (li+1 < g.beats.length){ li++; const t = now(); marks.push(t/1000); lineStart = t; render(); }
+  else stop();
+}
+function stop(){ if (rec && rec.state!=="inactive"){ if (paused){ pausedTotal += performance.now()-pauseAt; paused=false; } marks.push(now()/1000); autoNext = K(); cancelAnimationFrame(raf); rec.stop(); } }
+async function getMic(){
+  const id = $("micSel").value || localStorage.getItem("studio-mic") || "";
+  const c = {echoCancellation:false,noiseSuppression:true,autoGainControl:true}; if (id) c.deviceId = {exact:id};
+  let st; try { st = await navigator.mediaDevices.getUserMedia({audio:c}); } catch(e){ if(!id) throw e; delete c.deviceId; st = await navigator.mediaDevices.getUserMedia({audio:c}); }
+  await listMics(st.getAudioTracks()[0].getSettings().deviceId); meter(st); return st;
+}
+let mctx=null,msrc=null,man=null;
+function meter(st){ try{ mctx=mctx||new AudioContext(); if(msrc) msrc.disconnect(); mctx.resume(); document.addEventListener("click",()=>mctx.resume(),{once:true}); msrc=mctx.createMediaStreamSource(st); man=man||mctx.createAnalyser(); man.fftSize=1024; msrc.connect(man);
+  const d=new Float32Array(man.fftSize); if(meter.on) return; meter.on=true;
+  (function tick(){ man.getFloatTimeDomainData(d); let pk=0; for(const v of d) pk=Math.max(pk,Math.abs(v)); const pc=Math.min(100,Math.round(Math.sqrt(pk)*110));
+    $("lvlBar").style.width=pc+"%"; $("lvlBar").style.background=pc>95?"#C0392B":"#8B3A2E"; $("lvl").setAttribute("aria-valuenow",pc); requestAnimationFrame(tick); })(); }catch(e){} }
+async function listMics(cur){
+  const ds = (await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audioinput" && d.deviceId!=="default" && d.deviceId!=="communications");
+  if (!ds.length || !ds[0].label) return;
+  $("micSel").innerHTML = ds.map(d=>`<option value="${d.deviceId}">${esc(d.label)}</option>`).join("");
+  if (cur && ds.some(d=>d.deviceId===cur)) $("micSel").value = cur;
+}
+let clockT = null, cancelled = false, paused = false, pauseAt = 0, pausedTotal = 0, lineStart = 0, raf = 0, autoNext = false;
+const K = () => $("kOn").checked;
+const now = () => (paused ? pauseAt : performance.now()) - t0 - pausedTotal;
+function lineDur(){ const n = G[gi].beats[li].text.split(" ").length; return Math.max(1.6, n / (+$("kSpeed").value) * 60) + 1.2; }
+function tick(){
+  if (!rec) return;
+  const el = (now() - lineStart) / 1000, d = lineDur(), ws = $("nowL").querySelectorAll(".w"), k = Math.floor(ws.length * Math.min(1, el / (d - 0.5)));
+  ws.forEach((w,i)=>w.classList.toggle("on", i < k));
+  if (!paused && el >= d){ mark(); }
+  raf = requestAnimationFrame(tick);
+}
+function togglePause(){
+  if (!rec) return;
+  if (!paused){ paused = true; pauseAt = performance.now(); rec.pause(); $("status").textContent = "Paused. Press Space or Resume to keep going."; }
+  else { pausedTotal += performance.now() - pauseAt; paused = false; rec.resume(); $("status").textContent = "Karaoke mode. Read along as the words light up."; }
+  render();
+}
+function cancel(){ if (rec && rec.state!=="inactive"){ cancelled = true; autoNext = false; paused = false; cancelAnimationFrame(raf); rec.stop(); } }
+async function save(){
+  const g = G[gi], complete = marks.length === g.beats.length + 1;
+  const blob = new Blob(chunks, {type: rec.mimeType || "audio/webm"});
+  rec = null; clearInterval(clockT); $("clock").textContent = "0:00";
+  if (cancelled || !complete){ cancelled = false; li=0; $("status").textContent = "Take cancelled. Nothing was saved. Press Start recording to try this slide again."; render(); return; }
+  const t = {blob, marks: marks.slice(), beats: g.beats.map(b=>b.id), text: g.beats.map(b=>b.text), when: new Date().toISOString()};
+  takes[g.id] = t; await put(KEY+"/"+g.id, t);
+  li=0; $("player").dataset.k="";
+  const nx = G.findIndex((x,i)=>i>gi && !takes[x.id]), any = G.findIndex(x=>!takes[x.id]);
+  const savedN = gi+1;
+  if (autoNext && nx>=0){ autoNext = false; gi = nx; $("status").textContent = `Slide ${savedN} saved. Slide ${gi+1} starts in a moment.`; render(); setTimeout(()=>{ if(!rec) start(); }, 1200); return; }
+  autoNext = false;
+  if (nx>=0 || any>=0){ gi = nx>=0 ? nx : any; $("status").textContent = `Slide ${savedN} saved. You are now on slide ${gi+1}. Press Start recording when you are ready. To redo slide ${savedN}, click it in the list below.`; }
+  else $("status").textContent = "All slides are recorded. Click Download my recordings at the bottom.";
+  render();
+}
+
+/* ---------- download: one .zip (no compression) ---------- */
+const CRC = (()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+async function zip(files){
+  const enc=new TextEncoder(), parts=[], cen=[]; let off=0;
+  for (const [name,data] of files){
+    const u = data instanceof Uint8Array ? data : new Uint8Array(await data.arrayBuffer());
+    const nb=enc.encode(name), crc=crc32(u), h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,crc,true);h.setUint32(18,u.length,true);h.setUint32(22,u.length,true);h.setUint16(26,nb.length,true);
+    parts.push(new Uint8Array(h.buffer),nb,u);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint32(16,crc,true);c.setUint32(20,u.length,true);c.setUint32(24,u.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+    cen.push(new Uint8Array(c.buffer),nb); off+=30+nb.length+u.length;
+  }
+  const csize=cen.reduce((a,b)=>a+b.length,0), e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csize,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:"application/zip"});
+}
+async function download(){
+  const files=[], meta={video:DATA.video,title:DATA.title,takes:{}};
+  for (const g of G){ const t=takes[g.id]; if(!t) continue;
+    files.push([`studio/video${DATA.video}/${g.id}.webm`, t.blob]);
+    meta.takes[g.id]={marks:t.marks,beats:t.beats,text:t.text,when:t.when}; }
+  if (!files.length){ $("status").textContent="Nothing recorded yet."; return; }
+  files.push([`studio/video${DATA.video}/takes.json`, new TextEncoder().encode(JSON.stringify(meta,null,1))]);
+  const z = await zip(files), a = document.createElement("a");
+  a.href = URL.createObjectURL(z); a.download = `${DATA.prefix}-Video-${DATA.video}.zip`; document.body.appendChild(a); a.click(); a.remove();
+  $("status").textContent = `Downloaded ${DATA.prefix}-Video-${DATA.video}.zip to your Downloads folder. Drop it into the Claude chat.`;
+}
+
+/* ---------- wiring ---------- */
+G.forEach((g,i)=>{const li_=document.createElement("li"),b=document.createElement("button");b.textContent=`${i+1}. ${g.slide}`;b.onclick=()=>go(i);li_.appendChild(b);$("slideList").appendChild(li_)});
+$("mainBtn").onclick=e=>{ e.currentTarget.blur(); !rec ? start() : K() ? togglePause() : mark(); };
+$("micSel").onfocus=async()=>{ if ($("micSel").options.length<2){ try{ stream = await getMic(); }catch(e){ $("status").textContent="The microphone is blocked. Click the icon at the left of the address bar and allow the microphone."; } } };
+$("micSel").onchange=async()=>{ localStorage.setItem("studio-mic",$("micSel").value); if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } try{ stream = await getMic(); $("status").textContent = "Recording with: " + $("micSel").selectedOptions[0].textContent; }catch(e){} };
+$("kOn").onchange=()=>{ localStorage.setItem("studio-karaoke", K()?"1":"0"); render(); }; $("kSpeed").onchange=()=>localStorage.setItem("studio-pace",$("kSpeed").value);
+if (localStorage.getItem("studio-karaoke")==="1") $("kOn").checked = true; if (localStorage.getItem("studio-pace")) $("kSpeed").value = localStorage.getItem("studio-pace"); $("cancelBtn").onclick=cancel; $("dlBtn").onclick=download; $("resetBtn").onclick=async()=>{ if(!confirm("Delete every recorded slide for this video and start over?")) return; const t=db.transaction("takes","readwrite"); G.forEach(g=>t.objectStore("takes").delete(KEY+"/"+g.id)); t.oncomplete=()=>{ for(const k in takes) delete takes[k]; gi=0; render(); $("status").textContent="All slides cleared. Press Start recording when you are ready."; }; };
+document.addEventListener("keydown",e=>{
+  if (e.target.tagName==="AUDIO") return;
+  if (e.target.tagName==="SELECT" || e.target.tagName==="INPUT") { if (e.code!=="Space") return; e.target.blur(); }
+  if (e.code==="Space"){ e.preventDefault(); !rec ? start() : K() ? togglePause() : mark(); }
+  else if (e.key==="ArrowRight" && rec && K() && !paused){ e.preventDefault(); mark(); }
+  else if (e.key==="Escape" && rec){ e.preventDefault(); cancel(); }
+  else if (e.key==="ArrowRight" && !rec) go(Math.min(G.length-1,gi+1));
+  else if (e.key==="ArrowLeft" && !rec) go(Math.max(0,gi-1));
+});
+openDB().then(async()=>{ for(const g of G){ const t=await get(KEY+"/"+g.id); if(t && (!t.text || JSON.stringify(t.text)===JSON.stringify(g.beats.map(b=>b.text)))) takes[g.id]=t; } const f=G.findIndex(g=>!takes[g.id]); gi=f<0?0:f; render(); }).catch(()=>render());
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+s=open("engine_src.html").read()
+s=s.replace("</style>",open("pump.css").read()+"</style>",1)
+s=s.replace("/*K2END*/","/*K2END*/\n"+open("pump_scene.js").read()+open("cell_scene.js").read()+open("hill_scene.js").read(),1)
+s=s.replace("BIO 004 &middot; Dr. Sharilyn Rennie","BIO 005 &middot; Dr. Sharilyn Rennie")
+s=s.replace("atlas:'grid'};","atlas:'grid',pump:'grid',cell:'sweep',hill:'warm'};")
+s=s.replace('<script type="importmap">{"imports":{"three":"/three/three.module.js"}}</script><script type="module" src="/three/r3.js"></script>','')
+open("engine_phys.html","w").write(s)

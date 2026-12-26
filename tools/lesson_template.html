@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L07 Carriers, pumps and vesicles | BIO 005 Human Physiology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1B1D;--ink2:#4A4A4F;--ox:#8B3A2E;--oxd:#6F2D23;--gold:#C9A14A;--line:#E4E1DA;--bg:#FFFFFF;--soft:#F6F5F2;--ok:#1B1B1D}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Plus Jakarta Sans',Arial,sans-serif;font-style:normal}
+em,i{font-style:normal;font-weight:600}
+a{color:var(--ox)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;z-index:10}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--ox);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{padding:56px 0 28px;border-bottom:1px solid var(--gold)}
+.eb{font:700 12px 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.acc{font-family:'Cormorant Garamond',serif;font-weight:600;font-style:normal;color:var(--ox);letter-spacing:0}
+.sub{color:var(--ink2);margin:14px 0 0;max-width:760px}
+.book{color:var(--ink2);font-size:14px;margin-top:8px}
+nav.mechs{margin:28px 0 8px}
+nav.mechs ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;border-top:1px solid var(--line)}
+nav.mechs li{border-bottom:1px solid var(--line)}
+nav.mechs button{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 10px;cursor:pointer;font:600 14px/1.35 'Plus Jakarta Sans';color:var(--ink2)}
+nav.mechs button .n{display:block;font:800 20px 'Plus Jakarta Sans';color:var(--ink2)}
+nav.mechs button[aria-current="true"]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ox)}
+nav.mechs button[aria-current="true"] .n{color:var(--ox)}
+nav.mechs button:hover{color:var(--ink)}
+nav.mechs .vid{display:block;margin-top:4px;font:700 11px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;color:var(--ox)}
+section.mech{padding:28px 0 8px}
+h2{font-weight:800;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px}
+h3{font-weight:800;font-size:22px;margin:40px 0 12px;padding-top:18px;border-top:1px solid var(--gold)}
+.big{font:800 15px 'Plus Jakarta Sans';color:var(--ox);margin-right:8px}
+/* video */
+.vbox{margin:22px 0 0;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+@media (max-width:820px){.vbox{grid-template-columns:1fr}}
+.vframe{position:relative;background:#121213;aspect-ratio:16/9}
+.vframe video,.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#121213}
+.chap h4{font:700 12px 'DM Sans';letter-spacing:.2em;text-transform:uppercase;color:var(--ox);margin:0 0 8px}
+.chap ol{list-style:none;margin:0;padding:0}
+.chap button{all:unset;box-sizing:border-box;display:flex;gap:10px;width:100%;padding:7px 4px;border-bottom:1px solid var(--line);cursor:pointer;font:500 15px/1.35 'Plus Jakarta Sans';color:var(--ink2)}
+.chap button .t{font:700 13px 'DM Sans';color:var(--ink2);min-width:40px;padding-top:2px}
+.chap button[aria-current="true"]{color:var(--ink);font-weight:700}
+.chap button[aria-current="true"] .t{color:var(--ox)}
+.chap button:hover{color:var(--ink)}
+.vnote{font-size:14px;color:var(--ink2);margin:10px 0 0}
+.novid{margin:22px 0 0;padding:16px 18px;border:1px dashed #77777D;color:var(--ink2)}
+/* points and steps */
+ul.pts{margin:0;padding-left:22px}
+ul.pts li{margin:6px 0}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font:800 26px/1 'Plus Jakarta Sans';color:var(--ink2);grid-row:span 2;padding-top:2px}
+ol.steps li.now::before{color:var(--ox)}
+ol.steps li.now{box-shadow:inset 3px 0 0 var(--ox);padding-left:10px}
+ol.steps .st{font-weight:800}
+ol.steps .sy{color:var(--ink2)}
+ol.steps button{grid-column:2;justify-self:start;margin-top:6px}
+/* buttons */
+.btn{display:inline-block;font:700 15px 'Plus Jakarta Sans';padding:10px 18px;border:1px solid var(--ox);background:var(--ox);color:#fff;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--oxd);border-color:var(--oxd)}
+.btn.out{background:#fff;color:var(--ox)}
+.btn.out:hover{background:var(--soft)}
+.btn.sm{font-size:13px;padding:6px 12px}
+/* predict */
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;font-size:18px;margin-bottom:12px;padding:0}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);margin:8px 0;cursor:pointer}
+.opt input{margin-top:5px;width:18px;height:18px;accent-color:var(--ox);flex:none}
+.opt:hover{border-color:#77777D}
+.opt.right{border-color:var(--ink);border-width:2px;background:var(--soft)}
+.opt.wrong{border-color:var(--ox);border-width:2px}
+.why{display:block;color:var(--ink2);font-size:15px;margin-top:6px}
+.why b{color:var(--ink)}
+.fb{margin:12px 0 0;font-weight:700}
+.fb .no{color:var(--ox)}
+/* fix */
+label.lab{display:block;font-weight:700;margin-bottom:8px}
+textarea{width:100%;min-height:130px;font:400 16px/1.5 'Plus Jakarta Sans';padding:12px;border:1px solid #77777D;color:var(--ink)}
+.model{margin-top:12px;padding:16px 18px;border-left:3px solid var(--gold);background:var(--soft)}
+.model .k{font:700 12px 'DM Sans';letter-spacing:.2em;text-transform:uppercase;color:var(--ox);margin-bottom:6px}
+/* patho */
+.cases{border-top:1px solid var(--line)}
+.case{border-bottom:1px solid var(--line)}
+.case button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:12px;width:100%;padding:14px 2px;cursor:pointer;font:800 18px 'Plus Jakarta Sans'}
+.case button .pl{font:800 20px 'Plus Jakarta Sans';color:var(--ox)}
+.case .body{padding:0 2px 16px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:700px){.case .body{grid-template-columns:1fr}}
+.case .body .k{font:700 12px 'DM Sans';letter-spacing:.2em;text-transform:uppercase;color:var(--ox)}
+details.notes{margin-top:30px;border:1px solid var(--line);padding:12px 16px}
+details.notes summary{cursor:pointer;font-weight:700}
+.dump{margin:48px 0 60px;padding-top:26px;border-top:1px solid var(--gold)}
+.dump ul{list-style:none;padding:0}
+.dump li label{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.dump input{width:18px;height:18px;margin-top:4px;accent-color:var(--ox)}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink2);font-size:14px}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start;margin:10px 0 6px}
+@media (max-width:820px){.simgrid{grid-template-columns:1fr}}
+.stage svg{width:100%;height:auto;display:block}
+.stage .sl{font:700 22px 'DM Sans';letter-spacing:.24em;fill:#CFCFD3}.stage .se{font:800 34px 'Plus Jakarta Sans';fill:#D9BC82}.stage .ss{font:600 22px 'Plus Jakarta Sans';fill:#F5F1E8}
+.panel .q{font-weight:800;font-size:18px;margin:0 0 10px;padding:0}
+.choices{display:grid;gap:8px}.choices .btn{text-align:left;font-size:15px}
+.choices .btn.done{background:var(--soft);color:var(--ink2);border-color:var(--line)}
+.fbk{min-height:3em;margin:12px 0;font-size:15px}.fbk .no{color:var(--ox)}
+.tally{display:flex;gap:18px;margin:6px 0 12px}.tally div{border-top:1px solid var(--gold);padding-top:4px}.tally dt{font:700 11px 'DM Sans';letter-spacing:.16em;text-transform:uppercase;color:var(--ox)}.tally dd{margin:0;font:800 28px 'Plus Jakarta Sans'}
+.rad{display:flex;gap:10px;align-items:center;padding:6px 0}.rad input{width:18px;height:18px;accent-color:var(--ox)}
+.bars{margin:12px 0}.bar{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.bar .tr{height:12px;background:var(--soft);border:1px solid #77777D}.bar .tr i{display:block;height:100%;background:var(--ox);width:0}
+.bar .dir{font:700 13px 'DM Sans';color:var(--ink2)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><div class="wrap" id="hdr"></div></header>
+<main id="main" tabindex="-1"><div class="wrap">
+<nav class="mechs" aria-label="Mechanisms in this lesson"><ol id="mechNav"></ol></nav>
+<div id="mech"></div>
+<section class="dump" id="dump" aria-labelledby="dumpH"></section>
+</div></main>
+<footer><div class="wrap">BIO 005 Human Physiology · Dr. Sharilyn Rennie</div></footer>
+<noscript><p>This lesson needs JavaScript turned on.</p></noscript>
+<!--LESSON-->
+<script>
+/* Video for mechanism 2. A YouTube or Loom embed link (a string) also works here. */
+window.LESSON.mechanisms[1].video = /*VIDEO*/null;
+window.LESSON.mechanisms[1].sim = 'pump';
+</script>
+<script>
+/*SIM*/
+</script>
+<script>
+(function(){
+const L = window.LESSON, $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmt = t => Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+const INSTRUCTOR = /[?&]instructor=1/.test(location.search);
+const words = L.title.split(" ");
+$("#hdr").innerHTML = `<p class="eb">${esc(L.course)} · ${esc(L.id)}</p><h1>${esc(words.slice(0,-2).join(" "))} <span class="acc">${esc(words.slice(-2).join(" "))}</span></h1><p class="sub">${esc(L.sub)}</p><p class="book">Reading: ${esc(L.book)}</p>`;
+const nav = $("#mechNav");
+nav.innerHTML = L.mechanisms.map((m,i)=>`<li><button type="button" data-i="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span>${esc(m.title)}${m.video?'<span class="vid">Video</span>':''}</button></li>`).join("");
+nav.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i, true); });
+
+function videoHTML(m, i){
+  const v = m.video;
+  if (!v) return `<p class="novid">The video for this mechanism is coming soon. Work through the steps below, then try the prediction.</p>`;
+  if (typeof v === "string") return `<div class="vbox" style="grid-template-columns:1fr"><div class="vframe"><iframe src="${esc(v)}" title="Video: ${esc(m.title)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>`;
+  return `<div class="vbox"><div><div class="vframe"><video id="vid" controls preload="metadata" playsinline poster="${esc(v.poster||"")}" aria-describedby="vnote">
+    <source src="${esc(v.src)}" type="video/mp4"><track kind="captions" src="${esc(v.captions)}" srclang="en" label="English" default></video></div>
+    <p class="vnote" id="vnote">Captions are on. The video gives you time to answer a question and to draw. Pause it whenever you need longer. Use the chapter list to jump to any part.</p></div>
+    <nav class="chap" aria-label="Chapters in this video"><h4>In this video</h4><ol>${v.chapters.map(c=>`<li><button type="button" data-t="${c.t}"><span class="t">${fmt(c.t)}</span><span>${esc(c.label)}</span></button></li>`).join("")}</ol></nav></div>`;
+}
+function show(i, focus){
+  const m = L.mechanisms[i];
+  nav.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", +b.dataset.i===i ? "true" : "false"));
+  const v = m.video && typeof m.video === "object" ? m.video : null;
+  const p = m.predict;
+  $("#mech").innerHTML = `<section class="mech" aria-labelledby="mh">
+    <p class="eb">Mechanism ${i+1} of ${L.mechanisms.length} · ${esc(m.comp.join(", "))}</p>
+    <h2 id="mh" tabindex="-1">${esc(m.title)}</h2>
+    ${videoHTML(m, i)}
+    <h3>Key points</h3><ul class="pts">${m.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+    <h3>Step by step</h3><ol class="steps" id="steps">${m.steps.map((s,j)=>`<li><span class="st">${esc(s.t)}</span><span class="sy">${esc(s.say)}</span>${v&&v.steps?`<button type="button" class="btn out sm" data-t="${v.steps[j]}">Watch step ${j+1} <span class="sr">in the video</span></button>`:""}</li>`).join("")}</ol>
+    <h3>Predict</h3>
+    <form id="pred"><fieldset><legend>${esc(p.q)}</legend>
+      ${p.options.map((o,j)=>`<label class="opt" data-j="${j}"><input type="radio" name="p" value="${j}"><span><span class="big">${"ABCD"[j]}</span>${esc(o.t)}<span class="why" hidden></span></span></label>`).join("")}
+    </fieldset><button class="btn" type="submit">Check my answer</button><p class="fb" id="fb" role="status" aria-live="polite"></p></form>
+    ${m.sim?'<div id="sim"></div>':''}
+    <h3>Fix it: explain it in your own words</h3>
+    <label class="lab" for="fixT">${esc(m.fix)}</label><textarea id="fixT"></textarea>
+    <p><button type="button" class="btn out" id="modelBtn" aria-expanded="false" aria-controls="model">Show the model answer</button></p>
+    <div class="model" id="model" hidden><div class="k">Model answer</div>${esc(m.model)}</div>
+    <h3>In the clinic</h3><div class="cases">${m.patho.map((c,j)=>`<div class="case"><button type="button" aria-expanded="false" aria-controls="case${j}"><span>${esc(c.name)}</span><span class="pl" aria-hidden="true">+</span></button>
+      <div class="body" id="case${j}" hidden><div><div class="k">What happens</div>${esc(c.what)}</div><div><div class="k">What you see</div>${esc(c.see)}</div></div></div>`).join("")}</div>
+    ${INSTRUCTOR?`<details class="notes"><summary>Instructor notes</summary><ul>${m.notes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`:""}
+  </section>`;
+  wire(m, v);
+  if (m.sim && window.SIMS && window.SIMS[m.sim]) window.SIMS[m.sim]($("#sim"), m);
+  if (focus) $("#mh").focus();
+  if (history.replaceState) history.replaceState(null, "", "#m" + (i+1));
+}
+function wire(m, v){
+  const f = $("#pred");
+  f.addEventListener("submit", e => {
+    e.preventDefault(); const c = f.querySelector("input:checked"); const fb = $("#fb");
+    if (!c) { fb.innerHTML = '<span class="no">Choose an answer first.</span>'; return; }
+    const j = +c.value, ok = !!m.predict.options[j].ok;
+    f.querySelectorAll(".opt").forEach(o => { const k = +o.dataset.j, op = m.predict.options[k], w = o.querySelector(".why");
+      o.classList.toggle("right", !!op.ok); o.classList.toggle("wrong", k===j && !ok);
+      w.innerHTML = `<b>${op.ok ? "Correct." : "Not this one."}</b> ${esc(op.why)}`; w.hidden = false; });
+    fb.innerHTML = ok ? "Correct. Read why each of the other choices does not work." : '<span class="no">Not quite.</span> The correct answer is marked. Read the explanation under every choice.';
+  });
+  const mb = $("#modelBtn"); mb.addEventListener("click", () => { const o = mb.getAttribute("aria-expanded")==="true"; mb.setAttribute("aria-expanded", String(!o)); $("#model").hidden = o; mb.textContent = o ? "Show the model answer" : "Hide the model answer"; });
+  document.querySelectorAll(".case button").forEach(b => b.addEventListener("click", () => { const o = b.getAttribute("aria-expanded")==="true"; b.setAttribute("aria-expanded", String(!o)); document.getElementById(b.getAttribute("aria-controls")).hidden = o; b.querySelector(".pl").textContent = o ? "+" : "−"; }));
+  const vid = $("#vid"); if (!vid) return;
+  const seek = t => { vid.currentTime = +t; vid.play().catch(()=>{}); vid.focus(); };
+  document.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => seek(b.dataset.t)));
+  const chaps = [...document.querySelectorAll(".chap button")], steps = [...document.querySelectorAll("#steps li")];
+  vid.addEventListener("timeupdate", () => {
+    const t = vid.currentTime;
+    let ci = -1; v.chapters.forEach((c,k) => { if (t >= c.t) ci = k; });
+    chaps.forEach((b,k) => b.setAttribute("aria-current", k===ci ? "true" : "false"));
+    let si = -1; if (v.steps && t >= v.steps[0] && t < v.stepsEnd) v.steps.forEach((s,k) => { if (t >= s) si = k; });
+    steps.forEach((li,k) => li.classList.toggle("now", k===si));
+  });
+}
+const d = L.dump;
+$("#dump").innerHTML = `<p class="eb">End of lesson</p><h2 id="dumpH">Brain dump: draw it from memory</h2><p>${esc(d.prompt)}</p><p>When you finish, check your drawing against this list.</p><ul>${d.checklist.map((c,k)=>`<li><label><input type="checkbox" id="dc${k}">${esc(c)}</label></li>`).join("")}</ul>`;
+const h = location.hash.match(/^#m(\d)$/); show(h ? Math.min(L.mechanisms.length, +h[1]) - 1 : L.mechanisms.findIndex(m => m.video) , false);
+})();
+</script>
+<script>
+/* iframe height sender */
+(function(){var id="bio005-l07";function send(){var h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);try{parent.postMessage({id:id,height:h},"*")}catch(e){}}
+if("ResizeObserver" in window)new ResizeObserver(send).observe(document.body);window.addEventListener("load",send);window.addEventListener("resize",send);send();})();
+</script>
+</body>
+</html>
